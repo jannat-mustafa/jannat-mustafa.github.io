@@ -1,43 +1,22 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1b7a4b"><title>مشهد - جنة مصطفى</title><link rel="stylesheet" href="app.css">
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1b7a4b"><title>مشهد ثلاثي الأبعاد - جنة مصطفى</title><link rel="stylesheet" href="app.css">
 <style>
-body{margin:0;background:#cfeedd;font-family:system-ui,-apple-system,Tahoma,sans-serif;overflow-x:hidden}
+body{margin:0;background:#cfeedd;font-family:system-ui,-apple-system,Tahoma,sans-serif;overflow:hidden}
 #jm-who{display:none!important}.qz{display:none;padding:10px;background:#fff}.qz a{display:block;text-align:center;text-decoration:none;font-size:19px;background:#e76f51;color:#fff;border-radius:14px;padding:14px}
 #st{position:relative;width:100%;max-width:520px;margin:0 auto;height:100vh;height:100dvh;display:flex;flex-direction:column}
 .bar{display:flex;gap:8px;align-items:center;padding:8px;background:#1b7a4b;color:#fff;font-size:14px}.bar a{color:#fff;text-decoration:none}.bar b{flex:1;text-align:center}
-.sky{flex:1;position:relative;background:linear-gradient(#bfe6ff 0,#e9f8ff 58%,#9bd39b 58%,#7cc67c 100%);overflow:hidden}
-.ch{position:absolute;bottom:14%;width:38%;transition:transform .25s}.ch svg{width:100%;height:auto;display:block}
-#cA{right:6%}#cB{left:6%}.ch.on{transform:translateY(-8px) scale(1.06)}.ch .nm{position:absolute;bottom:-22px;left:0;right:0;text-align:center;font-weight:700;font-size:15px;color:#1f2d24;direction:ltr}
-.mo{transform-origin:center}.on .mo{animation:tk .22s infinite alternate}@keyframes tk{from{transform:scaleY(.4)}to{transform:scaleY(1.3)}}
-.bub{position:absolute;top:6%;left:5%;right:5%;background:#fff;border-radius:22px;padding:12px 14px;box-shadow:0 3px 8px #0003;text-align:center;min-height:84px}
-.bub .en{font-size:24px;font-weight:700;direction:ltr;color:#14532d}.bub .ar{font-size:16px;color:#4b5b52;margin-top:6px}
+.sky{flex:1;position:relative;overflow:hidden;min-height:0}#c{width:100%;height:100%;display:block}
+.nmw{position:absolute;bottom:7%;left:0;right:0;display:flex;justify-content:space-around;pointer-events:none;direction:ltr}.nmw span{background:#fffd;border-radius:12px;padding:2px 12px;font-weight:700;font-size:15px;color:#1f2d24}
+.bub{position:absolute;top:2%;left:4%;right:4%;background:#fff;border-radius:22px;padding:10px 14px;box-shadow:0 3px 8px #0003;text-align:center}
+.bub .en{font-size:23px;font-weight:700;direction:ltr;color:#14532d}.bub .ar{font-size:16px;color:#4b5b52;margin-top:4px}
 .ctl{display:flex;gap:8px;padding:10px;background:#fff}.ctl button{flex:1;font:inherit;font-size:17px;border:0;border-radius:14px;padding:12px 4px;background:#2a9d8f;color:#fff}.ctl button.g{background:#e9e1c8;color:#1f2d24}
 .dots{display:flex;justify-content:center;gap:5px;padding:6px;background:#fff}.dots i{width:9px;height:9px;border-radius:50%;background:#cfd8d2}.dots i.on{background:#1b7a4b}
 </style></head>
 <body data-sec="english"><div id="st">
 <div class="bar"><a href="course.html?c=english" id="bk">← الدرس</a><b id="ttl"></b><span id="cnt"></span></div>
-<div class="sky"><div class="bub"><div class="en" id="en">…</div><div class="ar" id="ar"></div></div>
-<div class="ch" id="cA"></div><div class="ch" id="cB"></div></div>
+<div class="sky"><canvas id="c"></canvas><div class="bub"><div class="en" id="en">…</div><div class="ar" id="ar"></div></div><div class="nmw"><span id="nmA"></span><span id="nmB"></span></div></div>
 <div class="dots" id="dots"></div>
 <div class="qz" id="qz"><a id="qa" href="#">✏️ يلا نختبر نفسنا في المشهد</a></div>
 <div class="ctl"><button class="g" id="pv">⏮</button><button id="pl">▶ شغّل المشهد</button><button class="g" id="nx">⏭</button></div></div>
 <script src="pm.js"></script>
-<script>
-(function(){var q=new URLSearchParams(location.search),L=+(q.get('l')||1),D,items,i=0,au=null,run=false;
-function el(t,a){var e=document.createElementNS('http://www.w3.org/2000/svg',t);for(var k in a)e.setAttribute(k,a[k]);return e}
-function kid(skin,hair,shirt,cap){return '<svg viewBox="0 0 120 200"><ellipse cx="60" cy="192" rx="38" ry="6" fill="#0002"/><rect x="34" y="104" width="52" height="64" rx="18" fill="'+shirt+'"/><rect x="40" y="164" width="14" height="26" rx="6" fill="#33415c"/><rect x="66" y="164" width="14" height="26" rx="6" fill="#33415c"/><rect x="24" y="110" width="14" height="44" rx="7" fill="'+shirt+'"/><rect x="82" y="110" width="14" height="44" rx="7" fill="'+shirt+'"/><circle cx="31" cy="156" r="7" fill="'+skin+'"/><circle cx="89" cy="156" r="7" fill="'+skin+'"/><circle cx="60" cy="64" r="40" fill="'+skin+'"/>'+(cap?'<path d="M18 60a42 42 0 0 1 84 0z" fill="'+hair+'"/><rect x="14" y="56" width="92" height="9" rx="4" fill="'+hair+'"/>':'<path d="M20 62a40 40 0 0 1 80 0c-14-16-66-16-80 0z" fill="'+hair+'"/>')+'<circle cx="46" cy="68" r="5" fill="#222"/><circle cx="74" cy="68" r="5" fill="#222"/><circle cx="47.5" cy="66.5" r="1.7" fill="#fff"/><circle cx="75.5" cy="66.5" r="1.7" fill="#fff"/><ellipse class="mo" cx="60" cy="86" rx="9" ry="6" fill="#8a2b2b"/></svg>'}
-document.getElementById('cA').innerHTML=kid('#e8b98c','#2b2118','#e76f51',true);
-document.getElementById('cB').innerHTML=kid('#c98f64','#1b1b1b','#3b82c4',false);
-function nm(id,t){var n=document.createElement('div');n.className='nm';n.textContent=t;document.getElementById(id).appendChild(n)}
-function stop(){if(au){au.onended=null;au.pause()}document.getElementById('cA').classList.remove('on');document.getElementById('cB').classList.remove('on')}
-function show(k){i=k;var it=items[k];document.getElementById('en').textContent=it.en;document.getElementById('ar').textContent=it.ar;document.getElementById('cnt').textContent=(k+1)+'/'+items.length;[].forEach.call(document.querySelectorAll('.dots i'),function(d,j){d.classList.toggle('on',j===k)})}
-function say(k){stop();if(k>=items.length){run=false;document.getElementById('pl').textContent='↻ أعد المشهد';document.getElementById('qz').style.display='block';return}
- show(k);var it=items[k],c=document.getElementById(it.sp?'cB':'cA');c.classList.add('on');au=new Audio(it.a);au.onended=function(){c.classList.remove('on');if(run)setTimeout(function(){say(k+1)},500)};var r=au.play();if(r&&r.catch)r.catch(function(){c.classList.remove('on');run=false})}
-document.getElementById('pl').onclick=function(){if(run){run=false;stop();this.textContent='▶ كمّل';return}run=true;this.textContent='⏸ وقّف';say(i>=items.length-1&&document.getElementById('pl').textContent.indexOf('أعد')>-1?0:i)};
-document.getElementById('nx').onclick=function(){run=false;stop();document.getElementById('pl').textContent='▶ شغّل المشهد';show(Math.min(items.length-1,i+1))};
-document.getElementById('pv').onclick=function(){run=false;stop();document.getElementById('pl').textContent='▶ شغّل المشهد';show(Math.max(0,i-1))};
-fetch('courses/english.json').then(function(r){return r.json()}).then(function(d){var l=d.lessons[L-1],sp=[];l.dialogue.forEach(function(x){if(sp.indexOf(x.s)<0)sp.push(x.s)});
- items=l.dialogue.map(function(x){return{en:x.en,ar:x.ar,sp:sp.indexOf(x.s)%2,a:x.a.replace('en2/','en2v/')}});
- nm('cA',sp[0]);nm('cB',sp[1]||'');document.getElementById('ttl').textContent=L+'. '+l.title;document.getElementById('bk').href='course.html?c=english&l='+L;document.getElementById('qa').href='course.html?c=english&l='+L+'&quiz=1';
- var ds=document.getElementById('dots');items.forEach(function(){ds.appendChild(document.createElement('i'))});show(0)})})();
-</script></body></html>
+<script src="scene3d.js"></script></body></html>
