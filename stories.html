@@ -32,7 +32,7 @@ function num(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤
 function st(){try{return JSON.parse(localStorage.getItem('jm.storylib')||'{}')}catch(e){return {}}}
 function sv(o){try{localStorage.setItem('jm.storylib',JSON.stringify(o))}catch(e){}}
 /* ترتيب عالمي: حلقة من كل سلسلة بالتبادل */
-var SER=[['seerah','📜 السيرة النبوية',window.JM_QS_SEERAH],['anbiya','🌙 قصص الأنبياء',window.JM_QS_ANBIYA],['sahaba','⭐ قصص الصحابة',window.JM_QS_SAHABA],['akhlaq','💚 الأخلاق',window.JM_QS_AKHLAQ],['quran','📖 قصص القرآن',window.JM_QS_QURAN]];
+var SER=[['seerah','السيرة النبوية',window.JM_QS_SEERAH],['anbiya','قصص الأنبياء',window.JM_QS_ANBIYA],['sahaba','قصص الصحابة',window.JM_QS_SAHABA],['akhlaq','الأخلاق',window.JM_QS_AKHLAQ],['quran','قصص القرآن',window.JM_QS_QURAN]];
 var ALL=[];(function(){var more=true,i=0;while(more){more=false;SER.forEach(function(s){if(s[2]&&s[2][i]){ALL.push({ser:s[0],serName:s[1],i:i,ep:s[2][i]});more=true}});i++}})();
 var POS={};ALL.forEach(function(a,k){POS[a.ser+'-'+a.i]=k});
 /* عدد السور المكتملة من وحدات الورد */
@@ -50,7 +50,7 @@ function surahsDone(){
 function unlockCount(){return SER.length+surahsDone()} /* أول حلقة من كل سلسلة + حلقة لكل سورة مكتملة */
 function open(a){if(window.jmPM&&window.jmPM())return true;return POS[a.ser+'-'+a.i]<unlockCount()}
 var cur=SER[0][0];
-function head(){var h=el('div','jm-card');h.appendChild(el('h2',null,'🎬 القصص والفيديوهات'));
+function head(){var h=el('div','jm-card');h.appendChild(el('h2',null,'القصص والفيديوهات'));
  h.appendChild(el('p','jm-lockmsg','كل ما تخلص سورة من وردك، بتتفتحلك قصة جديدة! فتحت '+num(Math.min(unlockCount(),ALL.length))+' من '+num(ALL.length)+' قصة.'));
  var note=el('p','qs-src','القصص مكتوبة من مصادرها وبانتظار مراجعة الوالد. الحلقات المصورة الحوارية جاية قريب — أول حلقة تجريبية قيد الإنتاج.');h.appendChild(note);return h}
 function tabs(){var t=el('div','qs-tabs');SER.forEach(function(s){var b=el('button',s[0]===cur?'on':'',s[1]);b.onclick=function(){cur=s[0];draw()};t.appendChild(b)});return t}

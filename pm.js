@@ -8,7 +8,7 @@ window.jmLocked=function(sec){return !window.jmPM()&&!!window.jmLocks()[sec]};
 window.jmPin=function(){try{return(JSON.parse(localStorage.getItem('jm.v1'))||{}).pin||'1234'}catch(e){return'1234'}};
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 window.jmAskPin=function(ok){var bg=el('div','jm-sheet-bg'),sh=el('div','jm-sheet');bg.appendChild(sh);document.body.appendChild(bg);bg.onclick=function(e){if(e.target===bg)bg.remove()};
- var hd=el('div','jm-sheet-h');hd.appendChild(el('b',null,'👨‍👩‍👦 للوالدين'));var x=el('button','jm-x','✕');x.onclick=function(){bg.remove()};hd.appendChild(x);sh.appendChild(hd);
+ var hd=el('div','jm-sheet-h');hd.appendChild(el('b',null,'للوالدين'));var x=el('button','jm-x','✕');x.onclick=function(){bg.remove()};hd.appendChild(x);sh.appendChild(hd);
  var pi=el('input');pi.type='password';pi.inputMode='numeric';pi.maxLength=4;pi.placeholder='رمز الوالد (٤ أرقام)';pi.style.cssText='width:100%;box-sizing:border-box;min-height:44px;font-size:18px;border:1px solid #cfd8d2;border-radius:10px;padding:0 10px;margin:6px 0';
  var go=el('button','jm-btn','دخول'),er=el('div','jm-err');sh.appendChild(pi);sh.appendChild(go);sh.appendChild(er);
  go.onclick=function(){if(pi.value!==window.jmPin()){er.textContent='الرمز غير صحيح';return}var was=window.jmPM();window.jmSetPM(true);ok(sh,bg);if(!was){var mo=new MutationObserver(function(){if(!bg.isConnected){mo.disconnect();location.reload()}});mo.observe(document.body,{childList:true})}}};
@@ -21,7 +21,7 @@ function who(){try{return sessionStorage.getItem('jm_who')}catch(e){return 'chil
 function css(e,t){e.style.cssText=t}
 function gate(){if(who())return;var bg=el('div');css(bg,'position:fixed;inset:0;z-index:99999;background:#e9f7ef;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;box-sizing:border-box;font-family:inherit;text-align:center;direction:rtl');
  var h=el('div',null,'مين بيفتح التطبيق دلوقتي؟');css(h,'font-size:24px;font-weight:700;color:#1b7a4b');bg.appendChild(h);
- var b1=el('button',null,'👦 أنا مصطفى');var b2=el('button',null,'👨‍👩‍👦 ماما أو بابا');
+ var b1=el('button',null,'أنا مصطفى');var b2=el('button',null,'ماما أو بابا');
  [b1,b2].forEach(function(b){css(b,'font:inherit;font-size:22px;border:0;border-radius:18px;padding:18px 10px;width:100%;max-width:320px;background:#fff;box-shadow:0 2px 6px #0003;color:#1f2d24')});
  var sub=el('div',null,'مصطفى يشوف اللي الوالدين فتحوه فقط. الوالد يفتح كل حاجة بما فيها الألعاب.');css(sub,'font-size:14px;color:#5a6b61;max-width:320px');
  var pw=el('div');css(pw,'display:none;width:100%;max-width:320px');var pi=el('input');pi.type='password';pi.inputMode='numeric';pi.maxLength=4;pi.placeholder='رمز الوالد (٤ أرقام)';css(pi,'width:100%;box-sizing:border-box;min-height:48px;font-size:20px;border:1px solid #cfd8d2;border-radius:12px;padding:0 10px;text-align:center');
@@ -31,7 +31,7 @@ function gate(){if(who())return;var bg=el('div');css(bg,'position:fixed;inset:0;
  b2.onclick=function(){pw.style.display='block';pi.focus()};
  go.onclick=function(){if(pi.value!==window.jmPin()){er.textContent='الرمز غير صحيح';return}window.jmSetPM(true);location.reload()};
  document.body.appendChild(bg)}
-function chip(){if(document.getElementById('jm-who'))return;var c=el('button',null,window.jmPM()?'👨‍👩‍👦 وضع الوالد · اضغط للخروج':'👦 وضع مصطفى · للوالدين');c.id='jm-who';css(c,'position:fixed;bottom:8px;left:8px;z-index:9000;font:inherit;font-size:12px;border:0;border-radius:14px;padding:6px 10px;background:'+(window.jmPM()?'#ffd166':'#ffffffcc')+';box-shadow:0 1px 4px #0003;color:#1f2d24');
+function chip(){if(document.getElementById('jm-who'))return;var c=el('button',null,window.jmPM()?'وضع الوالد · اضغط للخروج':'وضع مصطفى · للوالدين');c.id='jm-who';css(c,'position:fixed;bottom:8px;left:8px;z-index:9000;font:inherit;font-size:12px;border:0;border-radius:14px;padding:6px 10px;background:'+(window.jmPM()?'#ffd166':'#ffffffcc')+';box-shadow:0 1px 4px #0003;color:#1f2d24');
  c.onclick=function(){if(window.jmPM()){window.jmSetPM(false);location.reload()}else{try{sessionStorage.removeItem('jm_who')}catch(e){}gate()}};document.body.appendChild(c)}
 function boot(){if(!document.body)return;gate();if(who())chip()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
@@ -71,6 +71,7 @@ window.JM_REVIEW=[
  ['books-kalila','مكتبتي: كليلة ودمنة'],
  ['books-juha','مكتبتي: حكايات جحا'],
  ['books-sindbad','مكتبتي: السندباد البحري'],
+ ['books-olama','مكتبتي: علماء المسلمين'],
  ['azhar-u3','منهج الأزهر: دروس الوحدة ٣'],
  ['game-g14','لعبة: رتّب الوضوء'],
  ['game-g18','لعبة: من أنا؟'],

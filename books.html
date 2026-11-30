@@ -34,11 +34,11 @@ function save(p){var s=st();for(var k in p)s[k]=p[k];try{localStorage.setItem('j
 function rd(){return st().books||{}}
 function chCount(b){var r=rd()[b.id]||{};return Object.keys(r).filter(function(k){return r[k]}).length}
 function toast(x){var t=el('div','bk-toast',x);document.body.appendChild(t);setTimeout(function(){t.remove()},2600)}
-function head(x){var h=el('div','jm-card');h.appendChild(el('h2',null,'📚 مكتبتي'));
+function head(x){var h=el('div','jm-card');h.appendChild(el('h2',null,'مكتبتي'));
  h.appendChild(el('p','jm-lockmsg',x));
  var s=el('p',null,'كتب مفتوحة المصدر قانونًا (ملكية عامة)، بإعادة صياغة خاصة بنا — بانتظار مراجعة الوالد');s.style.cssText='color:#8a9;font-size:12px';h.appendChild(s);return h}
 function drawLib(){V.textContent='';
- V.appendChild(head('اختار كتاب وابدأ مغامرة القراية! كل فصل بتخلصه بيكسبك نقطتين حكمة 💎'));
+ V.appendChild(head('اختار كتاب وابدأ مغامرة القراية! كل فصل بتخلصه بيكسبك نقطتين حكمة'));
  var g=el('div','bk-grid');
  window.JM_BOOKS.forEach(function(b){
   var done=chCount(b),total=b.chapters.length;
@@ -47,7 +47,7 @@ function drawLib(){V.textContent='';
   var i=el('div','bk-info');i.appendChild(el('b',null,b.title));
   i.appendChild(el('small',null,b.author+' — '+num(total)+' فصل'+(done?' — قريت '+num(done)+' ✓':'')));
   var p=el('div','bk-prog');var f=el('i');f.style.width=(total?Math.round(done/total*100):0)+'%';p.appendChild(f);i.appendChild(p);
-  if(done===total)i.appendChild(el('small',null,'⭐ خلصت الكتاب كله! ما شاء الله'));
+  if(done===total)i.appendChild(el('small',null,'خلصت الكتاب كله! ما شاء الله'));
   c.appendChild(i);
   c.onclick=function(){drawBook(b)};
   g.appendChild(c)});
@@ -80,13 +80,14 @@ function drawCh(b,i){V.textContent='';
  var r=rd();var mine=r[b.id]||{};var first=!mine[i];
  var nav=el('div','bk-nav');
  if(i>0){var pv=el('button',null,'‹ الفصل اللي فات');pv.onclick=function(){drawCh(b,i-1)};nav.appendChild(pv)}
- if(!mine[i]){var dn=el('button','main','✅ خلصت الفصل (+٢ 💎)');dn.onclick=function(){
-   var r2=rd();var m2=r2[b.id]||{};m2[i]=1;r2[b.id]=m2;
+ if(!mine[i]){var dn=el('button','main','خلصت الفصل (+٢ نقطة)');dn.onclick=function(){
+   var r2=rd();var m2=r2[b.id]||{};if(m2[i]){drawCh(b,i);return}
+   m2[i]=1;r2[b.id]=m2;
    var s=st();s.points=(s.points||0)+2;
    var bookDone=Object.keys(m2).filter(function(k){return m2[k]}).length===b.chapters.length;
    if(bookDone)s.points+=5;
    save({books:r2,points:s.points});
-   toast(bookDone?'⭐ ما شاء الله! خلصت الكتاب كله! +٥ 💎':'💎 +٢ نقطة حكمة! برافو عليك');
+   toast(bookDone?'ما شاء الله! خلصت الكتاب كله! +٥ نقاط':'+٢ نقطة حكمة! برافو عليك');
    drawCh(b,i)};
   nav.appendChild(dn)}
  if(i<b.chapters.length-1){var nx=el('button',null,'الفصل الجاي ›');nx.onclick=function(){drawCh(b,i+1)};nav.appendChild(nx)}

@@ -4,7 +4,7 @@
 <body><div class="jm-home"><div class="jm-hhead"><div class="jm-mascot" id="mascot"></div><div class="jm-htxt"><h1>جنة مصطفى</h1><div class="jm-hs" id="hs"></div></div></div>
 <div class="jm-hg" id="grid"></div>
 <div class="jm-pmbar" id="pmbar"></div>
-<button class="jm-pbtn" id="pbtn">👨‍👩‍👦 للوالدين</button></div>
+<button class="jm-pbtn" id="pbtn">للوالدين</button></div>
 <script src="icons.js"></script><script src="photo.js"></script><script src="pm.js"></script><script>
 (function(){
 var L={mushaf:['mushaf.html','المصحف','g'],tafsir:['tafsir.html','التفسير','b'],wird:['app.html#wird','الورد','y'],adhkar:['app.html#adhkar','الأذكار','o'],stories:['stories.html','القصص والفيديوهات','p'],games:['app.html#games','الألعاب','r'],quiz:['quiz.html','المسابقات والألغاز','t'],english:['course.html?c=english','الإنجليزي','b'],azhar:['azhar.html','منهج الأزهر ٢ ابتدائي','y'],haraka:['haraka.html','ركن الحركة','g'],deen:['deen.html','روحي وأخلاقي','p'],aqly:['aqly.html','عقلي ونفسي','b'],najm:['najm.html','نجومي ومكافآتي','y'],books:['books.html','مكتبتي','o']};
@@ -15,7 +15,7 @@ function draw(){var g=document.getElementById('grid');g.textContent='';
  window.JM_SECS.forEach(function(x){var k=x[0],d=L[k],lock=window.jmLocked(k),a=document.createElement(lock?'div':'a');a.className='jm-hi '+d[2]+(lock?' lk':'');if(!lock)a.href=d[0];
   a.innerHTML='<i class="jm-ic">'+window.JM_ICONS[k]+'</i><b>'+d[1]+'</b>'+(lock?'<em>🔒</em>':'');g.appendChild(a)});
  var pb=document.getElementById('pmbar');pb.textContent='';if(window.jmPM()){var t=document.createElement('span');t.textContent='وضع الوالد مفعّل: كل شيء مفتوح. ';var e=document.createElement('button');e.textContent='إنهاء';e.onclick=function(){window.jmSetPM(false);draw()};pb.appendChild(t);pb.appendChild(e)}}
-function panel(sh,bg){sh.textContent='';var hd=document.createElement('div');hd.className='jm-sheet-h';var b=document.createElement('b');b.textContent='👨‍👩‍👦 للوالدين';hd.appendChild(b);var x=document.createElement('button');x.className='jm-x';x.textContent='✕';x.onclick=function(){bg.remove();draw()};hd.appendChild(x);sh.appendChild(hd);
+function panel(sh,bg){sh.textContent='';var hd=document.createElement('div');hd.className='jm-sheet-h';var b=document.createElement('b');b.textContent='للوالدين';hd.appendChild(b);var x=document.createElement('button');x.className='jm-x';x.textContent='✕';x.onclick=function(){bg.remove();draw()};hd.appendChild(x);sh.appendChild(hd);
  var p=document.createElement('div');p.className='jm-small';p.textContent='وضع الوالد مفعّل الآن: كل الأقسام والألعاب مفتوحة لك. اختر ما يُقفل على مصطفى عندما لا يكون الوضع مفعّلًا:';sh.appendChild(p);
  var lk=window.jmLocks(),cb={};window.JM_SECS.forEach(function(s){var l=document.createElement('label');l.style.cssText='display:flex;gap:10px;align-items:center;min-height:44px;font-size:17px';var c=document.createElement('input');c.type='checkbox';c.checked=!!lk[s[0]];c.style.cssText='width:22px;height:22px';cb[s[0]]=c;l.appendChild(c);l.appendChild(document.createTextNode('🔒 قفل: '+s[1]));sh.appendChild(l)});
  var n=document.createElement('div');n.className='jm-hint';n.textContent='الألعاب تبقى مقفولة حتى يتم الورد اليومي، إلا في وضع الوالد.';sh.appendChild(n);
