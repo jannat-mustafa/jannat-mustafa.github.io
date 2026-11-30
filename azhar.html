@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1b7a4b"><title>منهج الأزهر — جنة مصطفى</title><link rel="stylesheet" href="app.css">
+<style>body{margin:0;padding:10px;max-width:520px;margin-inline:auto}
+.az-c{background:#fff;border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 1px 3px #0002}
+.az-sj{display:block;width:100%;margin:8px 0;padding:18px;border:0;border-radius:18px;background:#d9f3ee;font:inherit;font-size:20px;font-weight:700;color:#134;box-shadow:0 2px 4px #0002;text-align:right}
+.az-sj small{display:block;font-size:13px;font-weight:400;color:#456}
+.az-un{display:block;width:100%;margin:8px 0;padding:14px;border:0;border-radius:14px;background:#fff;box-shadow:0 1px 3px #0002;font:inherit;font-size:18px;font-weight:700;color:#173;text-align:right}
+.az-it{display:flex;align-items:center;gap:10px;width:100%;margin:6px 0;padding:12px;border:0;border-radius:14px;background:#fff;box-shadow:0 1px 3px #0001;font:inherit;font-size:16px;color:#173;text-align:right}
+.az-k{background:#e8f5ec;border-radius:8px;padding:3px 10px;font-size:13px;color:#1b7a4b;font-weight:700;white-space:nowrap}
+.az-done{color:#2a9d52;font-weight:700;margin-inline-start:auto}
+.az-b{font-size:19px;line-height:1.9;color:#1f2d24;margin:10px 0}
+.az-note{font-size:13px;color:#7a8a80;margin:8px 0}
+.az-o{display:block;width:100%;margin:8px 0;padding:14px;border:2px solid #cfe3d8;border-radius:14px;background:#fff;font:inherit;font-size:18px;min-height:52px;text-align:right}
+.az-o.ok{background:#c9f2d6;border-color:#2a9d52}.az-o.no{background:#ffd5d5;border-color:#d44}
+.az-q{font-size:20px;font-weight:700;margin:6px 0}
+.az-nx{width:100%;border:0;border-radius:14px;padding:14px;background:#1b7a4b;color:#fff;font:inherit;font-size:18px;margin-top:8px}
+.az-ms{display:block;width:100%;border:0;border-radius:14px;padding:14px;background:#2a9d8f;color:#fff;font:inherit;font-size:18px;margin-top:8px;text-decoration:none;text-align:center}
+.az-pr{height:8px;background:#e5e5e5;border-radius:4px;margin:8px 0}.az-pr div{height:8px;background:#2a9d8f;border-radius:4px}
+.az-chip{display:inline-block;background:#ffd166;border-radius:10px;padding:4px 12px;font-size:14px;font-weight:700;color:#5a4400;margin:4px 0}
+</style></head>
+<body data-sec="azhar"><div class="jm-sec" style="padding:0"><a class="back" href="./">🏠 الرئيسية</a></div><h2>🎓 منهج الأزهر — <span id="gr"></span></h2><div id="v"></div>
+<script src="pm.js"></script><script src="azhar-data.js"></script><script>
+(function(){var AR='٠١٢٣٤٥٦٧٨٩';function num(n){return String(n).replace(/\d/g,function(d){return AR[+d]})}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+var V=document.getElementById('v'),D=window.JM_AZ;
+document.getElementById('gr').textContent=D.grade;
+function done(){try{return JSON.parse(localStorage.getItem('jm_az')||'{}')}catch(e){return{}}}
+function mark(id){var d=done();d[id]=1;try{localStorage.setItem('jm_az',JSON.stringify(d))}catch(e){}}
+function isDone(id){return !!done()[id]}
+
+// مولدات أسئلة الرياضيات
+var GEN={
+ num100:function(){var a=rnd(10,99),b=rnd(10,99);if(a===b)b=a+3>99?a-3:a+3;var hi=Math.max(a,b);return{t:'أي عدد أكبر؟',o:sh([String(a),String(b)]),c:String(hi)}},
+ add1:function(){var a=rnd(11,49),b=rnd(11,50);if(a%10+b%10>=10)b-=10;var s=a+b;return{t:num(a)+' + '+num(b)+' = ؟',o:sh([s,s+10,s-10,s+1].map(String)),c:String(s)}},
+ add2:function(){var u1=rnd(2,9),u2=rnd(10-u1,9);var a=rnd(1,3)*10+u1,b=rnd(1,3)*10+u2;var s=a+b;return{t:num(a)+' + '+num(b)+' = ؟',o:sh([s,s+10,s-10,s+2].map(String)),c:String(s)}},
+ sub1:function(){var a=rnd(30,99),b=rnd(11,a-5);var s=a-b;return{t:num(a)+' − '+num(b)+' = ؟',o:sh([s,s+10,s-10,s+1].map(String)),c:String(s)}},
+ tab2:function(){return tab(2)},tab5:function(){return tab(5)},tab10:function(){return tab(10)},
+ shapes:function(){var S=[['المثلث',3],['المربع',4],['الدائرة',0],['المستطيل',4]];var x=S[rnd(0,3)];return{t:'كم ضلعًا لشكل '+x[0]+'؟',o:sh(['٠','٣','٤','٥']),c:num(x[1])}},
+ money:function(){var a=[1,5,10][rnd(0,2)],b=[1,5,10][rnd(0,2)];var s=a+b;return{t:'معك '+num(a)+' جنيه وأعطتك ماما '+num(b)+' جنيه. كم معك الآن؟',o:sh([s,s+5,s-1,s+10].map(function(x){return num(x)+' جنيه'})),c:num(s)+' جنيه'}},
+ clock:function(){var h=rnd(1,12);return{t:'العقرب القصير على '+num(h)+' والطويل على ١٢. كم الساعة؟',o:sh([h,((h)%12)+1,((h+1)%12)+1,((h+4)%12)+1].map(function(x){return 'الساعة '+num(x)})),c:'الساعة '+num(h)}}
+};
+function tab(n){var a=rnd(1,10),s=n*a;return{t:num(a)+' × '+num(n)+' = ؟',o:sh([s,s+n,Math.max(1,s-n),s+2*n].map(String)),c:String(s)}}
+
+function home(){V.textContent='';var d=done();
+ D.subjects.forEach(function(s){var x=el('button','az-sj',s.icon+' '+s.title);
+  var tot=0,dn=0;s.units.forEach(function(u){u.items.forEach(function(){tot++})});
+  s.units.forEach(function(u){u.items.forEach(function(it){if(d[s.id+'|'+u.t+'|'+it.t])dn++})});
+  x.appendChild(el('small',null,num(dn)+' / '+num(tot)+' درس — '+s.src));x.onclick=function(){subj(s)};V.appendChild(x)});
+ var sn=el('div','az-note','قريبًا: '+D.soon.join(' · '));V.appendChild(sn);
+ var rv=el('div','az-chip','الدروس مفتوحة دائمًا — لا تحتاج إتمام الورد');V.appendChild(rv)}
+function subj(s){V.textContent='';back(home);V.appendChild(el('h3',null,s.icon+' '+s.title));
+ s.units.forEach(function(u){var x=el('button','az-un',u.t);x.onclick=function(){unit(s,u)};V.appendChild(x)})}
+function unit(s,u){V.textContent='';back(function(){subj(s)});V.appendChild(el('h3',null,u.t));
+ u.items.forEach(function(it){var id=s.id+'|'+u.t+'|'+it.t;var x=el('button','az-it');
+  x.appendChild(el('span','az-k',it.k));x.appendChild(el('span',null,it.t));
+  if(isDone(id))x.appendChild(el('span','az-done','✅'));
+  x.onclick=function(){lesson(s,u,it)};V.appendChild(x)})}
+function lesson(s,u,it){V.textContent='';back(function(){unit(s,u)});
+ var c=el('div','az-c');c.appendChild(el('span','az-k',it.k));c.appendChild(el('h3',null,it.t));
+ c.appendChild(el('div','az-b',it.b));V.appendChild(c);
+ if(it.mushaf){var m=el('a','az-ms','📖 افتح السورة في المصحف (صفحة '+num(it.mushaf)+')');m.href='mushaf.html#p='+it.mushaf;c.appendChild(m)}
+ if(it.q&&it.q.length)quiz(s,u,it,it.q);
+ else if(it.gen&&GEN[it.gen]){var qs=[];for(var i=0;i<5;i++)qs.push(GEN[it.gen]());quiz(s,u,it,qs)}
+ else{var b=el('button','az-nx','✅ فهمت الدرس');b.onclick=function(){mark(s.id+'|'+u.t+'|'+it.t);unit(s,u)};c.appendChild(b)}}
+function quiz(s,u,it,qs){var Q=sh(qs.map(function(x){var os=x.o.map(function(v){return{v:v,r:v===x.c||String(v)===String(x.c)}});return{t:x.t,o:sh(os)}})),i=0,ok=0;
+ function show(){var old=document.getElementById('azq');if(old)old.remove();
+  var w=el('div','az-c');w.id='azq';var pr=el('div','az-pr');pr.appendChild(document.createElement('div')).style.width=(i/Q.length*100)+'%';w.appendChild(pr);
+  var x=Q[i];w.appendChild(el('div','az-q',x.t));
+  var doneq=false;x.o.forEach(function(o){var b=el('button','az-o',o.v);b.onclick=function(){if(doneq)return;doneq=true;
+   if(o.r){b.classList.add('ok');ok++;setTimeout(next,700)}else{b.classList.add('no');
+    var right=[...w.querySelectorAll('.az-o')].find(function(bb,j){return x.o[j].r});if(right)right.classList.add('ok');
+    setTimeout(next,1400)}};w.appendChild(b)});
+  V.appendChild(w)}
+ function next(){i++;if(i<Q.length)show();else fin()}
+ function fin(){var old=document.getElementById('azq');if(old)old.remove();
+  var w=el('div','az-c');w.style.textAlign='center';
+  w.appendChild(el('div','cp-star',ok===Q.length?'⭐⭐⭐':ok>=Math.ceil(Q.length/2)?'⭐⭐☆':'⭐☆☆'));
+  w.appendChild(el('p',null,'أجبت صح على '+num(ok)+' من '+num(Q.length)));
+  if(ok>=Math.ceil(Q.length/2))mark(s.id+'|'+u.t+'|'+it.t);
+  var b=el('button','az-nx',ok>=Math.ceil(Q.length/2)?'✅ كمّل':'🔁 حاول مرة ثانية');
+  b.onclick=function(){if(ok>=Math.ceil(Q.length/2))unit(s,u);else lesson(s,u,it)};w.appendChild(b);V.appendChild(w);
+  window.scrollTo(0,document.body.scrollHeight)}
+ show()}
+function back(fn){var b=el('button','az-nx','🔙 رجوع');b.style.background='#fff';b.style.color='#1b7a4b';b.style.border='2px solid #1b7a4b';b.onclick=fn;V.appendChild(b)}
+home()})();
+</script></body></html>
