@@ -39,3 +39,33 @@ body{background:linear-gradient(#fff7e0,#f6f1e6 220px)}
 .jm-tabs button[data-lk]{opacity:.5}
 .jm-btn{border-radius:16px;box-shadow:0 4px 0 #14804a}
 .jm-btn.jm-big{box-shadow:0 4px 0 #b8631b}
+/* full-screen sections on phones */
+@media (max-width:700px){
+ html,body{margin:0}
+ .jm-sec,body[data-sec]{max-width:none!important;padding-left:6px!important;padding-right:6px!important}
+ .jm-page{border:0!important;padding:0!important;border-radius:0!important;background:transparent!important}
+ .jm-page img,.jm-imgp img{width:100vw!important;max-width:none!important;margin-inline:calc(50% - 50vw)!important;border-radius:0!important;display:block}
+ body[data-sec=mushaf]{padding:0!important}
+ body[data-sec=mushaf] .rb{padding:2px 6px;margin:0!important;position:sticky;top:0;background:#f6f1e6;z-index:5}
+ body[data-sec=mushaf] .rb a,body[data-sec=mushaf] .rb button,body[data-sec=mushaf] .rb select,body[data-sec=mushaf] .rb input{padding:5px 8px}
+ .jm-tabs,.jm-top{border-radius:0!important}
+}
+#jm-zoom{position:fixed;inset:0;z-index:100000;background:#111;overflow:auto;-webkit-overflow-scrolling:touch}
+#jm-zoom img{display:block;width:100%;height:auto;background:#d6f0d6}
+#jm-zoom .zb{position:fixed;top:8px;right:8px;z-index:2;display:flex;gap:8px}
+#jm-zoom .zb button{font:inherit;font-size:16px;border:0;border-radius:16px;padding:8px 14px;background:#fffffff0;box-shadow:0 1px 4px #0006}
+/* wird: page image alone, full screen, thin bar */
+body.jm-wfs{background:#f6f1e6}
+body.jm-wfs .jm-root{padding:0!important;max-width:none!important}
+body.jm-wfs:not(.jm-wmenu) .jm-top,body.jm-wfs:not(.jm-wmenu) .jm-tabs{display:none!important}
+body.jm-wfs.jm-wmenu .jm-top{margin-top:44px}
+body.jm-wfs main>.jm-card:nth-child(-n+2){display:none!important}
+body.jm-wfs main>.jm-page{margin:0!important;padding:0!important}
+body.jm-wfs main>.jm-page>div:first-child{display:none}
+body.jm-wfs main>.jm-page img{width:100vw!important;margin:0!important}
+body.jm-wfs main>*:not(.jm-page){margin-left:8px;margin-right:8px}
+body.jm-wfs main{padding-top:44px}
+#jm-wbar{position:fixed;top:0;left:0;right:0;height:42px;z-index:8000;display:none;align-items:center;gap:6px;padding:0 6px;background:#1b7a4b;color:#fff;font-size:13px;box-shadow:0 1px 4px #0004;direction:rtl}
+body.jm-wfs #jm-wbar{display:flex}
+#jm-wbar .t{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#jm-wbar button{font:inherit;font-size:13px;border:0;border-radius:12px;padding:6px 10px;background:#fffffff0;color:#1f2d24;white-space:nowrap}
