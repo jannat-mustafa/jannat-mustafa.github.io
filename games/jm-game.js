@@ -54,8 +54,8 @@ setInterval(function(){
  var lim=glimit();if(lim<=0)return;
  var used=glog(5);
  if(used>=900&&!warned15){warned15=true;
-  var b1=bigBtn('✅ خلاص اتحركت',function(){var g=document.getElementById('jm-brk');if(g)g.remove()});
-  ovlay('jm-brk','🤸 استراحة حركة!','لعبت ربع ساعة — قوم اتحرك ٥ دقايق: امشِ في المكان، افتح ذراعيك، وخد نفس عميق. وبعدين ارجع كمّل.',[b1])}
+  var b0=bigBtn('🤸 افتح ركن الحركة',function(){location.href='../haraka.html'});var b1=bigBtn('✅ خلاص اتحركت',function(){var g=document.getElementById('jm-brk');if(g)g.remove()});
+  ovlay('jm-brk','🤸 استراحة حركة!','لعبت ربع ساعة — قوم اتحرك ٥ دقايق: امشِ في المكان، افتح ذراعيك، وخد نفس عميق. وبعدين ارجع كمّل.',[b0,b1])}
  if(lim*60-used<=300&&used<lim*60&&!warnedEnd){warnedEnd=true;
   var t=el('div',null,'⏳ فاضل ٥ دقايق ونرتاح يا بطل 💚');t.style.cssText='position:fixed;top:48px;left:50%;transform:translateX(-50%);z-index:99999;background:#1b7a4b;color:#fff;border-radius:14px;padding:10px 16px;font-size:16px;box-shadow:0 2px 8px #0004';document.body.appendChild(t);setTimeout(function(){t.remove()},7000)}
  if(used>=lim*60&&!document.getElementById('jm-rest')){

@@ -3,7 +3,7 @@
 var SH='jm-sh-v1',RT='jm-rt-v1';
 var SHELL=['./','index.html','app.html','mushaf.html','stories.html','quiz.html','course.html','tafsir.html','soon.html',
 'app.css','app.js','pm.js','parent.js','adhkar.js','pages.js','icons.js','mushaf.js','photo.js',
-'azhar.html','azhar-data.js','scene.html','scene25.html','scene25.js','scene25_fallback.html','scene3d.html','scene3d.js','scene_video.html','scenevideo.js',
+'azhar.html','haraka.html','azhar-data.js','scene.html','scene25.html','scene25.js','scene25_fallback.html','scene3d.html','scene3d.js','scene_video.html','scenevideo.js',
 'AmiriQuran.woff2','AmiriQuran.woff','UthmanicHafs.woff2'];
 
 self.addEventListener('install',function(e){

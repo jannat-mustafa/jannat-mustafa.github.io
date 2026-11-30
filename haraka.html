@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1b7a4b"><title>ركن الحركة — جنة مصطفى</title><link rel="stylesheet" href="app.css">
+<style>body{margin:0;padding:10px;max-width:520px;margin-inline:auto;text-align:center}
+.hk-c{background:#fff;border-radius:16px;padding:16px;margin:10px 0;box-shadow:0 1px 3px #0002}
+.hk-lv{display:block;width:100%;margin:8px 0;padding:18px;border:0;border-radius:18px;background:#d9f3ee;font:inherit;font-size:20px;font-weight:700;color:#134;box-shadow:0 2px 4px #0002}
+.hk-lv small{display:block;font-size:13px;font-weight:400;color:#456}
+.hk-stage{position:relative;height:300px;background:linear-gradient(#dff3e6,#c9ecd6);border-radius:18px;overflow:hidden;margin:10px 0}
+.hk-name{font-size:22px;font-weight:700;color:#173;margin:8px 0}
+.hk-count{font-size:44px;font-weight:700;color:#1b7a4b}
+.hk-stop{position:fixed;bottom:14px;left:14px;z-index:9000;border:0;border-radius:14px;background:#d44;color:#fff;font:inherit;font-size:18px;padding:12px 22px;box-shadow:0 2px 6px #0004}
+.hk-warn{background:#fff6dd;border-radius:12px;padding:12px;font-size:16px;color:#7a5c14;margin:8px 0}
+/* شخصية الولد — SVG متحركة */
+#boy{width:170px;height:270px;position:absolute;bottom:8px;left:50%;transform:translateX(-50%)}
+.limb{transform-box:fill-box;transform-origin:top center;transition:transform .1s}
+@keyframes hkArms{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-150deg)}}
+@keyframes hkArmsR{0%,100%{transform:rotate(0deg)}50%{transform:rotate(150deg)}}
+@keyframes hkMarchL{0%,100%{transform:rotate(25deg)}50%{transform:rotate(-25deg)}}
+@keyframes hkMarchR{0%,100%{transform:rotate(-25deg)}50%{transform:rotate(25deg)}}
+@keyframes hkBend{0%,100%{transform:rotate(0)}50%{transform:rotate(45deg)}}
+@keyframes hkSquat{0%,100%{transform:translateY(0)}50%{transform:translateY(34px)}}
+@keyframes hkJump{0%,100%{transform:translateY(0)}50%{transform:translateY(-26px)}}
+@keyframes hkTwist{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+@keyframes hkBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.ex-march .leg-l{animation:hkMarchL .7s infinite}.ex-march .leg-r{animation:hkMarchR .7s infinite}
+.ex-arms .arm-l{animation:hkArms 1s infinite}.ex-arms .arm-r{animation:hkArmsR 1s infinite}
+.ex-toe .torso{animation:hkBend 1.4s infinite;transform-box:fill-box;transform-origin:center bottom}
+.ex-squat .boyin{animation:hkSquat 1.2s infinite}
+.ex-knees .leg-l{animation:hkMarchL .45s infinite}.ex-knees .leg-r{animation:hkMarchR .45s infinite}.ex-knees .boyin{animation:hkJump .45s infinite}
+.ex-jack .arm-l{animation:hkArms .8s infinite}.ex-jack .arm-r{animation:hkArmsR .8s infinite}.ex-jack .boyin{animation:hkJump .8s infinite}
+.ex-twist .torso{animation:hkTwist 1.2s infinite;transform-box:fill-box;transform-origin:center bottom}
+.ex-calm .boyin{animation:hkBreathe 3.5s infinite}
+</style></head>
+<body data-sec="haraka"><div class="jm-sec" style="padding:0"><a class="back" href="./">🏠 الرئيسية</a></div><h2>🤸 ركن الحركة</h2><div id="v"></div>
+<script src="pm.js"></script><script>
+(function(){
+var AR='٠١٢٣٤٥٦٧٨٩';function num(n){return String(n).replace(/\d/g,function(d){return AR[+d]})}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+var V=document.getElementById('v');
+var EX=[
+ {id:'march',n:'مشي في المكان + دوران الكتفين',d:30},
+ {id:'arms',n:'فتح وغلق الذراعين',d:30},
+ {id:'toe',n:'لمس أصابع القدم (ببطء)',d:30},
+ {id:'squat',n:'قرفصاء خفيفة والذراعان للأمام',d:30},
+ {id:'knees',n:'جري في المكان بركب عالية',d:30},
+ {id:'jack',n:'جامبينج جاك خفيف',d:30},
+ {id:'twist',n:'لف الجذع يمين وشمال',d:30},
+ {id:'calm',n:'تهدئة: تمدد وتنفس عميق',d:30}];
+var LEVELS=[['سهل','٣ تمارين',[0,1,7]],['متوسط','٦ تمارين',[0,1,2,3,5,7]],['كامل','٨ تمارين',[0,1,2,3,4,5,6,7]]];
+function boySVG(){return '<svg id="boy" viewBox="0 0 100 160"><g class="boyin">'+
+ '<circle cx="50" cy="22" r="12" fill="#f4c88f"/>'+ // رأس
+ '<path d="M38 14 q12 -10 24 0 l0 4 q-12 -6 -24 0 z" fill="#4a3728"/>'+ // شعر
+ '<g class="torso"><rect x="38" y="34" width="24" height="34" rx="8" fill="#2a9d8f"/>'+ // تيشيرت محتشم
+ '<rect class="limb arm-l" x="30" y="36" width="8" height="30" rx="4" fill="#f4c88f"/>'+
+ '<rect class="limb arm-r" x="62" y="36" width="8" height="30" rx="4" fill="#f4c88f"/></g>'+
+ '<rect class="limb leg-l" x="40" y="66" width="9" height="34" rx="4" fill="#3b5ba9"/>'+ // بنطلون
+ '<rect class="limb leg-r" x="51" y="66" width="9" height="34" rx="4" fill="#3b5ba9"/>'+
+ '<rect x="38" y="98" width="13" height="6" rx="3" fill="#333"/><rect x="49" y="98" width="13" height="6" rx="3" fill="#333"/>'+
+ '</g></svg>'}
+function mv(){try{return JSON.parse(localStorage.getItem('jm_move')||'{}')}catch(e){return{}}}
+function mvSave(o){try{localStorage.setItem('jm_move',JSON.stringify(o))}catch(e){}}
+function home(){V.textContent='';
+ var c=el('div','hk-c');c.appendChild(el('b',null,'هيّا نتحرك يا بطل! 💪'));
+ c.appendChild(el('p','jm-lockmsg','شاهد التمرين وقلّده. كل تمرين ٣٠ ثانية.'));
+ c.appendChild(el('div','hk-warn','⚠️ اتأكد إن المكان حواليك فاضي وإن الأرض مش زلقة. لو عندك أي ظرف صحي، اسأل بابا أو ماما الأول.'));
+ V.appendChild(c);
+ LEVELS.forEach(function(L,i){var b=el('button','hk-lv',L[0]);b.appendChild(el('small',null,L[1]+' · حوالي '+num(L[2].length/2)+' دقائق'));b.onclick=function(){start(L[2])};V.appendChild(b)});
+ var m=mv();if(m.streak)V.appendChild(el('div','hk-c','🔥 أيام الحركة متتالية: '+num(m.streak)+' · ⭐ نجوم اللياقة: '+num(m.stars||0)))}
+function start(list){var i=0;
+ function next(){if(i>=list.length)return fin();
+  var ex=EX[list[i]];V.textContent='';
+  var st=el('div','hk-stage');st.innerHTML=boySVG();var svg=st.firstChild;
+  V.appendChild(el('div','hk-name',num(i+1)+' / '+num(list.length)+' — '+ex.n));V.appendChild(st);
+  var cd=el('div','hk-count',num(ex.d));V.appendChild(cd);
+  var stop=el('button','hk-stop','⏹ وقّف');stop.onclick=home;document.body.appendChild(stop);
+  requestAnimationFrame(function(){svg.classList.add('ex-'+ex.id)});
+  var left=ex.d,iv=setInterval(function(){left--;cd.textContent=num(Math.max(left,0));if(left<=0){clearInterval(iv);stop.remove();i++;next()}},1000)}
+ function fin(){V.textContent='';var m=mv(),t=new Date().toLocaleDateString('sv');
+  var y=new Date(Date.now()-864e5).toLocaleDateString('sv');
+  m.streak=(m.last===t)?m.streak:(m.last===y?(m.streak||0)+1:1);m.last=t;m.stars=(m.stars||0)+1;m.log=m.log||{};m.log[t]=1;mvSave(m);
+  var c=el('div','hk-c');c.style.textAlign='center';c.appendChild(el('div',null,'⭐'));
+  c.appendChild(el('h3',null,'ما شاء الله! خلّصت حصة الحركة'));
+  c.appendChild(el('p',null,'خدت نجمة لياقة! أيامك المتتالية: '+num(m.streak)));
+  var b=el('button','hk-lv','🏠 الرئيسية');b.onclick=function(){location.href='./'};c.appendChild(b);V.appendChild(c)}
+ next()}
+home()})();
+</script></body></html>

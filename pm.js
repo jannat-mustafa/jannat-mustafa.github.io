@@ -1,5 +1,5 @@
 (function(){
-window.JM_SECS=[['mushaf','المصحف'],['tafsir','التفسير'],['wird','الورد'],['adhkar','الأذكار'],['stories','القصص والفيديوهات'],['games','الألعاب'],['quiz','المسابقات والألغاز'],['english','الإنجليزي'],['azhar','منهج الأزهر']];
+window.JM_SECS=[['mushaf','المصحف'],['tafsir','التفسير'],['wird','الورد'],['adhkar','الأذكار'],['stories','القصص والفيديوهات'],['games','الألعاب'],['quiz','المسابقات والألغاز'],['english','الإنجليزي'],['azhar','منهج الأزهر'],['haraka','ركن الحركة']];
 window.jmPM=function(){try{return sessionStorage.getItem('jm_pm')==='1'}catch(e){return false}};
 window.jmSetPM=function(v){try{if(v){sessionStorage.setItem('jm_pm','1');sessionStorage.setItem('jm_who','parent')}else{sessionStorage.removeItem('jm_pm');sessionStorage.setItem('jm_who','child')}}catch(e){}};
 window.jmLocks=function(){try{return JSON.parse(localStorage.getItem('jm_lock'))||{}}catch(e){return{}}};
