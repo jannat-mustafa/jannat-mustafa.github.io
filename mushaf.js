@@ -17,6 +17,7 @@ function buildLines(page){var pg=P.pages[page],first={},st=surahStarts();
  for(var l=1;l<=total;l++){if(pg[l])lines.push({kind:'text',words:pg[l]});else if(spec[l])lines.push(spec[l])}
  return lines}
 var BAS='بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ';
+var MODE='img';try{MODE=localStorage.getItem('jm_rmode')==='txt'?'txt':'img'}catch(e){}
 var cur=1;try{cur=Math.min(TOTAL,Math.max(1,+localStorage.getItem('jm_rp')||1))}catch(e){}
 var hm=/#j=(\d+)/.exec(location.hash),hp=/#p=(\d+)/.exec(location.hash);if(hm){for(var q0=1;q0<=TOTAL;q0++){if(P.juz[q0]===+hm[1]){cur=q0;break}}}else if(hp)cur=Math.min(TOTAL,Math.max(1,+hp[1]));
 var box=document.getElementById('page');
@@ -24,6 +25,7 @@ function surahsOn(page){var s=[];Object.keys(P.pages[page]).forEach(function(k){
 function render(){
  try{localStorage.setItem('jm_rp',cur)}catch(e){}
  document.getElementById('pn').value=cur;
+ if(MODE==='img'){box.innerHTML='';var wr=el('div','jm-imgp');var im=el('img');im.alt='صفحة '+num(cur)+' من مصحف المدينة النبوية';im.src='mushaf-img/'+String(cur).padStart(3,'0')+'.webp';im.style.cssText='width:100%;height:auto;display:block;border-radius:8px;background:#d6f0d6';wr.appendChild(im);var cr=el('div',null,'صفحة المصحف كما نشرها مجمع الملك فهد لطباعة المصحف الشريف (مصحف المدينة النبوية، رواية حفص، طبعة ١٤٤١هـ) دون تعديل.');cr.style.cssText='font-size:11px;color:#7a867e;text-align:center;margin:6px 0';wr.appendChild(cr);box.appendChild(wr);var ss0=surahsOn(cur);var jl0=document.getElementById('surah');if(jl0)jl0.value=ss0[0];var jz0=document.getElementById('juz');if(jz0)jz0.value=P.juz[cur]||1;if(cur<TOTAL){var pre=new Image();pre.src='mushaf-img/'+String(cur+1).padStart(3,'0')+'.webp'}return}
  var lines=buildLines(cur),ss=surahsOn(cur);
  box.innerHTML='';var pageEl=el('div','jm-page');
  var ph=el('div','jm-ph');ph.appendChild(el('span',null,P.banner[ss[ss.length-1]]||''));ph.appendChild(el('span',null,'الجزء '+num(P.juz[cur]||'')));pageEl.appendChild(ph);
@@ -51,7 +53,7 @@ function go(p){cur=Math.min(TOTAL,Math.max(1,p|0));render();window.scrollTo(0,0)
 window.addEventListener('resize',function(){var pe=document.querySelector('.jm-page');if(pe)fit(pe,pe.querySelector('.jm-pl'))});
 // controls
 var firstPage={};for(var p=1;p<=TOTAL;p++){var pg=P.pages[p];if(!pg)continue;Object.keys(pg).forEach(function(k){pg[k].forEach(function(w){if(w[2]===1&&!w[3]&&firstPage[w[1]]==null)firstPage[w[1]]=p})})}
-if(!window.jmColr)document.getElementById('tjrow').style.display='none';
+
 var sel=document.getElementById('surah');for(var s=1;s<=114;s++){var o=el('option',null,s+' - '+sn(P.banner[s]||''));o.value=s;sel.appendChild(o)}
 sel.onchange=function(){go(firstPage[sel.value]||1)};
 var jsel=document.getElementById('juz'),jf={};for(var q=1;q<=TOTAL;q++){var j=P.juz[q];if(j&&jf[j]==null)jf[j]=q}
@@ -59,11 +61,13 @@ for(var j2=1;j2<=30;j2++){var o2=el('option',null,'الجزء '+num(j2));o2.valu
 jsel.onchange=function(){go(jf[jsel.value]||1)};
 document.getElementById('prev').onclick=function(){go(cur-1)};document.getElementById('next').onclick=function(){go(cur+1)};
 document.getElementById('pn').onchange=function(){go(+this.value)};
+var md=document.getElementById('md');function mdUi(){md.textContent=MODE==='img'?'📖 عرض النص بألوان التجويد':'🖼 صفحة المصحف المطبوعة (مجمع الملك فهد)';document.getElementById('tjrow').style.display=(MODE==='txt'&&window.jmColr)?'block':'none';if(MODE==='img')document.getElementById('legend').style.display='none'}
+md.onclick=function(){MODE=MODE==='img'?'txt':'img';try{localStorage.setItem('jm_rmode',MODE)}catch(e){}mdUi();tjUi();render()};
 var tg=document.getElementById('tj'),lg=document.getElementById('legend');
-function tjUi(){tg.textContent=tjOn?'🎨 إخفاء ألوان التجويد':'🎨 ألوان التجويد';lg.style.display=tjOn?'block':'none'}
+function tjUi(){if(MODE==='img'){lg.style.display='none';return}tg.textContent=tjOn?'🎨 إخفاء ألوان التجويد':'🎨 ألوان التجويد';lg.style.display=tjOn?'block':'none'}
 tg.onclick=function(){tjOn=!tjOn;try{localStorage.setItem('jm_tj',tjOn?'1':'0')}catch(e){}tjUi();render()};
 window.jmLegend.forEach(function(v){var s=el('span');var b=el('b');b.style.background=v[0];s.appendChild(b);s.appendChild(document.createTextNode(v[1]));lg.firstChild.appendChild(s)});document.getElementById('lnote').textContent=window.jmLegendNote;
-tjUi();
+mdUi();tjUi();
 var tx=null;document.addEventListener('touchstart',function(e){tx=e.touches[0].clientX});
 document.addEventListener('touchend',function(e){if(tx==null)return;var dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>70){if(dx>0)go(cur+1);else go(cur-1)}});
 render();
