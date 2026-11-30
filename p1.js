@@ -46,8 +46,13 @@ function moodCard(){var c=el('div','jm-card');c.id='jm-mood';
  c.appendChild(row);return c}
 
 // المراجعة المتباعدة: صفحة من أسبوع فات + صفحة من شهر فات
+function curUnit(){var els=document.querySelectorAll('.jm-root main .jm-card.jm-head .jm-small,.jm-root main .jm-card.jm-head div,.jm-root main .jm-card.jm-head span');
+ for(var i=0;i<els.length;i++){var m=/الوحدة\s*([0-9٠-٩]+)\s*من/.exec(els[i].textContent);
+  if(m)return +m[1].replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)})-1}
+ return null}
 function revCard(){var U=window.jmUnits||[];if(!U.length)return null;
- var s=st(),cur=(s.doneDate===today())?(s.done||0)-1:(s.done||0);
+ var s=st(),cur=curUnit();
+ if(cur==null)cur=(s.doneDate===today())?(s.done||0)-1:(s.done||0);
  try{var o=JSON.parse(localStorage.getItem('jm_pw')||'{}');if(o.u!=null)cur=o.u}catch(e){}
  if(cur<7)return null;
  var rv=s.revd||{};if(rv.d!==today())rv={d:today(),w:false,m:false};
