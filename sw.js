@@ -9,8 +9,20 @@ var SHELL=['./','index.html','app.html','mushaf.html','stories.html','quiz.html'
 self.addEventListener('install',function(e){
  e.waitUntil(caches.open(SH).then(function(c){return c.addAll(SHELL).catch(function(){})}).then(function(){return self.skipWaiting()}));
 });
+// one-time targeted purge of stale English audio / lesson timings from the runtime cache (Quran/tafsir audio untouched)
+function purgeEn2(){
+ return caches.open(RT).then(function(c){
+  var flag=new Request(location.origin+'/__jm_purged_en2_1');
+  return c.match(flag).then(function(done){
+   if(done)return;
+   return c.keys().then(function(ks){
+    return Promise.all(ks.filter(function(r){var p=new URL(r.url).pathname;return /\/audio\/en2v?\//.test(p)||/\/video\/lessons\.json$/.test(p)}).map(function(r){return c.delete(r)}));
+   }).then(function(){return c.put(flag,new Response('1'))});
+  });
+ }).catch(function(){});
+}
 self.addEventListener('activate',function(e){
- e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){if(k!==SH&&k!==RT)return caches.delete(k)}))}).then(function(){return self.clients.claim()}));
+ e.waitUntil(Promise.all([caches.keys().then(function(ks){return Promise.all(ks.map(function(k){if(k!==SH&&k!==RT)return caches.delete(k)}))}),purgeEn2()]).then(function(){return self.clients.claim()}));
 });
 
 function rangeResponse(req,res){
