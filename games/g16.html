@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1b7a4b"><title>ذاكرة الأصوات - جنة مصطفى</title><link rel="stylesheet" href="../app.css">
+<style>body{margin:0;padding:10px;max-width:520px;margin-inline:auto}.cp-c{background:#fff;border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 1px 3px #0002;text-align:center}.cp-nx{width:100%;border:0;border-radius:14px;padding:14px;background:#1b7a4b;color:#fff;font:inherit;font-size:18px;margin-top:8px}.cp-star{font-size:44px;text-align:center;letter-spacing:6px}
+.gb-lv{display:block;width:100%;margin:8px 0;padding:16px;border:0;border-radius:16px;background:#d9f3ee;font:inherit;font-size:20px;font-weight:700;color:#134;box-shadow:0 2px 4px #0002}.gb-lv small{display:block;font-size:13px;font-weight:400;color:#456}
+.gb-opts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}.gb-o{border:0;border-radius:16px;background:#fff;box-shadow:0 2px 5px #0003;font:inherit;font-size:24px;padding:12px 16px;min-width:64px}.gb-o.ok{background:#c9f2d6}.gb-o.try{background:#fff1c9}
+.gb-fb{min-height:26px;font-size:18px;font-weight:700;color:#173;margin:6px 0}.gb-info{font-size:15px;color:#456;margin:4px 0}.gb-lab{font-size:20px;font-weight:700;color:#173;margin:10px 0;text-align:center}
+.gb-pads{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px auto;max-width:320px}.gb-pad{border:0;border-radius:18px;min-height:110px;font-size:44px;box-shadow:0 3px 6px #0003;opacity:.55}.gb-pad.on{opacity:1;transform:scale(1.04)}.gb-pad.p0{background:#ffd9d9}.gb-pad.p1{background:#d9ecff}.gb-pad.p2{background:#d9f3dc}.gb-pad.p3{background:#fff3c9}</style></head>
+<body data-sec="games"><div class="jm-sec" style="padding:0"><a class="back" href="../">🏠 الرئيسية</a></div><h2 id="ttl">🎵 ذاكرة الأصوات</h2><div id="v"></div>
+<script src="../pm.js"></script><script src="jm-game.js"></script><script>
+(function(){var V=document.getElementById('v'),J=window.JMG,el=J.el,num=J.num;
+var tm=null,tt=null;function cleanup(){if(tm){tm.stop();if(tm.el&&tm.el.remove)tm.el.remove()}if(tt){clearTimeout(tt);tt=null}}
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+var LV=[['سهل','🌱'],['متوسط','🌿'],['صعب','🌳']];
+function suggested(){for(var l=1;l<3;l++){if(J.best('g16_'+l)<2)return l}return 3}
+function home(){cleanup();V.textContent='';var p=el('p',null,'الأزرار هتنور وتصوّت بنغمة بالترتيب. اسمع وشوف كويس، وبعدين دوس عليها بنفس الترتيب!');p.style.textAlign='center';V.appendChild(p);var sg=suggested();
+ LV.forEach(function(L,i){var b=el('button','gb-lv',L[1]+' '+L[0]+(i+1===sg?' 👈':''));var s=J.best('g16_'+(i+1));b.appendChild(el('small',null,s?'★'.repeat(s)+'☆'.repeat(3-s):'☆☆☆'));b.onclick=function(){play(i+1)};V.appendChild(b)});
+ var a=el('button','cp-nx','🏠 الرئيسية');a.style.cssText='background:#fff;color:#1b7a4b;border:2px solid #1b7a4b';a.onclick=function(){location.href='../'};V.appendChild(a)}
+function stars(first,total){var r=total?first/total:0;return r>=0.8?3:r>=0.55?2:1}
+function wrap(lv,first,total,timed){cleanup();var st=stars(first,total);
+ J.end(V,{game:'g16_'+lv,stars:st,pts:st*5+first,msg:(timed?'انتهى الوقت! ':'')+'جاوبت '+num(first)+' من '+num(total)+' من أول مرة'+(st==3?' — ما شاء الله!':' — كل مرة بتتحسن 💪'),replay:function(){play(lv)}});
+ if(st>=2&&lv<3){var b=el('button','cp-nx','⏫ جرّب المستوى الأصعب');b.onclick=function(){play(lv+1)};V.appendChild(b)}}
+
+var TONES=[262,330,392,523],ICONS=['🔴','🔵','🟢','🟡'];var ac=null;
+function tone(i){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain();o.frequency.value=TONES[i];o.type='sine';g.gain.setValueAtTime(0.2,ac.currentTime);g.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+0.35);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+0.4)}catch(e){}}
+function play(lv){cleanup();V.textContent='';var startLen=lv+1,seq=[],pos=0,round=0,first=0,totalQ=0,done=false;
+ tm=J.timer(240,function(){if(!done){done=true;wrap(lv,first,totalQ,true)}});document.body.appendChild(tm.el);
+ var lab=el('div','gb-lab'),pads=el('div','gb-pads'),fb=el('div','gb-fb');V.appendChild(lab);V.appendChild(pads);V.appendChild(fb);
+ var btns=ICONS.map(function(ic,k){var b=el('button','gb-pad p'+k,ic);b.onclick=function(){if(done)return;flash(k);
+  if(k==seq[pos]){pos++;if(pos>=seq.length){first++;totalQ++;fb.textContent='✅ برافو!';lock(true);tt=setTimeout(function(){extend()},800)}}
+  else{totalQ++;fb.textContent='اسمع تاني وركّز 🙂';lock(true);tt=setTimeout(function(){showSeq()},700)}};pads.appendChild(b);return b});
+ function flash(k){btns[k].classList.add('on');tone(k);setTimeout(function(){btns[k].classList.remove('on')},380)}
+ function lock(on){btns.forEach(function(b){b.disabled=on})}
+ function showSeq(){lab.textContent='👀 اسمع وشوف…';lock(true);pos=0;var k=0;
+  var iv=setInterval(function(){if(done){clearInterval(iv);return}if(k>=seq.length){clearInterval(iv);lab.textContent='🎧 دلوقتي دورك! دوس بنفس الترتيب';lock(false);return}flash(seq[k]);k++},620)}
+ function extend(){if(round>=6){done=true;wrap(lv,first,totalQ,false);return}seq.push(rnd(0,3));round++;showSeq()}
+ seq=[];for(var i=0;i<startLen;i++)seq.push(rnd(0,3));round=1;showSeq()}
+
+if(J.gate(V))home();
+})();
+</script></body></html>

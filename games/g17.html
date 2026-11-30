@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1b7a4b"><title>حروف متقطعة - جنة مصطفى</title><link rel="stylesheet" href="../app.css">
+<style>body{margin:0;padding:10px;max-width:520px;margin-inline:auto}.cp-c{background:#fff;border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 1px 3px #0002;text-align:center}.cp-nx{width:100%;border:0;border-radius:14px;padding:14px;background:#1b7a4b;color:#fff;font:inherit;font-size:18px;margin-top:8px}.cp-star{font-size:44px;text-align:center;letter-spacing:6px}
+.gb-lv{display:block;width:100%;margin:8px 0;padding:16px;border:0;border-radius:16px;background:#d9f3ee;font:inherit;font-size:20px;font-weight:700;color:#134;box-shadow:0 2px 4px #0002}.gb-lv small{display:block;font-size:13px;font-weight:400;color:#456}
+.gb-opts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}.gb-o{border:0;border-radius:16px;background:#fff;box-shadow:0 2px 5px #0003;font:inherit;font-size:24px;padding:12px 16px;min-width:64px}.gb-o.ok{background:#c9f2d6}.gb-o.try{background:#fff1c9}
+.gb-fb{min-height:26px;font-size:18px;font-weight:700;color:#173;margin:6px 0}.gb-info{font-size:15px;color:#456;margin:4px 0}.gb-lab{font-size:20px;font-weight:700;color:#173;margin:10px 0;text-align:center}
+.gb-word{display:flex;gap:8px;justify-content:center;margin:12px 0;direction:rtl}.gb-ltr{border:0;border-radius:12px;background:#fff;box-shadow:0 2px 4px #0002;font:inherit;font-size:32px;font-weight:700;color:#173;min-width:52px;padding:8px 0}.gb-ltr.used{opacity:.3}.gb-slot2{border-radius:12px;border:2px dashed #8fb8a6;background:#e8f5ec;min-width:52px;min-height:52px;font-size:32px;font-weight:700;color:#173;text-align:center;line-height:52px}</style></head>
+<body data-sec="games"><div class="jm-sec" style="padding:0"><a class="back" href="../">🏠 الرئيسية</a></div><h2 id="ttl">🔤 حروف متقطعة</h2><div id="v"></div>
+<script src="../pm.js"></script><script src="jm-game.js"></script><script>
+(function(){var V=document.getElementById('v'),J=window.JMG,el=J.el,num=J.num;
+var tm=null,tt=null;function cleanup(){if(tm){tm.stop();if(tm.el&&tm.el.remove)tm.el.remove()}if(tt){clearTimeout(tt);tt=null}}
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+var LV=[['سهل','🌱'],['متوسط','🌿'],['صعب','🌳']];
+function suggested(){for(var l=1;l<3;l++){if(J.best('g17_'+l)<2)return l}return 3}
+function home(){cleanup();V.textContent='';var p=el('p',null,'حروف الكلمة متلخبطة! دوس على الحروف بالترتيب الصح عشان تكوّن الكلمة اللي في الصورة.');p.style.textAlign='center';V.appendChild(p);var sg=suggested();
+ LV.forEach(function(L,i){var b=el('button','gb-lv',L[1]+' '+L[0]+(i+1===sg?' 👈':''));var s=J.best('g17_'+(i+1));b.appendChild(el('small',null,s?'★'.repeat(s)+'☆'.repeat(3-s):'☆☆☆'));b.onclick=function(){play(i+1)};V.appendChild(b)});
+ var a=el('button','cp-nx','🏠 الرئيسية');a.style.cssText='background:#fff;color:#1b7a4b;border:2px solid #1b7a4b';a.onclick=function(){location.href='../'};V.appendChild(a)}
+function stars(first,total){var r=total?first/total:0;return r>=0.8?3:r>=0.55?2:1}
+function wrap(lv,first,total,timed){cleanup();var st=stars(first,total);
+ J.end(V,{game:'g17_'+lv,stars:st,pts:st*5+first,msg:(timed?'انتهى الوقت! ':'')+'جاوبت '+num(first)+' من '+num(total)+' من أول مرة'+(st==3?' — ما شاء الله!':' — كل مرة بتتحسن 💪'),replay:function(){play(lv)}});
+ if(st>=2&&lv<3){var b=el('button','cp-nx','⏫ جرّب المستوى الأصعب');b.onclick=function(){play(lv+1)};V.appendChild(b)}}
+
+var W={1:[['☀️','شمس'],['🌙','قمر'],['🚪','باب'],['💧','ماء'],['🐟','سمك'],['🏠','بيت'],['🌳','شجر'],['👋','يد']],
+ 2:[['📖','كتاب'],['🕌','مسجد'],['🎈','بالون'],['🍎','تفاح'],['🐦','عصفور'],['🚗','سيارة'],['⭐','نجمة'],['👂','أذن']],
+ 3:[['🌈','قوس قزح'],['🐘','فيل'],['🦁','أسد'],['🚲','دراجة'],['✏️','قلم'],['🦷','سنّة'],['🪟','نافذة'],['🌊','موجة']]};
+function play(lv){cleanup();V.textContent='';var list=J.sh(W[lv]),Q=list.length,i=0,first=0,done=false;
+ tm=J.timer(240,function(){if(!done){done=true;wrap(lv,first,Q,true)}});document.body.appendChild(tm.el);
+ var cnt=el('div','g-count'),box=el('div');V.appendChild(cnt);V.appendChild(box);
+ function next(){if(i>=Q){done=true;wrap(lv,first,Q,false);return}
+  var w=list[i],letters=w[1].split(''),tried=false,pos=0;cnt.textContent=num(i+1)+' / '+num(Q);box.textContent='';
+  box.appendChild(el('div','gb-lab',w[0]));
+  var slots=el('div','gb-word');letters.forEach(function(){slots.appendChild(el('div','gb-slot2',''))});box.appendChild(slots);
+  var fb=el('div','gb-fb'),wr=el('div','gb-word');
+  var order=letters.map(function(_,k){return k});order=J.sh(order);
+  order.forEach(function(k){var b=el('button','gb-ltr',letters[k]);b.onclick=function(){if(done||b.classList.contains('used'))return;
+   if(k===pos){b.classList.add('used');slots.children[pos].textContent=letters[k];pos++;
+    if(pos>=letters.length){if(!tried)first++;fb.textContent='✅ أحسنت! '+w[1];wr.querySelectorAll('button').forEach(function(x){x.disabled=true});i++;tt=setTimeout(next,1000)}}
+   else{tried=true;fb.textContent='جرّب حرف تاني، إيه أول حرف في الكلمة؟ 🙂'}};wr.appendChild(b)});
+  box.appendChild(wr);box.appendChild(fb)}
+ next()}
+
+if(J.gate(V))home();
+})();
+</script></body></html>

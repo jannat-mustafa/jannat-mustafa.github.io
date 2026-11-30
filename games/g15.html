@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1b7a4b"><title>الغريب بينهم - جنة مصطفى</title><link rel="stylesheet" href="../app.css">
+<style>body{margin:0;padding:10px;max-width:520px;margin-inline:auto}.cp-c{background:#fff;border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 1px 3px #0002;text-align:center}.cp-nx{width:100%;border:0;border-radius:14px;padding:14px;background:#1b7a4b;color:#fff;font:inherit;font-size:18px;margin-top:8px}.cp-star{font-size:44px;text-align:center;letter-spacing:6px}
+.gb-lv{display:block;width:100%;margin:8px 0;padding:16px;border:0;border-radius:16px;background:#d9f3ee;font:inherit;font-size:20px;font-weight:700;color:#134;box-shadow:0 2px 4px #0002}.gb-lv small{display:block;font-size:13px;font-weight:400;color:#456}
+.gb-opts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}.gb-o{border:0;border-radius:16px;background:#fff;box-shadow:0 2px 5px #0003;font:inherit;font-size:24px;padding:12px 16px;min-width:64px}.gb-o.ok{background:#c9f2d6}.gb-o.try{background:#fff1c9}
+.gb-fb{min-height:26px;font-size:18px;font-weight:700;color:#173;margin:6px 0}.gb-info{font-size:15px;color:#456;margin:4px 0}.gb-lab{font-size:20px;font-weight:700;color:#173;margin:10px 0;text-align:center}
+.gb-grid{display:grid;gap:8px;margin:10px 0}.gb-cell{border:0;background:#fff;border-radius:12px;box-shadow:0 1px 3px #0002;font-size:34px;padding:8px 0}.gb-cell.ok{background:#c9f2d6}.gb-cell.try{background:#fff1c9}</style></head>
+<body data-sec="games"><div class="jm-sec" style="padding:0"><a class="back" href="../">🏠 الرئيسية</a></div><h2 id="ttl">🕵️ الغريب بينهم</h2><div id="v"></div>
+<script src="../pm.js"></script><script src="jm-game.js"></script><script>
+(function(){var V=document.getElementById('v'),J=window.JMG,el=J.el,num=J.num;
+var tm=null,tt=null;function cleanup(){if(tm){tm.stop();if(tm.el&&tm.el.remove)tm.el.remove()}if(tt){clearTimeout(tt);tt=null}}
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+var LV=[['سهل','🌱'],['متوسط','🌿'],['صعب','🌳']];
+function suggested(){for(var l=1;l<3;l++){if(J.best('g15_'+l)<2)return l}return 3}
+function home(){cleanup();V.textContent='';var p=el('p',null,'كل الأشكال من نوع واحد، إلا شكل واحد غريب! دوّر عليه ودوس عليه.');p.style.textAlign='center';V.appendChild(p);var sg=suggested();
+ LV.forEach(function(L,i){var b=el('button','gb-lv',L[1]+' '+L[0]+(i+1===sg?' 👈':''));var s=J.best('g15_'+(i+1));b.appendChild(el('small',null,s?'★'.repeat(s)+'☆'.repeat(3-s):'☆☆☆'));b.onclick=function(){play(i+1)};V.appendChild(b)});
+ var a=el('button','cp-nx','🏠 الرئيسية');a.style.cssText='background:#fff;color:#1b7a4b;border:2px solid #1b7a4b';a.onclick=function(){location.href='../'};V.appendChild(a)}
+function stars(first,total){var r=total?first/total:0;return r>=0.8?3:r>=0.55?2:1}
+function wrap(lv,first,total,timed){cleanup();var st=stars(first,total);
+ J.end(V,{game:'g15_'+lv,stars:st,pts:st*5+first,msg:(timed?'انتهى الوقت! ':'')+'جاوبت '+num(first)+' من '+num(total)+' من أول مرة'+(st==3?' — ما شاء الله!':' — كل مرة بتتحسن 💪'),replay:function(){play(lv)}});
+ if(st>=2&&lv<3){var b=el('button','cp-nx','⏫ جرّب المستوى الأصعب');b.onclick=function(){play(lv+1)};V.appendChild(b)}}
+
+var CAT=[['فاكهة',['🍎','🍌','🍇','🍊','🍓','🍉']],['خضار',['🥕','🥦','🍅','🥔','🧅']],['حيوان',['🐢','🐟','🐦','🐱','🐰','🦁']],['مواصلات',['🚗','🚌','🚲','🚂','✈️']],['مدرسة',['📕','✏️','🖍️','📏','🎒']],['طبيعة',['🌳','🌸','🌙','⭐','☀️','☁️']]];
+var CFG={1:{n:6,c:3},2:{n:9,c:3},3:{n:12,c:4}};
+function play(lv){cleanup();V.textContent='';var Q=8,i=0,first=0,done=false,C=CFG[lv];
+ tm=J.timer(240,function(){if(!done){done=true;wrap(lv,first,Q,true)}});document.body.appendChild(tm.el);
+ var cnt=el('div','g-count'),box=el('div');V.appendChild(cnt);V.appendChild(box);
+ function next(){if(i>=Q){done=true;wrap(lv,first,Q,false);return}
+  cnt.textContent=num(i+1)+' / '+num(Q);box.textContent='';
+  var ci=rnd(0,CAT.length-1),co;do{co=rnd(0,CAT.length-1)}while(co==ci);
+  var base=CAT[ci][1],odd=CAT[co][1][rnd(0,CAT[co][1].length-1)];
+  if(lv==3){var sib=CAT.filter(function(x){return Math.abs(CAT.indexOf(x)-ci)<=1});odd=sib[rnd(0,sib.length-1)][1].filter(function(e){return base.indexOf(e)<0})[0]||odd}
+  var cells=[],pos=rnd(0,C.n-1);
+  for(var k=0;k<C.n;k++)cells.push(k==pos?odd:base[k%base.length]);
+  box.appendChild(el('div','gb-lab','فين الغريب؟ 🤔'));
+  var g=el('div','gb-grid');g.style.gridTemplateColumns='repeat('+C.c+',1fr)';var tried=false,fb=el('div','gb-fb');
+  cells.forEach(function(e,k){var b=el('button','gb-cell',e);b.onclick=function(){if(done)return;
+   if(k==pos){b.classList.add('ok','g-pop');if(!tried)first++;fb.textContent='✅ برافو! '+odd+' مش من نوع '+CAT[ci][0]+' زي الباقي';g.querySelectorAll('button').forEach(function(x){x.disabled=true});i++;tt=setTimeout(next,900)}
+   else{tried=true;b.classList.add('try');b.disabled=true;fb.textContent='قرّب! دوّر تاني 🙂'}};g.appendChild(b)});
+  box.appendChild(g);box.appendChild(fb)}
+ next()}
+
+if(J.gate(V))home();
+})();
+</script></body></html>
