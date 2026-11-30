@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1b7a4b"><title>كمّل الناقص - جنة مصطفى</title><link rel="stylesheet" href="../app.css">
+<style>body{margin:0;padding:10px;max-width:520px;margin-inline:auto}.cp-c{background:#fff;border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 1px 3px #0002}.cp-nx{width:100%;border:0;border-radius:14px;padding:14px;background:#1b7a4b;color:#fff;font:inherit;font-size:18px;margin-top:8px}.cp-star{font-size:44px;text-align:center;letter-spacing:6px}.cp-o{display:block;width:100%;margin:8px 0;padding:14px;border:2px solid #cfe3d8;border-radius:14px;background:#fff;font:inherit;font-size:18px;min-height:52px}.cp-o.ok{background:#c9f2d6;border-color:#2a9d52}.cp-o.no{background:#ffd5d5;border-color:#d44}.g-seq{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}.g-seq span{background:#fff6dd;border-radius:12px;padding:12px 16px;font-size:20px;font-weight:700;color:#173}.g-seq span.miss{background:#ffd5d5;color:#b3261e;border:2px dashed #d44}.en{direction:ltr;unicode-bidi:embed}</style></head>
+<body data-sec="games"><div class="jm-sec" style="padding:0"><a class="back" href="../">🏠 الرئيسية</a></div><h2 id="ttl">🧩 كمّل الناقص</h2><div id="v"></div>
+<script src="../pm.js"></script><script src="jm-game.js"></script><script>
+(function(){var V=document.getElementById('v'),J=window.JMG;
+var PACKS=[
+ {id:'english',icon:'🔤',title:'أرقام وحروف',qs:[
+  {seq:['one','two','؟','four','five'],a:'three',o:['three','six','ten'],en:1},
+  {seq:['six','seven','؟','nine','ten'],a:'eight',o:['two','eight','four'],en:1},
+  {seq:['A','B','؟','D','E'],a:'C',o:['F','C','G'],en:1},
+  {seq:['red','blue','؟'],a:'green',o:['book','green','bag'],en:1},
+  {seq:['Saturday','Sunday','؟','Tuesday'],a:'Monday',o:['Friday','Monday','Thursday'],en:1}],hint:'فتّش عن اللي يكمل الترتيب'},
+ {id:'quran',icon:'📖',title:'ترتيب السور',qs:[
+  {seq:['الفاتحة','البقرة','؟','النساء'],a:'آل عمران',o:['آل عمران','يس','الإخلاص']},
+  {seq:['النبأ','النازعات','؟','التكوير'],a:'عبس',o:['الفجر','عبس','القدر']},
+  {seq:['العصر','؟','الفيل'],a:'الهمزة',o:['الهمزة','الناس','الفاتحة']},
+  {seq:['الكوثر','؟','النصر'],a:'المسد',o:['الضحى','الشرح','المسد']},
+  {seq:['الإخلاص','؟','الناس'],a:'الفلق',o:['الفلق','القدر','يس']}],hint:'افتح المصحف وشوف السورة اللي جاي بعدها إيه'},
+ {id:'culture',icon:'🌍',title:'الأيام والفصول',qs:[
+  {seq:['السبت','الأحد','؟','الثلاثاء'],a:'الاثنين',o:['الخميس','الاثنين','الجمعة']},
+  {seq:['الأربعاء','الخميس','؟'],a:'الجمعة',o:['السبت','الجمعة','الاثنين']},
+  {seq:['الشتاء','الربيع','؟','الخريف'],a:'الصيف',o:['الصيف','المطر','الثلج']},
+  {seq:['الصباح','الظهر','؟','الليل'],a:'العصر',o:['العصر','النوم','الأكل']},
+  {seq:['١','٢','؟','٤','٥'],a:'٣',o:['٦','٧','٣']}],hint:'قول الترتيب بصوت عالي واسمع نفسك'}];
+var tm=null;
+function home(){if(tm){tm.stop();if(tm.el&&tm.el.remove)tm.el.remove()}V.textContent='';
+ var p=J.el('p',null,'في كل سؤال في حاجة ناقصة من الترتيب. اخترها صح!');p.style.textAlign='center';V.appendChild(p);
+ var g=J.el('div','g-packs');PACKS.forEach(function(pk){var b=J.el('button','g-pack');b.appendChild(J.el('b',null,pk.icon));b.appendChild(document.createTextNode(pk.title));var s=J.best('g3_'+pk.id);b.appendChild(J.el('small',null,s?'★'.repeat(s)+'☆'.repeat(3-s):'☆☆☆'));b.onclick=function(){play(pk)};g.appendChild(b)});V.appendChild(g)}
+function play(pk){V.textContent='';var Q=J.sh(pk.qs.slice()),i=0,errs=0,done=false;
+ tm=J.timer(240,function(){if(done)return;done=true;tm.el.remove();J.end(V,{game:'g3_'+pk.id,stars:i>=Q.length-1?1:0,pts:i*2,msg:'انتهى الوقت! حللت '+J.num(i)+' من '+J.num(Q.length)+'. جرّب مرة ثانية!',replay:function(){play(pk)}})});
+ document.body.appendChild(tm.el);
+ function show(){if(i>=Q.length){done=true;tm.stop();var st=errs===0?3:errs<=2?2:1;
+   tm.el.remove();J.end(V,{game:'g3_'+pk.id,stars:st,pts:st*5+Q.length*2,msg:errs===0?'ما شاء الله! كل الإجابات صح من أول مرة!':'أحسنت! خلّصت كل الأسئلة.',replay:function(){play(pk)}});return}
+  var x=Q[i],c=J.el('div','cp-c'),pr=J.el('div','g-count','سؤال '+J.num(i+1)+' من '+J.num(Q.length));V.textContent='';V.appendChild(pr);
+  var sq=J.el('div','g-seq');x.seq.forEach(function(w){var s=J.el('span',w==='؟'?'miss':null,w);if(x.en)s.classList.add('en');sq.appendChild(s)});c.appendChild(sq);
+  var hint=J.el('div','g-hint');c.appendChild(hint);var done1=false;
+  J.sh(x.o.slice()).forEach(function(op){var b=J.el('button','cp-o',op);if(x.en)b.classList.add('en');
+   b.onclick=function(){if(done1)return;
+    if(op===x.a){done1=true;b.classList.add('ok');i++;
+     var n=J.el('button','cp-nx',i<Q.length?'التالي':'النتيجة');n.onclick=function(){show()};c.appendChild(n)}
+    else{errs++;b.classList.add('no');hint.textContent='💡 '+pk.hint}};
+   c.appendChild(b)});
+  V.appendChild(c)}
+ show();
+ var h=J.el('button','cp-nx','← كل الألعاب');h.style.cssText='background:#fff;color:#1b7a4b;border:2px solid #1b7a4b;margin-top:10px';h.onclick=function(){if(tm){tm.stop();tm.el.remove()}home()};V.appendChild(h)}
+if(J.gate(V))home();
+})();
+</script></body></html>

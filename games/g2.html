@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1b7a4b"><title>رتّب الرحلة - جنة مصطفى</title><link rel="stylesheet" href="../app.css">
+<style>body{margin:0;padding:10px;max-width:520px;margin-inline:auto}.cp-c{background:#fff;border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 1px 3px #0002}.cp-nx{width:100%;border:0;border-radius:14px;padding:14px;background:#1b7a4b;color:#fff;font:inherit;font-size:18px;margin-top:8px}.cp-star{font-size:44px;text-align:center;letter-spacing:6px}.g-steps{display:flex;flex-direction:column;gap:8px;margin:10px 0}.g-step{display:flex;align-items:center;gap:10px;border:2px solid #cfe3d8;border-radius:14px;background:#fff;font:inherit;font-size:18px;padding:14px;min-height:52px;text-align:right;width:100%}.g-step b{background:#e3ece6;border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;flex:none;color:#5b6b61}.g-step.picked{background:#c9f2d6;border-color:#2a9d52}.g-step.picked b{background:#2a9d52;color:#fff}.g-step.no{border-color:#d44;background:#ffd5d5}.en{direction:ltr;unicode-bidi:embed}</style></head>
+<body data-sec="games"><div class="jm-sec" style="padding:0"><a class="back" href="../">🏠 الرئيسية</a></div><h2 id="ttl">🗺️ رتّب الرحلة</h2><div id="v"></div>
+<script src="../pm.js"></script><script src="jm-game.js"></script><script>
+(function(){var V=document.getElementById('v'),J=window.JMG;
+var PACKS=[
+ {id:'english',icon:'🔤',title:'يوم مصطفى',steps:['I wake up','I eat breakfast','I go to school','I play with my brother','I sleep'],en:1,hint:'فكّر في يومك من الصبح لليل'},
+ {id:'quran',icon:'📖',title:'ترتيب السور في المصحف',steps:['الفاتحة','يس','النبأ','العصر','الناس'],hint:'الفاتحة أول المصحف، والناس آخره'},
+ {id:'culture',icon:'🌍',title:'من البذرة للشجرة',steps:['🌰 بذرة','🌱 برعم','🌿 نبتة صغيرة','🌳 شجرة كبيرة'],hint:'النبات يكبر شوية شوية'}];
+var tm=null;
+function home(){if(tm){tm.stop();if(tm.el&&tm.el.remove)tm.el.remove()}V.textContent='';
+ var p=J.el('p',null,'الخطوات متلخبطة! دوس عليها بالترتيب الصح: الأول، بعدين، بعدين...');p.style.textAlign='center';V.appendChild(p);
+ var g=J.el('div','g-packs');PACKS.forEach(function(pk){var b=J.el('button','g-pack');b.appendChild(J.el('b',null,pk.icon));b.appendChild(document.createTextNode(pk.title));var s=J.best('g2_'+pk.id);b.appendChild(J.el('small',null,s?'★'.repeat(s)+'☆'.repeat(3-s):'☆☆☆'));b.onclick=function(){play(pk)};g.appendChild(b)});V.appendChild(g)}
+function play(pk){V.textContent='';var N=pk.steps.length,errs=0,done=false,next=0;
+ var order=J.sh(pk.steps.map(function(s,k){return k}));
+ tm=J.timer(240,function(){if(done)return;done=true;tm.el.remove();J.end(V,{game:'g2_'+pk.id,stars:next>=N-1?1:0,pts:next,msg:'انتهى الوقت! رتّبت '+J.num(next)+' من '+J.num(N)+' خطوات. جرّب مرة ثانية!',replay:function(){play(pk)}})});
+ document.body.appendChild(tm.el);
+ var cnt=J.el('div','g-count','اختار الخطوة رقم ١'),hint=J.el('div','g-hint'),box=J.el('div','g-steps');
+ order.forEach(function(k){var b=J.el('button','g-step');var badge=J.el('b',null,'·');b.appendChild(badge);var tx=document.createElement('span');tx.textContent=pk.steps[k];if(pk.en)tx.classList.add('en');b.appendChild(tx);
+  b.onclick=function(){if(done||b.classList.contains('picked'))return;
+   if(k===next){b.classList.add('picked');badge.textContent=J.num(next+1);next++;hint.textContent='';
+    if(next>=N){done=true;tm.stop();var st=errs===0?3:errs<=2?2:1;
+     setTimeout(function(){tm.el.remove();J.end(V,{game:'g2_'+pk.id,stars:st,pts:st*5+N,msg:errs===0?'ما شاء الله! رتّبت كل الخطوات صح من أول مرة!':'أحسنت! رتّبت الرحلة كلها.',replay:function(){play(pk)}})},500)}
+    else cnt.textContent='اختار الخطوة رقم '+J.num(next+1)}
+   else{errs++;b.classList.add('no');setTimeout(function(){b.classList.remove('no')},500);hint.textContent='💡 '+pk.hint}};
+  box.appendChild(b)});
+ V.appendChild(cnt);V.appendChild(box);V.appendChild(hint);
+ var h=J.el('button','cp-nx','← كل الألعاب');h.style.cssText='background:#fff;color:#1b7a4b;border:2px solid #1b7a4b;margin-top:10px';h.onclick=function(){if(tm){tm.stop();tm.el.remove()}home()};V.appendChild(h)}
+if(J.gate(V))home();
+})();
+</script></body></html>
