@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1b7a4b"><title>عقلي ونفسي — جنة مصطفى</title><link rel="stylesheet" href="app.css">
+<style>body{margin:0;padding:10px;max-width:520px;margin-inline:auto}
+.aq-c{background:#fff;border-radius:16px;padding:16px;margin:10px 0;box-shadow:0 1px 3px #0002}
+.aq-tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:8px 0}
+.aq-tabs button{border:0;border-radius:12px;padding:9px 12px;font:inherit;font-size:15px;font-weight:700;background:#e7f3ec;color:#134;box-shadow:0 1px 2px #0002}
+.aq-tabs button.on{background:#1b7a4b;color:#fff}
+.aq-big{font-size:20px;font-weight:700;color:#134;text-align:center;line-height:1.9}
+.aq-btn{display:block;width:100%;margin:8px 0;padding:14px;border:0;border-radius:14px;background:#1b7a4b;color:#fff;font:inherit;font-size:18px;font-weight:700}
+.aq-btn.sec{background:#fff;color:#1b7a4b;border:2px solid #1b7a4b}
+.aq-info{font-size:15px;color:#456;text-align:center;margin:6px 0}
+.aq-ans{font-size:17px;line-height:2;color:#234;text-align:right;background:#f6fbf8;border-radius:12px;padding:12px;margin:8px 0}
+.aq-map{width:100%;background:#eaf4ff;border-radius:16px}
+.aq-spot{cursor:pointer}
+.aq-cv{width:100%;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 2px #d8e6dd;touch-action:none}
+.aq-pal{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.aq-pal button{width:38px;height:38px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 3px #0003}
+.aq-rec{display:flex;align-items:center;gap:8px;background:#f6fbf8;border-radius:12px;padding:8px;margin:6px 0}
+.aq-rec b{flex:1;font-size:15px;color:#173}
+.aq-rec button{border:0;border-radius:10px;padding:6px 12px;font:inherit;background:#d9f3ee}
+#brx{display:flex;align-items:center;justify-content:center;height:230px}
+#brc{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,#7fd0a8,#1b7a4b);transition:transform 3.6s ease-in-out;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;font-weight:700}
+</style></head>
+<body data-sec="aqly"><div class="jm-sec" style="padding:0"><a class="back" href="./">🏠 الرئيسية</a></div>
+<h2 style="text-align:center">🧠 عقلي ونفسي</h2>
+<div class="aq-tabs" id="tabs"></div><div id="v"></div>
+<script src="pm.js"></script><script src="games/jm-game.js"></script><script>
+
+(function(){
+var J=window.JMG,V=document.getElementById('v'),TABS=document.getElementById('tabs');
+var el=J.el,num=J.num;
+function st(){try{return JSON.parse(localStorage.getItem('jm.v1')||'{}')}catch(e){return{}}}
+function save(p){var s=st();for(var k in p)s[k]=p[k];try{localStorage.setItem('jm.v1',JSON.stringify(s))}catch(e){}}
+function today(){return new Date().toLocaleDateString('sv')}
+function card(){return el('div','aq-c')}
+
+/* ---------- سؤال اليوم ---------- */
+var QS=[
+ ['ليه السما لونها أزرق؟','🔵','لأن ضوء الشمس بيتكسّر في الهواء، واللون الأزرق بيتناثر أكتر من باقي الألوان فبنشوف السما زرقا.'],
+ ['إزاي النملة بتلاقي الأكل؟','🐜','النملة بتسيب ريحة خاصة في طريقها، وأخواتها بيمشوا ورا الريحة لحد ما يلاقوا الأكل.'],
+ ['ليه بنرجف لما نبرد؟','🥶','جسمك بيحرّك عضلاتك بسرعة عشان يصنع حرارة تدفّيك. الرعشة دي تدفئة طبيعية.'],
+ ['فين بتروح المية اللي في المواعين؟','☁️','الشمس بتسخّن المية فبتطير بخار للسما، وبعدين بتتجمّع في السحاب وترجع مطر.'],
+ ['ليه للقمر أشكال مختلفة؟','🌙','القمر بيلف حوالين الأرض، وإحنا بنشوف الجزء اللي عليه ضوء الشمس بس، عشان كده شكله بيتغير.'],
+ ['إزاي الطيور بتطير؟','🐦','أجنحتها شكلها بيعمل هوة أسرع من فوق من تحت، فالهوا يرفعها لفوق زي الطيارة.'],
+ ['ليه الأسماك بتعوم من غير ما تتنفس بره؟','🐟','عندها خياشيم بتاخد الأكسجين من المية نفسها، زي ما إحنا بناخده من الهوا.'],
+ ['إيه أكبر حيوان في الدنيا؟','🐋','الحوت الأزرق! أكبر من أي ديناصور عاش، وقلبه بحجم عربية صغيرة.'],
+ ['ليه النجوم بتلمع؟','⭐','النجوم شموس بعيدة جدًا، وضوها بيعدي في الفضاء والهوا فيبان إنه بيرمش.'],
+ ['ليه بنحلم وإحنا نايمين؟','💭','مخك بيرتّب ذكريات اليوم وإنت نايم، وده بيطلع في صورة أحلام.'],
+ ['إزاي البطيخ بيكبر؟','🍉','من زرعة صغيرة، بتاخد مية وشمس وهوا، وبتتحول لنبات كبير عليه بطيخ.'],
+ ['ليه الجبل أعلى منا كلنا؟','⛰️','الجبال بتتكون من ملايين السنين لما طبقات الأرض بتتحرك وتتزوق لفوق ببطء شديد.'],
+ ['إيه اللي بيخلي البرق يضوي؟','⚡','كهرباء ضخمة بين السحاب والأرض بتسخّن الهوا فجأة فبيلمع وصوتها الرعد.'],
+ ['ليه الإبل بتقدر تعيش في الصحرا؟','🐪','بتخزن الدهون في سنامها وبتستحمل العطش أيام، ورموشها الطويلة بتحمي عينيها من الرمل.'],
+ ['فين بتروح ورق الشجر في الخريف؟','🍂','بيقع ويتكسّر في التراب ويبقى أكل للنباتات الجديدة. كده الشجر بيرجّع للأرض اللي أخده.']];
+
+/* ---------- كتاب الشهر ---------- */
+var BOOK={title:'السنجاب والجوزة الكبيرة',chs:[
+ {t:'الفصل الأول: الجوزة',p:'في غابة خضرا عاش سنجاب صغير اسمه فطفوط. في يوم لقى جوزة كبيرة أوي تحت شجرة البلوط. فرح جدًا وقال: «هخبّيها لوحدي ومحدش هياخدها!»',q:'إيه اللي لقاه فطفوط تحت الشجرة؟',o:['جوزة كبيرة','تفاحة','لعبة'],c:0},
+ {t:'الفصل التاني: المخبأ',p:'حفر فطفوط حفرة وخبّى الجوزة. بس أصحابه الأرانب والعصافير كانوا جعانين، والشتاء قرب. فضل فطفوط يتفرج عليهم وهو مخبّي أكلهم.',q:'ليه فطفوط خبّى الجوزة؟',o:['عشان ياكلها لوحده','عشان خايف عليها من المطر','عشان مش عاجباه'],c:0},
+ {t:'الفصل التالت: العاصفة',p:'في الليل جت عاصفة قوية وقلعت الشجرة اللي جنب المخبأ. فطفوط نسى مكان الحفرة! قعد يدوّر ويدوّر وهو زعلان.',q:'إيه اللي حصل في الليل؟',o:['جت عاصفة وقلعت الشجرة','نام فطفوط بدري','الأرانب سرقت الجوزة'],c:0},
+ {t:'الفصل الرابع: أصحابه بيساعدوه',p:'أصحابه سمعوه بيعيط، فجريوا كلهم يساعدوه. العصافير دوّرت من فوق، والأرانب حفرت بأرجلها، ولقوا الجوزة مع بعض. فطفوط خجل: «إنتوا ساعدتوني وأنا كنت خبّيتها عنكم!»',q:'مين ساعد فطفوط يلاقي الجوزة؟',o:['أصحابه كلهم','الذئب','محدش ساعده'],c:0},
+ {t:'الفصل الأخير: العزومة',p:'فطفوط قسم الجوزة مع أصحابه وعملوله عزومة. من يومها بقى يجمع الأكل معاهم، وتعلّم إن المشاركة أحلى من الأنانية، وإن الصاحب وقت الضيق.',q:'إيه اللي اتعلمه فطفوط؟',o:['المشاركة أحلى من الأنانية','الأكل لوحده أحلى','الغابة خطيرة'],c:0}]};
+
+/* ---------- الخريطة ---------- */
+var SPOTS=[['القاهرة والأهرامات',300,150,'أهرامات الجيزة عمرها أكتر من ٤٥٠٠ سنة، وهي أعجوبة الدنيا اللي فضلت شامخة لحد النهاردة.'],
+ ['الإسكندرية',250,110,'مدينة البحر! فيها مكتبة الإسكندرية الجديدة اللي شكلها زي قرص الشمس وهي طالعة.'],
+ ['الأقصر',370,330,'فيها معبد الكرنك ووادي الملوك. أقصر مدينة فيها تلت آثار العالم!'],
+ ['أسوان والسد العالي',360,430,'السد العالي بيحمي مصر من الفيضان وبيخزن مية النيل في بحيرة ناصر.'],
+ ['سيناء وجبل موسى',430,130,'أعلى جبل في مصر. منه بتشوف أجمل شروق شمس.'],
+ ['الواحات والصحرا الغربية',120,300,'في قلب الصحرا فيه واحات خضرا بيها نخيل وعيون مية.'],
+ ['البحر الأحمر',480,280,'شعابه المرجانية من أجمل الشعاب في العالم، والغواصين بييجولها من كل بلد.'],
+ ['نهر النيل',330,250,'أطول نهر في العالم. بيعدي في مصر من الجنوب للشمال وبيعطي الحياة للأرض حواليه.']];
+
+/* ---------- مهارات الحياة ---------- */
+var SKILLS=[
+ ['😡 الغضب','لما تغضب: وقّف، خد نفس عميق ٣ مرات، وعد لحد ١٠ ببطء. بعد ما تهدى، اتكلم بهدوء عمّا زعلك. الغضب زي الحرارة، بيطفي لو سِبناه يبرد.'],
+ ['😨 الخوف','الخوف إحساس طبيعي وبيحصل للكل. لما تخاف: احكي لماما أو بابا، وافتكر إن ربنا معاك. اقرا المعوذتين، وخد نفس عميق. الجريء مش اللي مش بيخاف، الجريء اللي بيعمل الصح وهو خايف.'],
+ ['🙏 الاعتذار','لما تغلط في حد: قول «أنا آسف» من قلبك، واعترف بغلطك، وحاول تصلّح اللي اتكسر. الاعتذار شجاعة مش ضعف، وبيرجّع الحب أقوى.'],
+ ['🤝 المشاركة','لما تشارك لعبتك أو أكلك مع حد، الفرحة بتكبر. جرّب النهاردة تشارك حاجة واحدة على الأقل، وشوف إحساسك إزاي بعدها.']];
+
+/* ---------- التبويبات ---------- */
+var cur='q';
+var DEFS=[['q','❓ سؤال اليوم'],['book','📚 كتاب الشهر'],['map','🗺️ خريطتي'],['art','🎨 إبداعي'],['skills','💛 مهارتي']];
+function drawTabs(){TABS.textContent='';DEFS.forEach(function(d){var b=el('button',d[0]===cur?'on':'',d[1]);b.onclick=function(){cur=d[0];draw()};TABS.appendChild(b)})}
+
+function vQ(){var c=card(),d=today();
+ var t=0;for(var i=0;i<d.length;i++)t+=d.charCodeAt(i);
+ var q=QS[t%QS.length];
+ c.appendChild(el('p','aq-info','سؤال الفضول النهاردة'));
+ c.appendChild(el('div','aq-big',q[1]+' '+q[0]));
+ var b=el('button','aq-btn','👀 ورّيني الإجابة');
+ b.onclick=function(){c.appendChild(el('div','aq-ans',q[2]));b.remove()};
+ c.appendChild(b);
+ c.appendChild(el('p','aq-info','بكرة سؤال جديد إن شاء الله'));
+ V.appendChild(c)}
+
+function vBook(){var c=card(),s=st(),bk=s.book||{};
+ c.appendChild(el('p','aq-info','كتاب الشهر: اقرا فصل كل يومين وجاوب على سؤاله'));
+ BOOK.chs.forEach(function(ch,i){var w=card();
+  w.appendChild(el('b',null,'📖 '+BOOK.title+' — '+ch.t));
+  var body=el('div');body.style.cssText='font-size:17px;line-height:2;text-align:right;margin:8px 0';body.textContent=ch.p;w.appendChild(body);
+  var q=el('div','aq-ans');q.style.background='#eef7ff';q.appendChild(el('b',null,ch.q));
+  var key='b'+i,my=bk[key];
+  ch.o.forEach(function(o,oi){var b=el('button','aq-btn sec');b.textContent=o;b.style.textAlign='right';
+   if(my!=null)b.disabled=true;
+   b.onclick=function(){var s2=st(),b2=s2.book||{};b2[key]=(oi===ch.c)?1:0;save({book:b2});draw()};
+   q.appendChild(b)});
+  if(my!=null)q.appendChild(el('p','aq-info',my===1?'✅ صح!':'الصح: '+ch.o[ch.c]));
+  w.appendChild(q);c.appendChild(w)});
+ V.appendChild(c)}
+
+function vMap(){var c=card();
+ c.appendChild(el('p','aq-info','دوس على أي نقطة في خريطة مصر واتعلم عنها'));
+ var ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
+ svg.setAttribute('viewBox','0 0 600 520');svg.classList.add('aq-map');
+ // جسم مصر المبسّط
+ var eg=document.createElementNS(ns,'path');
+ eg.setAttribute('d','M120 60 L480 60 L520 140 L540 180 L500 220 L520 260 L480 300 L500 380 L460 480 L180 480 L140 400 L100 320 L120 220 L100 140 Z');
+ eg.setAttribute('fill','#cdeccd');eg.setAttribute('stroke','#8fb89a');eg.setAttribute('stroke-width','3');svg.appendChild(eg);
+ // النيل
+ var nile=document.createElementNS(ns,'path');
+ nile.setAttribute('d','M330 470 C330 400 320 350 330 300 C340 250 320 200 310 160 L300 130');
+ nile.setAttribute('fill','none');nile.setAttribute('stroke','#5aa3e0');nile.setAttribute('stroke-width','10');nile.setAttribute('stroke-linecap','round');svg.appendChild(nile);
+ var info=el('div','aq-ans','🗺️ اختار مكان من النقط الزرقا');
+ SPOTS.forEach(function(sp){var g=document.createElementNS(ns,'g');g.classList.add('aq-spot');
+  var ci=document.createElementNS(ns,'circle');ci.setAttribute('cx',sp[1]);ci.setAttribute('cy',sp[2]);ci.setAttribute('r','14');ci.setAttribute('fill','#1b7a4b');ci.setAttribute('opacity','0.85');
+  var tx=document.createElementNS(ns,'text');tx.setAttribute('x',sp[1]);tx.setAttribute('y',sp[2]-20);tx.setAttribute('text-anchor','middle');tx.setAttribute('font-size','15');tx.setAttribute('font-weight','700');tx.setAttribute('fill','#134');tx.textContent=sp[0];
+  g.appendChild(ci);g.appendChild(tx);
+  g.onclick=function(){info.textContent=sp[0]+': '+sp[3]};
+  svg.appendChild(g)});
+ c.appendChild(svg);c.appendChild(info);
+ V.appendChild(c)}
+
+/* ---------- إبداعي ---------- */
+var mediaRec=null,recChunks=[];
+function idb(){return new Promise(function(res){var r=indexedDB.open('jm-art',1);r.onupgradeneeded=function(){r.result.createObjectStore('rec',{autoIncrement:true})};r.onsuccess=function(){res(r.result)}})}
+function idbPut(blob){return idb().then(function(db){return new Promise(function(res){var tx=db.transaction('rec','readwrite');tx.objectStore('rec').add({t:Date.now(),b:blob});tx.oncomplete=function(){res()}})})}
+function idbAll(){return idb().then(function(db){return new Promise(function(res){var tx=db.transaction('rec','readonly');var q=tx.objectStore('rec').getAll();q.onsuccess=function(){res(q.result||[])}})})}
+function vArt(){var c=card();
+ c.appendChild(el('p','aq-info','ارسم بحرية، وبعدين سجّل صوتك وإنت بتحكي قصة عن رسمتك 🎤'));
+ var cv=document.createElement('canvas');cv.className='aq-cv';cv.width=480;cv.height=340;
+ var ctx=cv.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,480,340);
+ ctx.strokeStyle='#1b7a4b';ctx.lineWidth=5;ctx.lineCap='round';
+ var pal=el('div','aq-pal');
+ ['#1b7a4b','#e74c3c','#3498db','#f1c40f','#e67e22','#9b59b6','#000000'].forEach(function(col){var b=el('button');b.style.background=col;b.onclick=function(){ctx.strokeStyle=col};pal.appendChild(b)});
+ var er=el('button');er.style.background='#fff';er.textContent='🧽';er.style.fontSize='16px';er.onclick=function(){ctx.strokeStyle='#fff';ctx.lineWidth=18};
+ var th=el('button');th.style.background='#fff';th.textContent='🖊️';th.style.fontSize='16px';th.onclick=function(){ctx.lineWidth=ctx.lineWidth===5?10:5};
+ pal.appendChild(er);pal.appendChild(th);
+ var draw=false,lx=0,ly=0;
+ function pos(e){var r=cv.getBoundingClientRect();var p=e.touches?e.touches[0]:e;return[(p.clientX-r.left)*480/r.width,(p.clientY-r.top)*340/r.height]}
+ function dn(e){draw=true;var p=pos(e);lx=p[0];ly=p[1];e.preventDefault()}
+ function mv(e){if(!draw)return;var p=pos(e);ctx.beginPath();ctx.moveTo(lx,ly);ctx.lineTo(p[0],p[1]);ctx.stroke();lx=p[0];ly=p[1];e.preventDefault()}
+ function up(){draw=false}
+ cv.addEventListener('mousedown',dn);cv.addEventListener('mousemove',mv);window.addEventListener('mouseup',up);
+ cv.addEventListener('touchstart',dn,{passive:false});cv.addEventListener('touchmove',mv,{passive:false});cv.addEventListener('touchend',up);
+ var clr=el('button','aq-btn sec','🗑️ مسح الرسمة');clr.onclick=function(){ctx.fillStyle='#fff';ctx.fillRect(0,0,480,340)};
+ c.appendChild(pal);c.appendChild(cv);c.appendChild(clr);
+ // تسجيل الصوت
+ var recB=el('button','aq-btn','🎤 ابدأ تسجيل القصة');
+ var list=el('div');
+ function refreshList(){list.textContent='';idbAll().then(function(all){all.reverse().forEach(function(r,i){var row=el('div','aq-rec');
+   row.appendChild(el('b',null,'قصة '+num(all.length-i)+' — '+new Date(r.t).toLocaleDateString('ar-EG')));
+   var a=document.createElement('audio');a.controls=true;a.src=URL.createObjectURL(r.b);a.style.maxWidth='170px';
+   row.appendChild(a);list.appendChild(row)});
+  if(!all.length)list.appendChild(el('p','aq-info','مفيش تسجيلات لسه'))})}
+ recB.onclick=function(){
+  if(mediaRec&&mediaRec.state==='recording'){mediaRec.stop();recB.textContent='🎤 ابدأ تسجيل القصة';return}
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+   recChunks=[];mediaRec=new MediaRecorder(stream);
+   mediaRec.ondataavailable=function(e){recChunks.push(e.data)};
+   mediaRec.onstop=function(){stream.getTracks().forEach(function(t){t.stop()});
+    var blob=new Blob(recChunks,{type:mediaRec.mimeType||'audio/webm'});
+    idbPut(blob).then(refreshList)};
+   mediaRec.start();recB.textContent='⏹️ وقّف التسجيل';
+  }).catch(function(){alert('الميكروفون مش متاح — اسأل ماما أو بابا يسمحوا بيه')})};
+ c.appendChild(recB);c.appendChild(list);refreshList();
+ V.appendChild(c)}
+
+/* ---------- مهارتي + تنفس ---------- */
+var brTimer=null;
+function vSkills(){var c=card();
+ c.appendChild(el('p','aq-info','مهارات بتحميك وتخلّيك أحسن صاحب'));
+ SKILLS.forEach(function(sk){var w=card();w.appendChild(el('b',null,sk[0]));var d=el('div','aq-ans');d.textContent=sk[1];w.appendChild(d);c.appendChild(w)});
+ var br=card();
+ br.appendChild(el('b',null,'🌬️ تمرين التنفس — دقيقتين'));
+ br.appendChild(el('p','aq-info','شهيق من مناخيرك والكورة بتكبر... وزفير من بقك والكورة بتصغّر'));
+ var bx=el('div');bx.id='brx';var bc=el('div');bc.id='brc';bc.textContent='جاهز؟';bx.appendChild(bc);br.appendChild(bx);
+ var bbtn=el('button','aq-btn','▶️ ابدأ التمرين');
+ var phase=0,left=120;
+ function tick(){if(left<=0){bc.textContent='أحسنت! 🌟';bc.style.transform='scale(1)';bbtn.disabled=false;bbtn.textContent='▶️ تاني كمان';clearInterval(brTimer);brTimer=null;return}
+  var inhale=(phase%2===0);
+  bc.textContent=inhale?'شهيق 🌬️':'زفير 😌';
+  bc.style.transform=inhale?'scale(1.7)':'scale(1)';
+  phase++;left-=4}
+ bbtn.onclick=function(){if(brTimer)return;bbtn.disabled=true;left=120;phase=0;tick();brTimer=setInterval(tick,4000)};
+ br.appendChild(bbtn);c.appendChild(br);
+ V.appendChild(c)}
+
+function draw(){if(brTimer){clearInterval(brTimer);brTimer=null}
+ V.textContent='';drawTabs();
+ if(cur==='q')vQ();else if(cur==='book')vBook();else if(cur==='map')vMap();else if(cur==='art')vArt();else vSkills()}
+draw();
+})();
+</script>
+</body></html>
