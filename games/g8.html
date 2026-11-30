@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1b7a4b"><title>صندوق الألغاز - جنة مصطفى</title><link rel="stylesheet" href="../app.css">
+<style>body{margin:0;padding:10px;max-width:520px;margin-inline:auto}.cp-c{background:#fff;border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 1px 3px #0002}.cp-nx{width:100%;border:0;border-radius:14px;padding:14px;background:#1b7a4b;color:#fff;font:inherit;font-size:18px;margin-top:8px}.cp-star{font-size:44px;text-align:center;letter-spacing:6px}.cp-o{display:block;width:100%;margin:8px 0;padding:14px;border:2px solid #cfe3d8;border-radius:14px;background:#fff;font:inherit;font-size:18px;min-height:52px}.cp-o.ok{background:#c9f2d6;border-color:#2a9d52}.cp-o.no{background:#ffd5d5;border-color:#d44}.g-clue{background:#fff6dd;border-radius:12px;padding:12px;font-size:18px;font-weight:700;color:#173;margin:8px 0;text-align:center}.g-fact{background:#e8f5ec;border-radius:12px;padding:12px;font-size:16px;color:#173;margin:8px 0;text-align:center}</style></head>
+<body data-sec="games"><div class="jm-sec" style="padding:0"><a class="back" href="../">🏠 الرئيسية</a></div><h2 id="ttl">🎁 صندوق الألغاز</h2><div id="v"></div>
+<script src="../pm.js"></script><script src="jm-game.js"></script><script>
+(function(){var V=document.getElementById('v'),J=window.JMG;
+var PACKS=[
+ {id:'animals',icon:'🐾',title:'حيوانات',qs:[
+  {a:'الجمل',o:['الحصان','الجمل','الفيل'],c:['أنا بحب العيش في الصحراء','أنا بقدر أستنى أيام من غير مية','على ضهري سنام'],f:'الجمل بيخزن الأكل في سنامه، مش مية زي ما ناس كتير فاكرة!'},
+  {a:'النحلة',o:['الفراشة','الذبابة','النحلة'],c:['أنا بحب الأزهار','أنا بعمل أحلى وأشهر حاجة حلوة','بياكل مني مصطفى العسل'],f:'النحلة بتتكلم مع صحابها بالرقص عشان تقولهم مكان الأزهار!'},
+  {a:'السلحفاة',o:['الأرنب','السلحفاة','القرد'],c:['أنا مش سريع خالص','بيتي على ضهري','بعيش سنين كتير أوي'],f:'في سلاحف بتعيش أكتر من ١٠٠ سنة!'},
+  {a:'الأسد',o:['النمر','القطة','الأسد'],c:['أنا ملك الغابة','صوتي عالي ومرعب','عيلتي بتعيش مع بعض في مجموعة'],f:'الأسد بيهاجم صحابه في المنام: بياخد حوالي ٢٠ ساعة نوم في اليوم!'},
+  {a:'الحوت',o:['السمكة الصغيرة','الحوت','الأخطبوط'],c:['أنا بعيش في المية','أنا أكبر حيوان في الدنيا','صوتي بيوصل لمسافات بعيدة تحت المية'],f:'قلب الحوت الأزرق في حجم عربية صغيرة!'}]},
+ {id:'quran',icon:'🕌',title:'في بيت الله',qs:[
+  {a:'الكعبة',o:['المئذنة','الكعبة','القبة'],c:['كل المسلمين بيصلوا في اتجاهي','أنا في مكة المكرمة','شكلي مكعب ولوني أسود'],f:'الكعبة أول بيت اتبنى لعبادة الله على الأرض.'},
+  {a:'المصحف',o:['القصة','المصحف','الدفتر'],c:['أنا كتاب','كلامي وحي من ربنا','مصطفى بيحفظ مني كل يوم'],f:'أطول سورة في المصحف هي سورة البقرة.'},
+  {a:'الأذان',o:['الأغنية','الراديو','الأذان'],c:['بيتقال خمس مرات في اليوم','صوتي بيعلن دخول وقت الصلاة','أول كلماتي: الله أكبر'],f:'أول واحد أذّن في الإسلام هو بلال بن رباح رضي الله عنه.'},
+  {a:'الوضوء',o:['الأكل','الوضوء','النوم'],c:['أنا بنعمله قبل الصلاة','فيه غسل الوش والإيدين','بيطهر الجسم والقلب'],f:'الوضوء بينور وش المسلم يوم القيامة زي ما قال النبي ﷺ.'},
+  {a:'السجدة',o:['الوقفة','القعدة','السجدة'],c:['أنا جزء من الصلاة','فيها الجبهة على الأرض','أقرب ما يكون العبد لربنا وهو فيّ'],f:'النبي ﷺ قال: أقرب ما يكون العبد من ربه وهو ساجد، فأكثروا الدعاء.'}]},
+ {id:'food',icon:'🍎',title:'أكل وطبيعة',qs:[
+  {a:'التمر',o:['العنب','التمر','الموز'],c:['أنا فاكهة حلوة','بيكتر عليّ في رمضان','بطلع من النخلة'],f:'النبي ﷺ كان يفطر على تمر قبل ما يصلي المغرب.'},
+  {a:'العسل',o:['السكر','العصير','العسل'],c:['أنا حلو ولزج','النحل هو اللي بيعملني','ربنا قال إن فيّ شفاء للناس'],f:'في سورة كاملة في القرآن اسمها سورة النحل.'},
+  {a:'المية',o:['العصير','المية','اللبن'],c:['مش ليّ لون ولا طعم','كل حاجة حية محتاجاني','ربنا خلق مني كل شيء حي'],f:'جسم الإنسان أغلبه مية، عشان كده لازم نشرب كتير.'},
+  {a:'التفاحة',o:['البطيخ','البرتقالة','التفاحة'],c:['أنا فاكهة لونها أحمر أو أخضر','بتتقرمش تحت السن','بيقولوا واحدة مني في اليوم بتغنيك عن الدكتور'],f:'شجرة التفاح ممكن تعيش وتثمر أكتر من ١٠٠ سنة.'},
+  {a:'الخبز',o:['الأرز','الخبز','المكرونة'],c:['بتاكلني كل يوم تقريبًا','بيتعمل من الدقيق','بحمر في الفرن'],f:'أقدم خبز اتلاقى في العالم عمره أكتر من ١٤ ألف سنة!'}]}];
+var tm=null;
+function home(){if(tm){tm.stop();if(tm.el&&tm.el.remove)tm.el.remove()}V.textContent='';
+ var p=J.el('p',null,'اقرأ التلميح وخمّن! كل ما تخمّن أبدري بتلميحات أقل، نقاطك تزيد.');p.style.textAlign='center';V.appendChild(p);
+ var g=J.el('div','g-packs');PACKS.forEach(function(pk){var b=J.el('button','g-pack');b.appendChild(J.el('b',null,pk.icon));b.appendChild(document.createTextNode(pk.title));var s=J.best('g8_'+pk.id);b.appendChild(J.el('small',null,s?'★'.repeat(s)+'☆'.repeat(3-s):'☆☆☆'));b.onclick=function(){play(pk)};g.appendChild(b)});V.appendChild(g)}
+function play(pk){V.textContent='';var Q=J.sh(pk.qs.slice()),i=0,pts=0,done=false;
+ tm=J.timer(240,function(){if(done)return;done=true;tm.el.remove();J.end(V,{game:'g8_'+pk.id,stars:i>=Q.length-1?1:0,pts:pts,msg:'انتهى الوقت! حللت '+J.num(i)+' لغز من '+J.num(Q.length)+'. جرّب مرة ثانية!',replay:function(){play(pk)}})});
+ document.body.appendChild(tm.el);
+ function show(){if(i>=Q.length){done=true;tm.stop();var max=Q.length*6,r=pts/max,st=r>=0.8?3:r>=0.5?2:1;tm.el.remove();
+   J.end(V,{game:'g8_'+pk.id,stars:st,pts:pts+st*3,msg:st===3?'ما شاء الله يا عبقري! خمّنت كل حاجة بسرعة!':'أحسنت! حللت كل الألغاز.',replay:function(){play(pk)}});return}
+  var x=Q[i],used=1;
+  V.textContent='';V.appendChild(J.el('div','g-count','لغز '+J.num(i+1)+' من '+J.num(Q.length)));
+  var clues=J.el('div');clues.appendChild(J.el('div','g-clue','١️⃣ '+x.c[0]));V.appendChild(clues);
+  var hb=J.el('button','cp-nx','💡 تلميح تاني');hb.style.cssText='background:#fff6dd;color:#7a5c14;border:2px solid #e3cf9a';
+  hb.onclick=function(){if(used>=3)return;clues.appendChild(J.el('div','g-clue',(used===1?'٢️⃣ ':'٣️⃣ ')+x.c[used]));used++;if(used>=3)hb.remove()};
+  V.appendChild(hb);
+  J.sh(x.o.slice()).forEach(function(op){var b=J.el('button','cp-o',op);
+   b.onclick=function(){if(op===x.a){pts+=(4-used)*2;b.classList.add('ok');
+     hb.remove();[...V.querySelectorAll('.cp-o')].forEach(function(o){o.style.pointerEvents='none'});
+     var fc=J.el('div','g-fact','🌟 هل تعلم؟ '+x.f);V.appendChild(fc);
+     var n=J.el('button','cp-nx',i+1<Q.length?'اللغز اللي بعده':'النتيجة');n.onclick=function(){i++;show()};V.appendChild(n)}
+    else{b.classList.add('no');b.style.pointerEvents='none'}};
+   V.appendChild(b)})}
+ show();
+ var h=J.el('button','cp-nx','← كل الألعاب');h.style.cssText='background:#fff;color:#1b7a4b;border:2px solid #1b7a4b;margin-top:10px';h.onclick=function(){if(tm){tm.stop();tm.el.remove()}home()};V.appendChild(h)}
+if(J.gate(V))home();
+})();
+</script></body></html>

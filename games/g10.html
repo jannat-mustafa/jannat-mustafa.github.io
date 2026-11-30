@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1b7a4b"><title>الصياد الذكي - جنة مصطفى</title><link rel="stylesheet" href="../app.css">
+<style>body{margin:0;padding:10px;max-width:520px;margin-inline:auto}.cp-c{background:#fff;border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 1px 3px #0002}.cp-nx{width:100%;border:0;border-radius:14px;padding:14px;background:#1b7a4b;color:#fff;font:inherit;font-size:18px;margin-top:8px}.cp-star{font-size:44px;text-align:center;letter-spacing:6px}.g-spot{display:flex;align-items:center;justify-content:center;min-height:220px;margin:10px 0}.g-prey{border:0;background:#fff;border-radius:24px;box-shadow:0 3px 10px #0002;font:inherit;padding:26px 34px;text-align:center;cursor:pointer}.g-prey b{display:block;font-size:56px}.g-prey span{font-size:20px;font-weight:700;color:#173}.g-prey.hit{background:#c9f2d6}.g-prey.bad{background:#ffd5d5}.g-cond{background:#fff6dd;border-radius:14px;padding:14px;font-size:20px;font-weight:700;color:#173;text-align:center;margin:10px 0}</style></head>
+<body data-sec="games"><div class="jm-sec" style="padding:0"><a class="back" href="../">🏠 الرئيسية</a></div><h2 id="ttl">🎯 الصياد الذكي</h2><div id="v"></div>
+<script src="../pm.js"></script><script src="jm-game.js"></script><script>
+(function(){var V=document.getElementById('v'),J=window.JMG;
+var PACKS=[
+ {id:'fruit',icon:'🍎',title:'الفاكهة بس',cond:'اجمع الفاكهة بس! لو شوفت حاجة تانية، سيبها تعدي.',items:[
+  {e:'🍎',w:'تفاحة',y:1},{e:'🥕',w:'جزرة',y:0},{e:'🍌',w:'موزة',y:1},{e:'🍞',w:'عيش',y:0},
+  {e:'🍇',w:'عنب',y:1},{e:'🧀',w:'جبنة',y:0},{e:'🍊',w:'برتقالة',y:1},{e:'🥛',w:'لبن',y:0},
+  {e:'🍉',w:'بطيخة',y:1},{e:'🍫',w:'شوكولاتة',y:0},{e:'🍓',w:'فراولة',y:1},{e:'🥚',w:'بيضة',y:0}]},
+ {id:'prayer',icon:'🕌',title:'حاجات الصلاة',cond:'اجمع حاجات الصلاة بس! الألعاب والحلويات سيبها.',items:[
+  {e:'🕌',w:'مسجد',y:1},{e:'⚽',w:'كورة',y:0},{e:'📿',w:'سبحة',y:1},{e:'🎈',w:'بالون',y:0},
+  {e:'🧎',w:'سجادة صلاة',y:1},{e:'🍭',w:'مصاصة',y:0},{e:'📖',w:'مصحف',y:1},{e:'📱',w:'موبايل',y:0},
+  {e:'🕋',w:'الكعبة',y:1},{e:'🎮',w:'لعبة فيديو',y:0},{e:'🕯️',w:'مصباح',y:0},{e:'🧕',w:'لبس الصلاة',y:1}]},
+ {id:'animals',icon:'🐱',title:'Catch the animals',en:1,cond:'Catch only the animals! Let the other things pass.',items:[
+  {e:'🐱',w:'cat',y:1},{e:'🚗',w:'car',y:0},{e:'🐶',w:'dog',y:1},{e:'📕',w:'book',y:0},
+  {e:'🐦',w:'bird',y:1},{e:'✏️',w:'pen',y:0},{e:'🐟',w:'fish',y:1},{e:'☀️',w:'sun',y:0},
+  {e:'🐰',w:'rabbit',y:1},{e:'🪑',w:'chair',y:0},{e:'🦁',w:'lion',y:1},{e:'🎩',w:'hat',y:0}]}];
+var tm=null,iv=null;
+function cleanup(){if(tm){tm.stop();if(tm.el&&tm.el.remove)tm.el.remove()}if(iv){clearTimeout(iv);iv=null}}
+function home(){cleanup();V.textContent='';
+ var p=J.el('p',null,'الحاجات هتظهر قدامك واحدة واحدة. دوس بس على اللي ينفع الشرط، وسيب الباقي يعدي. الهدوء والتركيز أهم من السرعة!');p.style.textAlign='center';V.appendChild(p);
+ var g=J.el('div','g-packs');PACKS.forEach(function(pk){var b=J.el('button','g-pack');b.appendChild(J.el('b',null,pk.icon));b.appendChild(document.createTextNode(pk.title));var s=J.best('g10_'+pk.id);b.appendChild(J.el('small',null,s?'★'.repeat(s)+'☆'.repeat(3-s):'☆☆☆'));b.onclick=function(){play(pk)};g.appendChild(b)});V.appendChild(g)}
+function play(pk){cleanup();V.textContent='';
+ var items=J.sh(pk.items.slice()),i=0,good=0,caught=0,wrong=0,missed=0,total=items.length,targets=items.filter(function(x){return x.y}).length,done=false;
+ function finish(timedOut){if(done)return;done=true;cleanup();var acts=good+wrong+missed;
+  var r=acts?good/(good+wrong+missed):0;var st=r>=0.9?3:r>=0.7?2:1;
+  var msg=(timedOut?'انتهى الوقت! ':'')+'صِدت '+J.num(caught)+' من '+J.num(targets)+' صح'+(wrong?', ودسست '+J.num(wrong)+' غلط':'، ومن غير ولا غلطة!')+(missed?'، وفاتك '+J.num(missed):'');
+  J.end(V,{game:'g10_'+pk.id,stars:st,pts:st*5+caught*2,msg:msg,replay:function(){play(pk)}})}
+ tm=J.timer(240,function(){finish(true)});document.body.appendChild(tm.el);
+ V.appendChild(J.el('div','g-cond',pk.cond));
+ var cnt=J.el('div','g-count');V.appendChild(cnt);
+ var spot=J.el('div','g-spot');V.appendChild(spot);
+ var fb=J.el('p','g-hint');V.appendChild(fb);
+ function next(){if(done)return;
+  if(i>=total){finish(false);return}
+  var x=items[i];cnt.textContent=J.num(i+1)+' / '+J.num(total);spot.textContent='';
+  var b=J.el('button','g-prey');b.appendChild(J.el('b',null,x.e));b.appendChild(J.el('span',null,x.w));
+  var gone=false;
+  b.onclick=function(){if(gone||done)return;gone=true;
+   if(x.y){good++;caught++;b.classList.add('hit');fb.textContent='✅ برافو!';}
+   else{wrong++;b.classList.add('bad');fb.textContent='❌ دي مش من الشرط!';}
+   b.classList.add('g-pop');i++;iv=setTimeout(next,650)};
+  spot.appendChild(b);b.classList.add('g-pop');
+  iv=setTimeout(function(){if(gone||done)return;gone=true;
+   if(x.y){missed++;fb.textContent='😅 فاتتك! دي كانت من الشرط'}else{good++;fb.textContent='👍 صح، سيبتها تعدي'}
+   i++;spot.textContent='';iv=setTimeout(next,650)},2300)}
+ next();
+ var h=J.el('button','cp-nx','← كل الألعاب');h.style.cssText='background:#fff;color:#1b7a4b;border:2px solid #1b7a4b;margin-top:10px';h.onclick=function(){home()};V.appendChild(h)}
+if(J.gate(V))home();
+})();
+</script></body></html>

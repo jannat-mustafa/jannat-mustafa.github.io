@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1b7a4b"><title>كلمة الكنز - جنة مصطفى</title><link rel="stylesheet" href="../app.css">
+<style>body{margin:0;padding:10px;max-width:520px;margin-inline:auto}.cp-c{background:#fff;border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 1px 3px #0002}.cp-nx{width:100%;border:0;border-radius:14px;padding:14px;background:#1b7a4b;color:#fff;font:inherit;font-size:18px;margin-top:8px}.cp-star{font-size:44px;text-align:center;letter-spacing:6px}.g-map{display:flex;gap:6px;justify-content:center;margin:10px 0}.g-map span{font-size:28px;filter:grayscale(1);opacity:.4}.g-map span.got{filter:none;opacity:1}.g-tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}.g-tile{border:2px solid #cfe3d8;border-radius:12px;background:#fff;font:inherit;font-size:24px;font-weight:700;min-width:52px;min-height:52px;color:#173}.g-tile.used{opacity:.25;pointer-events:none}.g-word{display:flex;gap:6px;justify-content:center;margin:12px 0;min-height:52px;flex-wrap:wrap}.g-word span{background:#fff6dd;border-radius:12px;min-width:44px;min-height:48px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;color:#173;border:2px dashed #e3cf9a}.g-word span.full{border-style:solid;border-color:#2a9d52;background:#c9f2d6}.ltr{direction:ltr;unicode-bidi:embed}</style></head>
+<body data-sec="games"><div class="jm-sec" style="padding:0"><a class="back" href="../">🏠 الرئيسية</a></div><h2 id="ttl">🗝️ كلمة الكنز</h2><div id="v"></div>
+<script src="../pm.js"></script><script src="jm-game.js"></script><script>
+(function(){var V=document.getElementById('v'),J=window.JMG;
+var PACKS=[
+ {id:'english',icon:'🔤',title:'كلمات إنجليزي',en:1,qs:[
+  {w:'cat',hint:'حيوان أليف بيقول مياو'},
+  {w:'sun',hint:'بتنورنا في السما النهارده'},
+  {w:'book',hint:'بنقرا فيه الحكايات'},
+  {w:'milk',hint:'مشروب أبيض بيشربه مصطفى في الفطار'},
+  {w:'door',hint:'بنفتحه عشان ندخل الأوضة'}]},
+ {id:'quran',icon:'📖',title:'كلمات إسلامية',qs:[
+  {w:'قرآن',hint:'كتاب ربنا اللي بنحفظ منه'},
+  {w:'صلاة',hint:'بنقف فيها بين إيدين ربنا خمس مرات'},
+  {w:'مسجد',hint:'بيت الله اللي بنصلي فيه'},
+  {w:'وضوء',hint:'بنتطهر بيه قبل الصلاة'},
+  {w:'سجدة',hint:'أقرب ما يكون العبد لربنا وهو فيها'}]},
+ {id:'culture',icon:'🌍',title:'كلمات الطبيعة',qs:[
+  {w:'شمس',hint:'نجم بتاعنا اللي بيدفينا'},
+  {w:'قمر',hint:'بيطلع في السما بالليل'},
+  {w:'مطر',hint:'مية بتنزل من الغيوم'},
+  {w:'زرع',hint:'بيطلع من الأرض وبناكل منه'},
+  {w:'بحر',hint:'مية كتير ومالحة وفيه سمك'}]}];
+var tm=null;
+function home(){if(tm){tm.stop();if(tm.el&&tm.el.remove)tm.el.remove()}V.textContent='';
+ var p=J.el('p',null,'رتّب الحروف وكوّن الكلمة، وكل كلمة بتفتح جزء من خريطة الكنز!');p.style.textAlign='center';V.appendChild(p);
+ var g=J.el('div','g-packs');PACKS.forEach(function(pk){var b=J.el('button','g-pack');b.appendChild(J.el('b',null,pk.icon));b.appendChild(document.createTextNode(pk.title));var s=J.best('g9_'+pk.id);b.appendChild(J.el('small',null,s?'★'.repeat(s)+'☆'.repeat(3-s):'☆☆☆'));b.onclick=function(){play(pk)};g.appendChild(b)});V.appendChild(g)}
+function play(pk){V.textContent='';var Q=J.sh(pk.qs.slice()),i=0,errs=0,done=false;
+ tm=J.timer(240,function(){if(done)return;done=true;tm.el.remove();J.end(V,{game:'g9_'+pk.id,stars:i>=Q.length-1?1:0,pts:i*2,msg:'انتهى الوقت! وصلت للكلمة رقم '+J.num(i)+'. جرّب مرة ثانية!',replay:function(){play(pk)}})});
+ document.body.appendChild(tm.el);
+ var map=J.el('div','g-map');Q.forEach(function(){map.appendChild(J.el('span',null,'🗺️'))});V.appendChild(map);
+ var cnt=J.el('div','g-count');V.appendChild(cnt);
+ var hint=J.el('p','g-hint');hint.style.fontSize='17px';V.appendChild(hint);
+ var word=J.el('div','g-word'+(pk.en?' ltr':''));V.appendChild(word);
+ var tiles=J.el('div','g-tiles'+(pk.en?' ltr':''));V.appendChild(tiles);
+ function show(){if(i>=Q.length){done=true;tm.stop();var st=errs===0?3:errs<=3?2:1;tm.el.remove();
+   J.end(V,{game:'g9_'+pk.id,stars:st,pts:st*5+Q.length*2,msg:errs===0?'ما شاء الله! فتحت الكنز من غير ولا غلطة! 🎁':'أحسنت! فتحت الكنز كله! 🎁',replay:function(){play(pk)}});return}
+  var x=Q[i];cnt.textContent='كلمة '+J.num(i+1)+' من '+J.num(Q.length);hint.textContent='💡 '+x.hint;
+  word.textContent='';tiles.textContent='';
+  var letters=x.w.split(''),cur=0,slots=[];
+  letters.forEach(function(){var s=J.el('span',null,'');slots.push(s);word.appendChild(s)});
+  J.sh(letters.map(function(c,k){return{c:c,k:k}})).forEach(function(o){
+   var b=J.el('button','g-tile',o.c);b.onclick=function(){if(b.classList.contains('used'))return;
+    if(o.c===letters[cur]){b.classList.add('used');slots[cur].textContent=o.c;slots[cur].classList.add('full');slots[cur].classList.add('g-pop');cur++;
+     if(cur>=letters.length){map.children[i].classList.add('got');map.children[i].textContent='💰';i++;setTimeout(show,800)}}
+    else{errs++;b.classList.add('g-shake');setTimeout(function(){b.classList.remove('g-shake')},450)}};
+   tiles.appendChild(b)})}
+ show();
+ var h=J.el('button','cp-nx','← كل الألعاب');h.style.cssText='background:#fff;color:#1b7a4b;border:2px solid #1b7a4b;margin-top:10px';h.onclick=function(){if(tm){tm.stop();tm.el.remove()}home()};V.appendChild(h)}
+if(J.gate(V))home();
+})();
+</script></body></html>
