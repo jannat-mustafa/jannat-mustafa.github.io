@@ -1,9 +1,9 @@
 /* جنة مصطفى — service worker: offline-first for same-origin assets */
 (function(){
-var SH='jm-sh-v6',RT='jm-rt-v1';
+var SH='jm-sh-v7',RT='jm-rt-v1';
 var SHELL=['./','index.html','app.html','mushaf.html','stories.html','quiz.html','course.html','tafsir.html','soon.html',
 'app.css','app.js','pm.js','parent.js','p1.js','adhkar.js','pages.js','icons.js','mushaf.js','photo.js',
-'azhar.html','haraka.html','deen.html','aqly.html','najm.html','azhar-data.js','stories-data.js','games/g11.html','games/g12.html','games/g13.html','games/g14.html','games/g15.html','games/g16.html','games/g17.html','games/g18.html','games/g19.html','games/g20.html','games/g21.html','games/g22.html','games/g23.html','games/g24.html','games/g25.html','games/g26.html','games/g27.html','scene.html','scene25.html','scene25.js','scene25_fallback.html','scene3d.html','scene3d.js','scene_video.html','scenevideo.js',
+'azhar.html','haraka.html','deen.html','aqly.html','najm.html','azhar-data.js','books.html','books-data.js','stories-data.js','games/jm-game.js','games/g11.html','games/g12.html','games/g13.html','games/g14.html','games/g15.html','games/g16.html','games/g17.html','games/g18.html','games/g19.html','games/g20.html','games/g21.html','games/g22.html','games/g23.html','games/g24.html','games/g25.html','games/g26.html','games/g27.html','scene.html','scene25.html','scene25.js','scene25_fallback.html','scene3d.html','scene3d.js','scene_video.html','scenevideo.js',
 'AmiriQuran.woff2','AmiriQuran.woff','UthmanicHafs.woff2'];
 
 self.addEventListener('install',function(e){
@@ -21,8 +21,20 @@ function purgeEn2(){
   });
  }).catch(function(){});
 }
+// one-time targeted purge of stale games/jm-game.js from the runtime cache (review-gate update)
+function purgeJmg(){
+ return caches.open(RT).then(function(c){
+  var flag=new Request(location.origin+'/__jm_purged_jmg_1');
+  return c.match(flag).then(function(done){
+   if(done)return;
+   return c.keys().then(function(ks){
+    return Promise.all(ks.filter(function(r){return /\/games\/jm-game\.js$/.test(new URL(r.url).pathname)}).map(function(r){return c.delete(r)}));
+   }).then(function(){return c.put(flag,new Response('1'))});
+  });
+ }).catch(function(){});
+}
 self.addEventListener('activate',function(e){
- e.waitUntil(Promise.all([caches.keys().then(function(ks){return Promise.all(ks.map(function(k){if(k!==SH&&k!==RT)return caches.delete(k)}))}),purgeEn2()]).then(function(){return self.clients.claim()}));
+ e.waitUntil(Promise.all([caches.keys().then(function(ks){return Promise.all(ks.map(function(k){if(k!==SH&&k!==RT)return caches.delete(k)}))}),purgeEn2(),purgeJmg()]).then(function(){return self.clients.claim()}));
 });
 
 function rangeResponse(req,res){

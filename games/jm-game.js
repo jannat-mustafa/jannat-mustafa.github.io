@@ -63,5 +63,10 @@ setInterval(function(){
   var p1=lnkBtn('👨‍👩‍👦 أنا الوالد',function(){if(window.jmAskPin)window.jmAskPin(function(sh,b2){b2.remove();var g=document.getElementById('jm-rest');if(g)g.remove()})});
   ovlay('jm-rest','🌟 ما شاء الله عليك!','خلّصنا وقت اللعب النهارده. بكرة نلعب تاني — دلوقتي ممكن تقرأ وردك أو تسمع الأذكار.',[h1,p1])}
 },5000);
-window.JMG={num:num,el:el,gate:gate,timer:timer,end:end,sh:sh,best:best,today:today,st:st,glog:glog,gused:gused,glimit:glimit};
+function revgate(V,key){
+ if(window.jmReviewOk&&!window.jmReviewOk('game-'+key)){
+  V.textContent='';var c=el('div','jm-card jm-lock');c.appendChild(el('div','jm-bigemoji','🔒'));c.appendChild(el('h3',null,'اللعبة دي بيتراجع حاليًا'));
+  c.appendChild(el('p','jm-lockmsg','لسه تحت مراجعة الوالد، وهتتفتح بعد الاعتماد بإذن الله.'));V.appendChild(c);return false}
+ return true}
+window.JMG={num:num,el:el,gate:gate,revgate:revgate,timer:timer,end:end,sh:sh,best:best,today:today,st:st,glog:glog,gused:gused,glimit:glimit};
 })();

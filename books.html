@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1b7a4b"><title>مكتبتي - جنة مصطفى</title><link rel="stylesheet" href="app.css">
+<style>
+.bk-grid{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.bk-card{background:#fff;border-radius:14px;padding:14px;box-shadow:0 1px 4px #0002;display:flex;gap:12px;align-items:center;cursor:pointer}
+.bk-cover{width:56px;height:72px;border-radius:8px;background:linear-gradient(160deg,#1b7a4b,#0d5c35);color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;flex:none;box-shadow:2px 2px 6px #0003}
+.bk-info{flex:1}
+.bk-info b{color:#234;font-size:16px;display:block}
+.bk-info small{color:#7a8;display:block;margin-top:2px;font-size:12px}
+.bk-prog{height:8px;background:#e6efe9;border-radius:4px;margin-top:6px;overflow:hidden}
+.bk-prog i{display:block;height:100%;background:#1b7a4b;border-radius:4px}
+.bk-ch{background:#fff;border-radius:14px;padding:12px;box-shadow:0 1px 4px #0002;margin-bottom:8px;display:flex;align-items:center;gap:10px;cursor:pointer}
+.bk-ch .n{width:30px;height:30px;border-radius:50%;background:#e8f5ee;color:#1b7a4b;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none;font-size:14px}
+.bk-ch.done .n{background:#1b7a4b;color:#fff}
+.bk-read{background:#fff;border-radius:14px;padding:16px;box-shadow:0 1px 4px #0002;margin-bottom:10px;font-size:19px;line-height:2.2;color:#2a2a35}
+.bk-hikma{background:#fffdf5;border:1px solid #f0e2b6;border-radius:14px;padding:12px;margin-top:10px;font-size:16px;line-height:2}
+.bk-nav{display:flex;gap:8px;margin-top:12px}
+.bk-nav button{flex:1;border:0;border-radius:12px;padding:12px;font-weight:700;font-family:inherit;font-size:15px;cursor:pointer;background:#e8f5ee;color:#1b7a4b}
+.bk-nav button.main{background:#1b7a4b;color:#fff}
+.bk-toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1b7a4b;color:#fff;border-radius:20px;padding:10px 18px;font-weight:700;box-shadow:0 4px 14px #0004;z-index:50}
+</style></head>
+<body data-sec="books"><div class="jm-sec"><a class="back" href="./">🏠 الرئيسية</a>
+<div id="V"></div>
+</div>
+<script src="books-data.js"></script>
+<script src="pm.js"></script>
+<script>
+(function(){
+var V=document.getElementById('V');
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function num(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]})}
+function st(){try{return JSON.parse(localStorage.getItem('jm.v1')||'{}')}catch(e){return {}}}
+function save(p){var s=st();for(var k in p)s[k]=p[k];try{localStorage.setItem('jm.v1',JSON.stringify(s))}catch(e){}}
+function rd(){return st().books||{}}
+function chCount(b){var r=rd()[b.id]||{};return Object.keys(r).filter(function(k){return r[k]}).length}
+function toast(x){var t=el('div','bk-toast',x);document.body.appendChild(t);setTimeout(function(){t.remove()},2600)}
+function head(x){var h=el('div','jm-card');h.appendChild(el('h2',null,'📚 مكتبتي'));
+ h.appendChild(el('p','jm-lockmsg',x));
+ var s=el('p',null,'كتب مفتوحة المصدر قانونًا (ملكية عامة)، بإعادة صياغة خاصة بنا — بانتظار مراجعة الوالد');s.style.cssText='color:#8a9;font-size:12px';h.appendChild(s);return h}
+function drawLib(){V.textContent='';
+ V.appendChild(head('اختار كتاب وابدأ مغامرة القراية! كل فصل بتخلصه بيكسبك نقطتين حكمة 💎'));
+ var g=el('div','bk-grid');
+ window.JM_BOOKS.forEach(function(b){
+  var done=chCount(b),total=b.chapters.length;
+  var c=el('div','bk-card');
+  c.appendChild(el('div','bk-cover',b.cover));
+  var i=el('div','bk-info');i.appendChild(el('b',null,b.title));
+  i.appendChild(el('small',null,b.author+' — '+num(total)+' فصل'+(done?' — قريت '+num(done)+' ✓':'')));
+  var p=el('div','bk-prog');var f=el('i');f.style.width=(total?Math.round(done/total*100):0)+'%';p.appendChild(f);i.appendChild(p);
+  if(done===total)i.appendChild(el('small',null,'⭐ خلصت الكتاب كله! ما شاء الله'));
+  c.appendChild(i);
+  c.onclick=function(){drawBook(b)};
+  g.appendChild(c)});
+ V.appendChild(g);
+ V.appendChild(el('p','qs-src','المصادر والتراخيص مكتوبة جوه كل كتاب.'))}
+function drawBook(b){V.textContent='';
+ var bk=el('button','qs-back','‹ رجوع للمكتبة');bk.onclick=drawLib;V.appendChild(bk);
+ var h=el('div','jm-card');h.appendChild(el('h2',null,b.cover+' '+b.title));
+ h.appendChild(el('p','jm-lockmsg','التأليف: '+b.author));
+ var s=el('p',null,'المصدر: '+b.srcline);s.style.cssText='color:#8a9;font-size:12px';h.appendChild(s);
+ var l=el('p',null,'الترخيص: '+b.license+' — بانتظار مراجعة الوالد');l.style.cssText='color:#8a9;font-size:12px';h.appendChild(l);
+ V.appendChild(h);
+ var gk='books-'+b.id;
+ if(!window.jmReviewOk||!jmReviewOk(gk)){var gg=el('div','jm-card');gg.appendChild(el('b',null,'🔒 الكتاب ده بيتراجع حاليًا'));gg.appendChild(el('div','jm-hint','المحتوى ده لسه تحت مراجعة الوالد، وهيتفتح بعد الاعتماد بإذن الله.'));V.appendChild(gg);return}
+ if(window.jmPM&&window.jmPM()){var ok=window.jmApproved(gk);var ab=el('button','jm-btn',ok?'✅ معتمد لمصطفى — اضغط للإلغاء':'⏳ بانتظار مراجعتك — اضغط للاعتماد');ab.style.cssText='width:100%;margin:6px 0';ab.onclick=function(){window.jmSetApproved(gk,!ok);drawBook(b)};V.appendChild(ab)}
+ var r=rd()[b.id]||{};
+ b.chapters.forEach(function(ch,i){
+  var d=el('div','bk-ch'+(r[i]?' done':''));
+  d.appendChild(el('div','n',r[i]?'✓':num(i+1)));
+  var tt=el('div','t',ch.t);tt.style.flex='1';tt.style.fontWeight='700';tt.style.color='#234';d.appendChild(tt);
+  d.onclick=function(){drawCh(b,i)};
+  V.appendChild(d)});
+ var done=chCount(b);
+ V.appendChild(el('p','qs-src','قريت '+num(done)+' من '+num(b.chapters.length)+' فصل'))}
+function drawCh(b,i){V.textContent='';
+ var bk=el('button','qs-back','‹ رجوع لفصول '+b.title);bk.onclick=function(){drawBook(b)};V.appendChild(bk);
+ var h=el('div','jm-card');h.appendChild(el('h2',null,chTitle(b,i)));h.appendChild(el('p','jm-lockmsg','فصل '+num(i+1)+' من '+num(b.chapters.length)));V.appendChild(h);
+ var ch=b.chapters[i];
+ ch.paras.forEach(function(p){V.appendChild(el('div','bk-read',p))});
+ var r=rd();var mine=r[b.id]||{};var first=!mine[i];
+ var nav=el('div','bk-nav');
+ if(i>0){var pv=el('button',null,'‹ الفصل اللي فات');pv.onclick=function(){drawCh(b,i-1)};nav.appendChild(pv)}
+ if(!mine[i]){var dn=el('button','main','✅ خلصت الفصل (+٢ 💎)');dn.onclick=function(){
+   var r2=rd();var m2=r2[b.id]||{};m2[i]=1;r2[b.id]=m2;
+   var s=st();s.points=(s.points||0)+2;
+   var bookDone=Object.keys(m2).filter(function(k){return m2[k]}).length===b.chapters.length;
+   if(bookDone)s.points+=5;
+   save({books:r2,points:s.points});
+   toast(bookDone?'⭐ ما شاء الله! خلصت الكتاب كله! +٥ 💎':'💎 +٢ نقطة حكمة! برافو عليك');
+   drawCh(b,i)};
+  nav.appendChild(dn)}
+ if(i<b.chapters.length-1){var nx=el('button',null,'الفصل الجاي ›');nx.onclick=function(){drawCh(b,i+1)};nav.appendChild(nx)}
+ V.appendChild(nav);
+ V.appendChild(el('p','qs-src','بانتظار مراجعة الوالد — '+b.license))}
+function chTitle(b,i){return b.chapters[i].t}
+drawLib();
+})();
+</script>
+<script>if("serviceWorker"in navigator){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
+</body></html>

@@ -7,7 +7,7 @@
 <button class="jm-pbtn" id="pbtn">👨‍👩‍👦 للوالدين</button></div>
 <script src="icons.js"></script><script src="photo.js"></script><script src="pm.js"></script><script>
 (function(){
-var L={mushaf:['mushaf.html','المصحف','g'],tafsir:['tafsir.html','التفسير','b'],wird:['app.html#wird','الورد','y'],adhkar:['app.html#adhkar','الأذكار','o'],stories:['stories.html','القصص والفيديوهات','p'],games:['app.html#games','الألعاب','r'],quiz:['quiz.html','المسابقات والألغاز','t'],english:['course.html?c=english','الإنجليزي','b'],azhar:['azhar.html','منهج الأزهر ٢ ابتدائي','y'],haraka:['haraka.html','ركن الحركة','g'],deen:['deen.html','روحي وأخلاقي','p'],aqly:['aqly.html','عقلي ونفسي','b'],najm:['najm.html','نجومي ومكافآتي','y']};
+var L={mushaf:['mushaf.html','المصحف','g'],tafsir:['tafsir.html','التفسير','b'],wird:['app.html#wird','الورد','y'],adhkar:['app.html#adhkar','الأذكار','o'],stories:['stories.html','القصص والفيديوهات','p'],games:['app.html#games','الألعاب','r'],quiz:['quiz.html','المسابقات والألغاز','t'],english:['course.html?c=english','الإنجليزي','b'],azhar:['azhar.html','منهج الأزهر ٢ ابتدائي','y'],haraka:['haraka.html','ركن الحركة','g'],deen:['deen.html','روحي وأخلاقي','p'],aqly:['aqly.html','عقلي ونفسي','b'],najm:['najm.html','نجومي ومكافآتي','y'],books:['books.html','مكتبتي','o']};
 window.jmApplyPhoto(document.getElementById('mascot'));
 var st={};try{st=JSON.parse(localStorage.getItem('jm.v1'))||{}}catch(e){}
 document.getElementById('hs').textContent='⭐ '+(st.done||0)+' يوم أتممته';
@@ -20,6 +20,10 @@ function panel(sh,bg){sh.textContent='';var hd=document.createElement('div');hd.
  var lk=window.jmLocks(),cb={};window.JM_SECS.forEach(function(s){var l=document.createElement('label');l.style.cssText='display:flex;gap:10px;align-items:center;min-height:44px;font-size:17px';var c=document.createElement('input');c.type='checkbox';c.checked=!!lk[s[0]];c.style.cssText='width:22px;height:22px';cb[s[0]]=c;l.appendChild(c);l.appendChild(document.createTextNode('🔒 قفل: '+s[1]));sh.appendChild(l)});
  var n=document.createElement('div');n.className='jm-hint';n.textContent='الألعاب تبقى مقفولة حتى يتم الورد اليومي، إلا في وضع الوالد.';sh.appendChild(n);
  var sv=document.createElement('button');sv.className='jm-btn';sv.textContent='حفظ';sv.style.marginTop='10px';sv.onclick=function(){var o={};Object.keys(cb).forEach(function(k){if(cb[k].checked)o[k]=1});window.jmSaveLocks(o);bg.remove();draw()};sh.appendChild(sv);
+ var rv=document.createElement('div');rv.style.cssText='margin-top:10px;border-top:1px solid #eee;padding-top:8px';sh.appendChild(rv);
+ var rh=document.createElement('b');rh.textContent='مراجعة المحتوى — ما تعتمده هنا يفتح لمصطفى:';rv.appendChild(rh);
+ var rd=document.createElement('div');rd.className='jm-hint';rd.textContent='المحتوى غير المعتمد يظهر لك أنت فقط (وضع الوالد) ومقفول على مصطفى حتى تعتمده بعد مراجعتك.';rv.appendChild(rd);
+ var ap=window.jmApprovals();window.JM_REVIEW.forEach(function(r){var k=r[0];var l=document.createElement('label');l.style.cssText='display:flex;gap:10px;align-items:center;min-height:44px;font-size:16px';var c=document.createElement('input');c.type='checkbox';c.checked=!!ap[k];c.style.cssText='width:22px;height:22px';c.onchange=function(){window.jmSetApproved(k,c.checked)};l.appendChild(c);l.appendChild(document.createTextNode((ap[k]?'✅ ':'⏳ ')+r[1]));rv.appendChild(l)});
  var ph=document.createElement('div');ph.style.cssText='margin-top:10px;border-top:1px solid #eee;padding-top:8px';sh.appendChild(ph);window.jmPhotoEditor(ph,function(){window.jmApplyPhoto(document.getElementById('mascot'));bg.remove();draw()});
  var w=document.createElement('a');w.href='app.html#wird';w.className='jm-link';w.textContent='ضبط ورد اليوم (الورد الجديد وورد الماضي)';w.style.display='block';sh.appendChild(w);
  var of=document.createElement('button');of.className='jm-link';of.textContent='إنهاء وضع الوالد';of.onclick=function(){window.jmSetPM(false);bg.remove();draw()};sh.appendChild(of)}

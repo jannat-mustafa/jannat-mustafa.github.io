@@ -1,5 +1,5 @@
 (function(){
-window.JM_SECS=[['mushaf','المصحف'],['tafsir','التفسير'],['wird','الورد'],['adhkar','الأذكار'],['stories','القصص والفيديوهات'],['games','الألعاب'],['quiz','المسابقات والألغاز'],['english','الإنجليزي'],['azhar','منهج الأزهر'],['haraka','ركن الحركة'],['deen','روحي وأخلاقي'],['aqly','عقلي ونفسي'],['najm','نجومي ومكافآتي']];
+window.JM_SECS=[['mushaf','المصحف'],['tafsir','التفسير'],['wird','الورد'],['adhkar','الأذكار'],['stories','القصص والفيديوهات'],['games','الألعاب'],['quiz','المسابقات والألغاز'],['english','الإنجليزي'],['azhar','منهج الأزهر'],['haraka','ركن الحركة'],['deen','روحي وأخلاقي'],['aqly','عقلي ونفسي'],['najm','نجومي ومكافآتي'],['books','مكتبتي']];
 window.jmPM=function(){try{return sessionStorage.getItem('jm_pm')==='1'}catch(e){return false}};
 window.jmSetPM=function(v){try{if(v){sessionStorage.setItem('jm_pm','1');sessionStorage.setItem('jm_who','parent')}else{sessionStorage.removeItem('jm_pm');sessionStorage.setItem('jm_who','child')}}catch(e){}};
 window.jmLocks=function(){try{return JSON.parse(localStorage.getItem('jm_lock'))||{}}catch(e){return{}}};
@@ -59,3 +59,25 @@ function tick(){var root=document.querySelector('.jm-root');if(!root)return;
 new MutationObserver(tick).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});setTimeout(tick,300);
 })();
 })();
+/* بوابة الاعتماد: المحتوى اللي بانتظار مراجعة الوالد مقفول على مصطفى حتى الاعتماد */
+window.JM_REVIEW=[
+ ['stories-seerah','القصص: السيرة النبوية (١٨ حلقة)'],
+ ['stories-anbiya','القصص: قصص الأنبياء (١٥ حلقة)'],
+ ['stories-sahaba','القصص: قصص الصحابة (١٢ حلقة)'],
+ ['stories-akhlaq','القصص: الأخلاق الحميدة والمذمومة (١٢ حلقة)'],
+ ['stories-quran','القصص: قصص القرآن (١٤ حلقة)'],
+ ['deen-dua','روحي وأخلاقي: أدعيتي'],
+ ['deen-wudu','روحي وأخلاقي: الوضوء والصلاة'],
+ ['books-kalila','مكتبتي: كليلة ودمنة'],
+ ['books-juha','مكتبتي: حكايات جحا'],
+ ['books-sindbad','مكتبتي: السندباد البحري'],
+ ['azhar-u3','منهج الأزهر: دروس الوحدة ٣'],
+ ['game-g14','لعبة: رتّب الوضوء'],
+ ['game-g18','لعبة: من أنا؟'],
+ ['game-g19','لعبة: صح ولا غلط'],
+ ['game-g24','لعبة: أسماء الله الحسنى']
+];
+window.jmApprovals=function(){try{return JSON.parse(localStorage.getItem('jm.approvals')||'{}')}catch(e){return {}}};
+window.jmApproved=function(k){return jmApprovals()[k]===1};
+window.jmSetApproved=function(k,v){var o=jmApprovals();if(v)o[k]=1;else delete o[k];try{localStorage.setItem('jm.approvals',JSON.stringify(o))}catch(e){}};
+window.jmReviewOk=function(k){return (window.jmPM&&window.jmPM())||jmApproved(k)};

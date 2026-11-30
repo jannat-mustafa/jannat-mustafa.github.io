@@ -17,5 +17,7 @@ haraka:s('<circle cx="50" cy="26" r="10" fill="#ffd9b3"/><path d="M50 38v22" str
 deen:s('<path d="M50 82C30 66 18 54 18 40c0-10 8-18 17-18 6 0 12 3 15 8 3-5 9-8 15-8 9 0 17 8 17 18 0 14-12 26-32 42z" fill="#e05a7a"/><path d="M50 44l3 7 7 .7-5.4 4.6 1.8 6.9-6.4-4-6.4 4 1.8-6.9L40 51.7 47 51z" fill="#fff"/>'),
 aqly:s('<ellipse cx="50" cy="44" rx="24" ry="20" fill="#ffd34d"/><path d="M38 40q4-8 12-8t12 8" stroke="#e8a800" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="42" y="62" width="16" height="8" rx="3" fill="#e8a800"/><rect x="44" y="72" width="12" height="6" rx="3" fill="#c98a00"/><path d="M20 20l6 6M80 20l-6 6M50 8v10" stroke="#ffd34d" stroke-width="5" stroke-linecap="round"/>'),
 najm:s('<path d="M50 14l10 22 24 3-18 16 5 24-21-12-21 12 5-24L16 39l24-3z" fill="#ffd34d" stroke="#e8a800" stroke-width="3" stroke-linejoin="round"/><path d="M28 84h44" stroke="#1b7a4b" stroke-width="6" stroke-linecap="round"/>')
+,
+books:s('<rect x="22" y="20" width="24" height="60" rx="4" fill="#e67e22"/><rect x="50" y="16" width="26" height="64" rx="4" fill="#1b7a4b"/><path d="M28 30h12M28 38h12M57 28h12M57 36h12" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M50 16v64" stroke="#0d5c35" stroke-width="2"/>')
 };
 })();

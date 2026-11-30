@@ -53,6 +53,7 @@ function home(){V.textContent='';var d=done();
 function subj(s){V.textContent='';back(home);V.appendChild(el('h3',null,s.icon+' '+s.title));
  s.units.forEach(function(u){var x=el('button','az-un',u.t);x.onclick=function(){unit(s,u)};V.appendChild(x)})}
 function unit(s,u){V.textContent='';back(function(){subj(s)});V.appendChild(el('h3',null,u.t));
+ if(u.t.indexOf('الوحدة الثالثة')===0&&(!window.jmReviewOk||!jmReviewOk('azhar-u3'))){var gg=el('div','jm-card');gg.appendChild(el('b',null,'🔒 الوحدة دي بيتراجع حاليًا'));gg.appendChild(el('p',null,'المحتوى ده لسه تحت مراجعة الوالد، وهيتفتح بعد الاعتماد بإذن الله.'));V.appendChild(gg);return}
  u.items.forEach(function(it){var id=s.id+'|'+u.t+'|'+it.t;var x=el('button','az-it');
   x.appendChild(el('span','az-k',it.k));x.appendChild(el('span',null,it.t));
   if(isDone(id))x.appendChild(el('span','az-done','✅'));
