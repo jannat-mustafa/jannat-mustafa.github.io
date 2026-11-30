@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b7a4b"><title>التفسير - جنة مصطفى</title><link rel="stylesheet" href="app.css">
+<style>body{margin:0;padding:10px;max-width:520px;margin-inline:auto}.tf-s{display:flex;gap:8px;margin:6px 0}.tf-s select{flex:1;min-height:44px;font:inherit;font-size:16px;border-radius:10px;border:1px solid #cfd8d2;padding:0 8px}
+.tf-a{background:#fff;border-radius:14px;padding:12px;margin:10px 0;box-shadow:0 1px 3px #0002}.tf-t{font-family:KFHafs,serif;font-size:24px;line-height:2.1;text-align:center;color:#111}.tf-x{font-size:17px;line-height:1.9;margin-top:6px}.tf-n{font-size:13px;color:#7a5c14;margin-bottom:4px}
+.tf-p{border:0;border-radius:10px;padding:6px 12px;background:#2a9d8f;color:#fff;font:inherit;margin-top:6px}.tf-src{font-size:12px;color:#7a867e;text-align:center;margin:14px 0}</style></head>
+<body><div class="jm-sec" style="padding:0"><a class="back" href="./">🏠 الرئيسية</a></div>
+<div class="tf-s"><select id="s"></select></div>
+<div id="list"></div><div class="tf-src">التفسير الميسر. الصوت من موقع إسلام هاوس لسور ١ إلى ٢٩ فقط.</div>
+<script src="pages.js"></script><script>
+(function(){var P=window.JM_PAGES,AR='٠١٢٣٤٥٦٧٨٩';function num(n){return String(n).replace(/\d/g,function(d){return AR[+d]})}
+var AY={};Object.keys(P.pages).forEach(function(p){Object.keys(P.pages[p]).forEach(function(l){P.pages[p][l].forEach(function(w){if(w[3])return;var k=w[1]+':'+w[2];(AY[k]=AY[k]||[]).push(w[0])})})});
+var sel=document.getElementById('s'),list=document.getElementById('list'),AU=null,au=null,cache={};
+for(var s=1;s<=114;s++){var o=document.createElement('option');o.value=s;o.textContent=s+' - '+(P.banner[s]||'').replace('سُورَةُ ','').replace(/[\u06E1]/g,'\u0652').replace(/[\u0656-\u065F\u0670\u06D6-\u06ED]/g,'');sel.appendChild(o)}
+function stop(){if(au){au.pause();au=null}}
+function show(s){stop();list.textContent='جاري التحميل...';
+ Promise.all([cache[s]?Promise.resolve(cache[s]):fetch('tafsir/'+s+'.json').then(function(r){return r.json()}).then(function(j){return cache[s]=j}),AU?Promise.resolve(AU):fetch('tafsir/audio.json').then(function(r){return r.json()}).then(function(j){return AU=j}).catch(function(){return{}})]).then(function(r){var T=r[0],A=r[1][String(s)];list.textContent='';
+  T.forEach(function(t,i){var n=i+1,d=document.createElement('div');d.className='tf-a';var h=document.createElement('div');h.className='tf-n';h.textContent='آية '+num(n);d.appendChild(h);
+   var a=document.createElement('div');a.className='tf-t';a.textContent=(AY[s+':'+n]||[]).join(' ');d.appendChild(a);
+   var x=document.createElement('div');x.className='tf-x';x.textContent=t;d.appendChild(x);
+   if(A){var b=document.createElement('button');b.className='tf-p';b.textContent='🔊 اسمع التفسير';b.onclick=function(){stop();var k=String(n+A.off).padStart(A.w,'0');au=new Audio('https://d1.islamhouse.com/data/'+A.base+'/ar-'+k+'-tafceer-'+A.slug+'.mp3');au.onerror=function(){b.textContent='تعذّر تشغيل الصوت'};au.play().catch(function(){b.textContent='تعذّر تشغيل الصوت'})};d.appendChild(b)}
+   list.appendChild(d)})}).catch(function(){list.textContent='تعذّر تحميل التفسير.'})}
+sel.onchange=function(){show(+sel.value)};show(1)})();
+</script></body></html>
