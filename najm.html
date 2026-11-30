@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1b7a4b"><title>نجومي ومكافآتي — جنة مصطفى</title><link rel="stylesheet" href="app.css">
+<style>body{margin:0;padding:10px;max-width:520px;margin-inline:auto}
+.nj-c{background:#fff;border-radius:16px;padding:16px;margin:10px 0;box-shadow:0 1px 3px #0002}
+.nj-tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:8px 0}
+.nj-tabs button{border:0;border-radius:12px;padding:9px 12px;font:inherit;font-size:15px;font-weight:700;background:#e7f3ec;color:#134;box-shadow:0 1px 2px #0002}
+.nj-tabs button.on{background:#1b7a4b;color:#fff}
+.nj-big{font-size:22px;font-weight:700;color:#134;text-align:center}
+.nj-btn{display:block;width:100%;margin:8px 0;padding:14px;border:0;border-radius:14px;background:#1b7a4b;color:#fff;font:inherit;font-size:18px;font-weight:700}
+.nj-btn.sec{background:#fff;color:#1b7a4b;border:2px solid #1b7a4b}
+.nj-btn:disabled{opacity:.5}
+.nj-info{font-size:15px;color:#456;text-align:center;margin:6px 0}
+.nj-shop{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nj-item{background:#f6fbf8;border-radius:14px;padding:12px;text-align:center}
+.nj-item .em{font-size:34px}
+.nj-item button{border:0;border-radius:10px;padding:8px 12px;font:inherit;font-size:15px;background:#1b7a4b;color:#fff;width:100%;margin-top:6px}
+.nj-item button:disabled{background:#9ab}
+.nj-item.own{outline:3px solid #1b7a4b}
+.nj-bar{height:22px;border-radius:11px;background:#e5efe9;overflow:hidden;margin:8px 0}
+.nj-bar i{display:block;height:100%;background:linear-gradient(90deg,#7fd0a8,#1b7a4b);border-radius:11px}
+.nj-badges{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.nj-badge{background:#f6fbf8;border-radius:14px;padding:12px 6px;text-align:center;font-size:13.5px;color:#173}
+.nj-badge .em{font-size:32px;display:block;margin-bottom:4px}
+.nj-badge.off{opacity:.35;filter:grayscale(1)}
+.nj-av{width:180px;margin:6px auto;display:block}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.nj-bal{font-size:44px;display:inline-block;animation:float 3s ease-in-out infinite;margin:0 8px}
+.nj-in{width:100%;box-sizing:border-box;min-height:44px;font:inherit;font-size:17px;border:1px solid #cfd8d2;border-radius:10px;padding:8px 10px;margin:5px 0}
+</style></head>
+<body data-sec="najm"><div class="jm-sec" style="padding:0"><a class="back" href="./">🏠 الرئيسية</a></div>
+<h2 style="text-align:center">⭐ نجومي ومكافآتي</h2>
+<div class="nj-tabs" id="tabs"></div><div id="v"></div>
+<script src="pm.js"></script><script src="games/jm-game.js"></script><script>
+
+(function(){
+var J=window.JMG,V=document.getElementById('v'),TABS=document.getElementById('tabs');
+var el=J.el,num=J.num;
+function st(){try{return JSON.parse(localStorage.getItem('jm.v1')||'{}')}catch(e){return{}}}
+function save(p){var s=st();for(var k in p)s[k]=p[k];try{localStorage.setItem('jm.v1',JSON.stringify(s))}catch(e){}}
+function card(){return el('div','nj-c')}
+
+/* المتجر: قبعات وإكسسوارات للشخصية */
+var SHOP=[
+ ['cap','🧢','قبعة خضرا',50],['glasses','🤓','نظارة',80],['scarf','🧣','وشاح',100],
+ ['medal','🏅','ميدالية',150],['crown','👑','تاج النجوم',300],['flag','🚩','راية البطل',500]];
+var cur='shop';
+var DEFS=[['shop','🛍️ شكل شخصيتي'],['preward','🎁 مكافأة الوالد'],['party','🎉 محطة الاحتفال'],['badges','🏅 شاراتي']];
+function drawTabs(){TABS.textContent='';DEFS.forEach(function(d){var b=el('button',d[0]===cur?'on':'',d[1]);b.onclick=function(){cur=d[0];draw()};TABS.appendChild(b)})}
+function pts(){return st().points||0}
+
+function avatarSVG(own){
+ var s='<svg viewBox="0 0 200 220" class="nj-av">';
+ s+='<circle cx="100" cy="70" r="38" fill="#f2c79b"/>'; // راس
+ s+='<path d="M62 62 a38 38 0 0 1 76 0 l0 -14 a38 30 0 0 0 -76 0 z" fill="#4a3223"/>'; // شعر
+ s+='<circle cx="87" cy="68" r="4" fill="#333"/><circle cx="113" cy="68" r="4" fill="#333"/>'; // عيون
+ s+='<path d="M88 86 q12 10 24 0" stroke="#b5632e" stroke-width="3" fill="none" stroke-linecap="round"/>'; // بسمة
+ s+='<rect x="70" y="106" width="60" height="70" rx="18" fill="#1b7a4b"/>'; // جسم (تيشيرت محتشم)
+ s+='<rect x="52" y="112" width="16" height="46" rx="8" fill="#1b7a4b"/><rect x="132" y="112" width="16" height="46" rx="8" fill="#1b7a4b"/>'; // دراعات
+ s+='<rect x="76" y="176" width="20" height="34" rx="8" fill="#34598f"/><rect x="104" y="176" width="20" height="34" rx="8" fill="#34598f"/>'; // بنطلون
+ if(own.cap)s+='<path d="M60 52 a40 40 0 0 1 80 0 z" fill="#27ae60"/><rect x="56" y="48" width="88" height="8" rx="4" fill="#1e8449"/>';
+ if(own.glasses)s+='<circle cx="87" cy="68" r="9" fill="none" stroke="#134" stroke-width="2.5"/><circle cx="113" cy="68" r="9" fill="none" stroke="#134" stroke-width="2.5"/><line x1="96" y1="68" x2="104" y2="68" stroke="#134" stroke-width="2.5"/>';
+ if(own.scarf)s+='<path d="M72 104 q28 16 56 0 l0 12 q-28 14 -56 0 z" fill="#e74c3c"/><rect x="108" y="110" width="12" height="26" rx="5" fill="#c0392b"/>';
+ if(own.medal)s+='<line x1="100" y1="106" x2="100" y2="128" stroke="#c0392b" stroke-width="6"/><circle cx="100" cy="136" r="10" fill="#f1c40f" stroke="#b7950b" stroke-width="2"/>';
+ if(own.crown)s+='<path d="M72 46 L80 26 L92 42 L100 20 L108 42 L120 26 L128 46 z" fill="#f1c40f" stroke="#b7950b" stroke-width="2"/>';
+ if(own.flag)s+='<line x1="148" y1="40" x2="148" y2="112" stroke="#795548" stroke-width="5"/><path d="M148 40 L188 50 L148 64 z" fill="#e74c3c"/>';
+ return s+'</svg>'}
+
+function vShop(){var s=st(),c=card();
+ c.appendChild(el('p','nj-info','رصيدك: '+num(pts())+' 🌟 نقطة حكمة'));
+ var av=el('div');av.innerHTML=avatarSVG(s.avatar||{});c.appendChild(av);
+ c.appendChild(el('p','nj-info','اشتري بذكاء! النقط بتتجمع من الألعاب والورد'));
+ var g=el('div','nj-shop');
+ SHOP.forEach(function(it){var w=el('div','nj-item'+((s.avatar||{})[it[0]]?' own':''));
+  w.appendChild(el('div','em',it[1]));w.appendChild(el('div',null,it[2]));
+  var b=el('button',null,(s.avatar||{})[it[0]]?'✅ عندك':'🌟 '+num(it[3]));
+  b.disabled=!!((s.avatar||{})[it[0]])||pts()<it[3];
+  b.onclick=function(){var s2=st();if((s2.points||0)<it[3])return;s2.points-=it[3];var a=s2.avatar||{};a[it[0]]=1;save({points:s2.points,avatar:a});draw()};
+  w.appendChild(b);g.appendChild(w)});
+ c.appendChild(g);V.appendChild(c)}
+
+function vPreward(){var s=st(),c=card();
+ var rw=s.reward||{};
+ if(rw.text){
+  c.appendChild(el('p','nj-info','مكافأة حددها الوالد:'));
+  c.appendChild(el('div','nj-big','🎁 '+rw.text));
+  var p=Math.min(pts(),rw.cost);
+  var bar=el('div','nj-bar');var i=el('i');i.style.width=(100*p/rw.cost)+'%';bar.appendChild(i);c.appendChild(bar);
+  c.appendChild(el('p','nj-info',num(p)+' من '+num(rw.cost)+' 🌟'));
+  if(pts()>=rw.cost&&!rw.given){c.appendChild(el('p','nj-big','🎉 وصلت! اطلب مكافأتك من ماما أو بابا'))}
+  if(rw.given)c.appendChild(el('p','nj-info','✅ المكافأة اتسلمت — مبروك!'));
+  if(window.jmPM&&window.jmPM()&&pts()>=rw.cost&&!rw.given){var b=el('button','nj-btn sec','👨‍👩‍👦 تأكيد: سلّمت المكافأة');b.onclick=function(){var s2=st(),r2=s2.reward;r2.given=true;save({reward:r2});draw()};c.appendChild(b)}
+ }else{
+  c.appendChild(el('p','nj-info','الوالد يحدد مكافأة حقيقية (رحلة، لعبة، حاجة يحبها) وثمنها بالنقاط'));
+ }
+ if(window.jmPM&&window.jmPM()){
+  var inp=el('input','nj-in');inp.placeholder='وصف المكافأة (مثال: رحلة للملاهي)';inp.value=rw.text||'';
+  var inp2=el('input','nj-in');inp2.placeholder='ثمنها بالنقاط (مثال: ٥٠٠)';inp2.inputMode='numeric';inp2.value=rw.cost||'';
+  var b=el('button','nj-btn sec','حفظ المكافأة');
+  b.onclick=function(){var t=inp.value.trim(),co=parseInt(inp2.value)||0;if(!t||co<10)return;save({reward:{text:t,cost:co,given:false}});draw()};
+  c.appendChild(inp);c.appendChild(inp2);c.appendChild(b)}
+ V.appendChild(c)}
+
+function vParty(){var s=st(),c=card();
+ var done=s.done||0;
+ c.appendChild(el('p','nj-info','أيام الورد المكتملة: '+num(done)));
+ var next30=Math.ceil((done+1)/30)*30;
+ if(done>0&&done%30===0){
+  c.appendChild(el('div','nj-big','🎉🎈 ما شاء الله! '+num(done)+' يوم ورد!'));
+  var bal=el('div');bal.style.textAlign='center';
+  ['🎈','🎈','🎈','🎈','🎈'].forEach(function(x,i){var sp=el('span','nj-bal',x);sp.style.animationDelay=(i*0.4)+'s';bal.appendChild(sp)});
+  c.appendChild(bal);
+  c.appendChild(el('p','nj-info','شهر كامل من الورد! محطة احتفال: اختار مع ماما وبابا مكافأة الشهر 🎁'));
+ }else{
+  c.appendChild(el('p','nj-info','باقي '+num(next30-done)+' يوم على محطة الاحتفال اللي بعدها ('+num(next30)+' يوم) 🎈'));
+ }
+ var fri=new Date().getDay()===5;
+ var w=card();
+ w.appendChild(el('b',null,'🌴 الإجازة الأسبوعية الخفيفة'));
+ w.appendChild(el('p','nj-info',fri?'النهاردة الجمعة — يوم خفيف! ورد سماع بس لو حابب، ولعب وراحة. جمعة مباركة 🕌':'كل جمعة يوم خفيف: ورد سماع بس، وراحة ولعب. استنى الجمعة الجاية!'));
+ c.appendChild(w);V.appendChild(c)}
+
+function vBadges(){var s=st(),c=card();
+ var done=s.done||0,best=s.best||{};
+ var mastered=Object.keys(best).filter(function(k){return best[k]>=3}).length;
+ var chal=s.chal||{};var chalStars=Object.keys(chal).filter(function(k){return chal[k]===2}).length;
+ var sk=s.shukr||{};var nights=Object.keys(sk).filter(function(k){return (sk[k]||[]).filter(function(x){return x&&x.trim()}).length>=3}).length;
+ var bk=s.book||{};var bookDone=[0,1,2,3,4].every(function(i){return bk['b'+i]!=null});
+ var salah=s.salah||{};var fullDay=Object.keys(salah).some(function(k){var m=salah[k];return [0,1,2,3,4].every(function(i){return m[i]===2})});
+ var B=[
+  ['📖','أول يوم ورد',done>=1],['🗓️','أسبوع كامل',done>=7],['🌙','شهر كامل',done>=30],['💯','مئة يوم',done>=100],
+  ['🎮','إتقان لعبة',mastered>=1],['🏆','إتقان ٥ ألعاب',mastered>=5],['🌟','١٠ تحديات',chalStars>=10],
+  ['💚','٧ ليالي شكر',nights>=7],['📚','قارئ الكتاب',bookDone],['🕌','يوم صلاة كامل',fullDay]];
+ c.appendChild(el('p','nj-info','اجمع الشارات كلها يا بطل!'));
+ var g=el('div','nj-badges');
+ B.forEach(function(b){var w=el('div','nj-badge'+(b[2]?'':' off'));
+  w.appendChild(el('span','em',b[0]));w.appendChild(document.createTextNode(b[1]));g.appendChild(w)});
+ c.appendChild(g);V.appendChild(c)}
+
+function draw(){V.textContent='';drawTabs();
+ if(cur==='shop')vShop();else if(cur==='preward')vPreward();else if(cur==='party')vParty();else vBadges()}
+draw();
+})();
+</script>
+</body></html>
