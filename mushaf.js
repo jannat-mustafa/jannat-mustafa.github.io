@@ -5,8 +5,9 @@ var AR='٠١٢٣٤٥٦٧٨٩';function num(n){return String(n).replace(/\d/g,fun
 function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
 var tjOn=!!window.jmColr;try{tjOn=window.jmColr&&localStorage.getItem('jm_tj')!=='0'}catch(e){}
 function wordNode(x){return el('span',null,window.jmGl(x,tjOn))}
-function buildLines(page){var pg=P.pages[page],first={};
- Object.keys(pg).forEach(function(k){var ws=pg[k];if(ws[0]&&ws[0][2]===1&&!ws[0][3])first[ws[0][1]]=+k});
+var SS=null;function surahStarts(){if(SS)return SS;SS={};for(var p=1;p<=604;p++){var pg=P.pages[p];Object.keys(pg).map(Number).sort(function(a,b){return a-b}).forEach(function(k){var w=pg[k][0];if(w&&w[2]===1&&!SS[w[1]])SS[w[1]]=[p,k]})}return SS}
+function buildLines(page){var pg=P.pages[page],first={},st=surahStarts();
+ Object.keys(st).forEach(function(s){if(st[s][0]===page)first[s]=st[s][1]});
  var total=page<=2?8:15,spec={};
  Object.keys(first).forEach(function(s){var sn=+s,l=first[s];
   if(sn===1){spec[0]={kind:'banner',surah:1};return}
