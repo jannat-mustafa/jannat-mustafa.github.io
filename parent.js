@@ -31,6 +31,13 @@ function form(box){box.textContent='';var p=get(),U=window.jmUnits||[],B=(window
   else if(pg.value){var q=+pg.value;for(var i=0;i<U.length;i++)if(U[i][3]===q){u=i;break}if(u==null){er.textContent='هذه الصفحة ليست في مسار الحفظ (من صفحة ١ إلى ٤٤٥ تقريبًا). جرّب رقمًا آخر.';return}}
   if(u!=null){n.u=u;n.pg=U[u][3]}if(nt.value.trim())n.nt=nt.value.trim();if(rv.value.trim())n.rv=rv.value.trim();if(js.value)n.rj=+js.value;
   localStorage.setItem(K,JSON.stringify(n));location.reload()};
+ lab('حدود وقت الألعاب:');
+ var gl=inp('دقائق اللعب كل يوم (٠ = بدون حد)',(function(){try{var v=JSON.parse(localStorage.getItem('jm.v1'))||{};return v.glimit==null?30:v.glimit}catch(e){return 30}})(),'number');gl.inputMode='numeric';
+ var glb=el('button','jm-btn jm-sec','حفظ حد اللعب');glb.style.marginTop='6px';box.appendChild(glb);
+ glb.onclick=function(){var v={};try{v=JSON.parse(localStorage.getItem('jm.v1'))||{}}catch(e){}
+  v.glimit=Math.max(0,+gl.value||0);localStorage.setItem('jm.v1',JSON.stringify(v));glb.textContent='✅ اتحفظ';setTimeout(function(){glb.textContent='حفظ حد اللعب'},1500)};
+ var db=el('button','jm-btn','📊 تقرير الأسبوع');db.style.marginTop='10px';box.appendChild(db);
+ db.onclick=function(){dash(box)};
  lab('التشغيل بدون إنترنت (أوفلاين):');
  var dl=el('button','jm-btn','⬇ حمّل كل شيء للأوفلاين');var ds=el('div','jm-small');ds.style.margin='4px 0';box.appendChild(dl);box.appendChild(ds);
  dl.onclick=function(){dl.disabled=true;dl.style.opacity=.6;
@@ -60,6 +67,32 @@ function form(box){box.textContent='';var p=get(),U=window.jmUnits||[],B=(window
   v.pin=p1.value;try{localStorage.setItem('jm.v1',JSON.stringify(v))}catch(e){}
   p1.value='';p2.value='';pok.textContent='✅ تم تغيير الرقم بنجاح'};
  cl.onclick=function(){localStorage.removeItem(K);location.reload()}}
+function dash(box){box.textContent='';
+ var DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+ var s={};try{s=JSON.parse(localStorage.getItem('jm.v1'))||{}}catch(e){}
+ var days=s.days||[],ll=s.llog||{},gl2=s.glog||{};
+ var ml=[];try{ml=JSON.parse(localStorage.getItem('jm_moodlog')||'[]')}catch(e){}
+ var qz={};try{qz=JSON.parse(localStorage.getItem('jm_quiz')||'{}')}catch(e){}
+ var hd=el('div','jm-sheet-h');hd.appendChild(el('b',null,'📊 تقرير آخر ٧ أيام'));
+ var bk=el('button','jm-x','✕');bk.onclick=function(){form(box)};hd.appendChild(bk);box.appendChild(hd);
+ var wd=0,tot={l:0,g:0};
+ for(var i=6;i>=0;i--){var dt=new Date(Date.now()-i*864e5),ds=dt.toLocaleDateString('sv');
+  var did=days.indexOf(ds)>=0;if(did)wd++;
+  var l=Math.round((ll[ds]||0)/60),g=Math.round((gl2[ds]||0)/60);tot.l+=l;tot.g+=g;
+  var mo=(ml.find(function(x){return x.d===ds})||{}).m||'';
+  var r=el('div','jm-small');r.style.cssText='display:flex;gap:8px;padding:6px 0;border-bottom:1px solid #e5ede8;align-items:center';
+  r.appendChild(el('span',null,DAYS[dt.getDay()]));r.style.direction='rtl';
+  r.appendChild(el('span',null,did?'📖 ✅':'📖 —'));
+  r.appendChild(el('span',null,'🎓 '+num(l)+'د'));r.appendChild(el('span',null,'🎮 '+num(g)+'د'));
+  if(mo)r.appendChild(el('span',null,mo));
+  box.appendChild(r)}
+ var sum=el('div','jm-lockmsg','أيام الورد: '+num(wd)+' من ٧ · مجموع التعلم: '+num(tot.l)+' دقيقة · مجموع اللعب: '+num(tot.g)+' دقيقة');sum.style.margin='10px 0';box.appendChild(sum);
+ var weak=Object.keys(qz).filter(function(k){return qz[k]<7});
+ if(weak.length){box.appendChild(el('div','jm-small','🧩 مسابقات محتاجة تدريب (أقل من ٧/١٠): '+weak.join('، ')))}
+ else box.appendChild(el('div','jm-small','🧩 المسابقات: مفيش نقاط ضعف مسجلة.'));
+ var rev=s.revd;if(rev&&rev.d)box.appendChild(el('div','jm-small','🔁 مراجعة اليوم ('+rev.d+'): '+(rev.w?'أسبوع ✅':'أسبوع —')+' · '+(rev.m?'شهر ✅':'شهر —')));
+ box.appendChild(el('div','jm-hint','الأرقام بتتجمع من أول ما التحديث اتنزل على الجهاز ده.'))}
 function add(){var hd=document.querySelector('.jm-top');if(hd&&!hd.querySelector('.jm-parent')){var a=el('button','jm-homelink jm-parent','👨‍👩‍👦 للوالدين');a.style.cssText='background:none;border:0;font:inherit;font-size:15px;color:#fff';a.onclick=open;hd.appendChild(a)}}
 new MutationObserver(add).observe(document.documentElement,{childList:true,subtree:true});add();
 })();
