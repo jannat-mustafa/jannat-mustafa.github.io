@@ -102,10 +102,23 @@ function vSalah(){var s=st(),d=today(),c=card();
  V.appendChild(c)}
 
 /* ---------- أدعيتي ---------- */
+var DAU=null;var dplaying=null;
+function playDua(btn,src){if(!DAU){DAU=new Audio();DAU.preload='auto'}
+ if(dplaying===src){DAU.pause();dplaying=null;btn.textContent='▶ استمع';return}
+ DAU.src=src;dplaying=src;
+ document.querySelectorAll('.dn-play').forEach(function(b){b.textContent='▶ استمع'});
+ btn.textContent='⏸ إيقاف';
+ DAU.onended=function(){btn.textContent='▶ استمع';dplaying=null};
+ DAU.onerror=function(){btn.textContent='▶ استمع';dplaying=null;alert('الصوت غير متاح الآن')};
+ var p=DAU.play();if(p)p.catch(function(){btn.textContent='▶ استمع';dplaying=null})}
 function vDua(){var c=card();
- c.appendChild(el('p','dn-info','احفظ دعاء كل يوم. اقراه مع ماما أو بابا.'));
- DUA.forEach(function(d){var w=card();w.appendChild(el('div','dn-info',d[0]));w.appendChild(el('div','dn-dua',d[1]));w.appendChild(el('div','dn-src',d[2]));c.appendChild(w)});
- c.appendChild(el('div','dn-src','الصوت هيتضاف بعد مراجعة الوالد'));
+ c.appendChild(el('p','dn-info','احفظ دعاء كل يوم. اقراه واسمعه مع ماما أو بابا.'));
+ DUA.forEach(function(d,di){var w=card();
+  var hd=el('div','dn-info',d[0]);
+  if(di>0){var b=el('button','dn-btn sec dn-play','▶ استمع');b.style.marginInlineStart='8px';b.onclick=function(){playDua(b,'audio/deen/dua'+(di+1)+'.mp3')};hd.appendChild(b)}
+  else hd.appendChild(el('span','dn-src',' — صوته جاري تجهيزه'));
+  w.appendChild(hd);w.appendChild(el('div','dn-dua',d[1]));w.appendChild(el('div','dn-src',d[2]));c.appendChild(w)});
+ c.appendChild(el('div','dn-src','الصوت آلي (بصوت رجل) — بانتظار مراجعة الوالد'));
  V.appendChild(c)}
 
 /* ---------- شكري ---------- */
