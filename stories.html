@@ -58,7 +58,7 @@ function drawList(){V.appendChild(head());V.appendChild(tabs());
  var ser=SER.filter(function(s){return s[0]===cur})[0];
  var gk='stories-'+cur;
  if(!window.jmReviewOk||!jmReviewOk(gk)){var gg=el('div','jm-card');gg.appendChild(el('b',null,'🔒 القسم ده بيتراجع حاليًا'));gg.appendChild(el('div','jm-hint','المحتوى ده لسه تحت مراجعة الوالد، وهيتفتح بعد الاعتماد بإذن الله.'));V.appendChild(gg);return}
- if(window.jmPM&&window.jmPM()){var ok=window.jmApproved(gk);var ab=el('button','jm-btn',ok?'✅ معتمد لمصطفى — اضغط للإلغاء':'⏳ بانتظار مراجعتك — اضغط للاعتماد');ab.style.cssText='width:100%;margin:6px 0';ab.onclick=function(){window.jmSetApproved(gk,!ok);draw()};V.appendChild(ab)}
+ if(window.jmPM&&window.jmPM()){var ok=window.jmApproved(gk);var ab=el('button','jm-btn',ok?'معتمد لمصطفى — اضغط للإلغاء':'بانتظار مراجعتك — اضغط للاعتماد');ab.style.cssText='width:100%;margin:6px 0';ab.onclick=function(){window.jmSetApproved(gk,!ok);draw()};V.appendChild(ab)}
  ser[2].forEach(function(ep,i){
   var a={ser:ser[0],serName:ser[1],i:i,ep:ep};var ok=open(a);
   var d=el('div','qs-ep'+(ok?'':' lk'));

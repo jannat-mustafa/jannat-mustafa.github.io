@@ -62,7 +62,7 @@ function drawBook(b){V.textContent='';
  V.appendChild(h);
  var gk='books-'+b.id;
  if(!window.jmReviewOk||!jmReviewOk(gk)){var gg=el('div','jm-card');gg.appendChild(el('b',null,'🔒 الكتاب ده بيتراجع حاليًا'));gg.appendChild(el('div','jm-hint','المحتوى ده لسه تحت مراجعة الوالد، وهيتفتح بعد الاعتماد بإذن الله.'));V.appendChild(gg);return}
- if(window.jmPM&&window.jmPM()){var ok=window.jmApproved(gk);var ab=el('button','jm-btn',ok?'✅ معتمد لمصطفى — اضغط للإلغاء':'⏳ بانتظار مراجعتك — اضغط للاعتماد');ab.style.cssText='width:100%;margin:6px 0';ab.onclick=function(){window.jmSetApproved(gk,!ok);drawBook(b)};V.appendChild(ab)}
+ if(window.jmPM&&window.jmPM()){var ok=window.jmApproved(gk);var ab=el('button','jm-btn',ok?'معتمد لمصطفى — اضغط للإلغاء':'بانتظار مراجعتك — اضغط للاعتماد');ab.style.cssText='width:100%;margin:6px 0';ab.onclick=function(){window.jmSetApproved(gk,!ok);drawBook(b)};V.appendChild(ab)}
  var r=rd()[b.id]||{};
  b.chapters.forEach(function(ch,i){
   var d=el('div','bk-ch'+(r[i]?' done':''));
@@ -77,6 +77,7 @@ function drawCh(b,i){V.textContent='';
  var h=el('div','jm-card');h.appendChild(el('h2',null,chTitle(b,i)));h.appendChild(el('p','jm-lockmsg','فصل '+num(i+1)+' من '+num(b.chapters.length)));V.appendChild(h);
  var ch=b.chapters[i];
  ch.paras.forEach(function(p){V.appendChild(el('div','bk-read',p))});
+ if(ch.src){var sl=el('p','qs-src',ch.src);sl.style.cssText='font-size:11px';V.appendChild(sl)}
  var r=rd();var mine=r[b.id]||{};var first=!mine[i];
  var nav=el('div','bk-nav');
  if(i>0){var pv=el('button',null,'‹ الفصل اللي فات');pv.onclick=function(){drawCh(b,i-1)};nav.appendChild(pv)}

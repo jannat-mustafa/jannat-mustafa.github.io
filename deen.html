@@ -151,7 +151,7 @@ function vStory(){var c=card();
 function draw(){V.textContent='';drawTabs();
  var gk=cur==='dua'?'deen-dua':(cur==='wudu'?'deen-wudu':null);
  if(gk&&(!window.jmReviewOk||!jmReviewOk(gk))){var gg=card();gg.appendChild(el('b',null,'🔒 القسم ده بيتراجع حاليًا'));gg.appendChild(el('p','dn-info','المحتوى ده لسه تحت مراجعة الوالد، وهيتفتح بعد الاعتماد بإذن الله.'));V.appendChild(gg);return}
- if(gk&&window.jmPM&&window.jmPM()){var ok=window.jmApproved(gk);var ab=el('button','dn-btn sec',ok?'✅ معتمد لمصطفى — اضغط للإلغاء':'⏳ بانتظار مراجعتك — اضغط للاعتماد');ab.style.width='100%';ab.onclick=function(){window.jmSetApproved(gk,!ok);draw()};var cw=card();cw.appendChild(ab);V.appendChild(cw)}
+ if(gk&&window.jmPM&&window.jmPM()){var ok=window.jmApproved(gk);var ab=el('button','dn-btn sec',ok?'معتمد لمصطفى — اضغط للإلغاء':'بانتظار مراجعتك — اضغط للاعتماد');ab.style.width='100%';ab.onclick=function(){window.jmSetApproved(gk,!ok);draw()};var cw=card();cw.appendChild(ab);V.appendChild(cw)}
  if(cur==='chal')vChal();else if(cur==='salah')vSalah();else if(cur==='dua')vDua();
  else if(cur==='shukr')vShukr();else if(cur==='wudu')vWudu();else vStory()}
 draw();
