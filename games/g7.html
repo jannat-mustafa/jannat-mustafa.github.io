@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1b7a4b"><title>برج التوازن - جنة مصطفى</title><link rel="stylesheet" href="../app.css">
+<style>body{margin:0;padding:10px;max-width:520px;margin-inline:auto}.cp-c{background:#fff;border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 1px 3px #0002}.cp-nx{width:100%;border:0;border-radius:14px;padding:14px;background:#1b7a4b;color:#fff;font:inherit;font-size:18px;margin-top:8px}.cp-star{font-size:44px;text-align:center;letter-spacing:6px}.g-tower{position:relative;height:320px;background:linear-gradient(#e8f5ec,#fff);border-radius:16px;overflow:hidden;margin:10px 0;box-shadow:inset 0 1px 4px #0001}.g-blk{position:absolute;height:28px;border-radius:8px;background:#2a9d8f;box-shadow:0 2px 3px #0002}.g-blk.moving{background:#e9c46a}.g-blk.fell{background:#d44;opacity:.5}</style></head>
+<body data-sec="games"><div class="jm-sec" style="padding:0"><a class="back" href="../">🏠 الرئيسية</a></div><h2 id="ttl">🏗️ برج التوازن</h2><div id="v"></div>
+<script src="../pm.js"></script><script src="jm-game.js"></script><script>
+(function(){var V=document.getElementById('v'),J=window.JMG;
+var GOAL=8,MISS=3;
+var PACKS=[
+ {id:'easy',icon:'🐢',title:'هادي',spd:2.2,w0:150},
+ {id:'mid',icon:'🐇',title:'متوسط',spd:3.2,w0:130},
+ {id:'fast',icon:'🐆',title:'سريع',spd:4.4,w0:110}];
+var tm=null,raf=null;
+function cleanup(){if(tm){tm.stop();if(tm.el&&tm.el.remove)tm.el.remove()}if(raf){clearInterval(raf);raf=null}}
+function home(){cleanup();V.textContent='';
+ var p=J.el('p',null,'دوس زرار "نزّل!" لما الطوبة تبقى فوق اللي قبلها بالظبط. كمّل البرج لحد النجمة! اختر السرعة:');p.style.textAlign='center';V.appendChild(p);
+ var g=J.el('div','g-packs');PACKS.forEach(function(pk){var b=J.el('button','g-pack');b.appendChild(J.el('b',null,pk.icon));b.appendChild(document.createTextNode(pk.title));var s=J.best('g7_'+pk.id);b.appendChild(J.el('small',null,s?'★'.repeat(s)+'☆'.repeat(3-s):'☆☆☆'));b.onclick=function(){play(pk)};g.appendChild(b)});V.appendChild(g)}
+function play(pk){cleanup();V.textContent='';var done=false,layers=0,misses=0;
+ tm=J.timer(240,function(){finish(true)});document.body.appendChild(tm.el);
+ var cnt=J.el('div','g-count');V.appendChild(cnt);
+ var tw=J.el('div','g-tower');V.appendChild(tw);
+ var drop=J.el('button','cp-nx','⬇️ نزّل!');V.appendChild(drop);
+ var TW=300,baseW=pk.w0,x=0,dir=1,cur=null,prev=null;
+ tw.style.maxWidth='340px';tw.style.marginInline='auto';
+ function W(){return tw.clientWidth}
+ function place(elm,left,w,bottom){elm.style.left=left+'px';elm.style.width=w+'px';elm.style.bottom=bottom+'px'}
+ prev=document.createElement('div');prev.className='g-blk';place(prev,(W()-baseW)/2,baseW,8);tw.appendChild(prev);
+ function newBlock(){if(done)return;
+  cur=document.createElement('div');cur.className='g-blk moving';
+  var w=+prev.style.width.replace('px','');x=0;dir=1;
+  place(cur,0,w,8+(layers+1)*32);tw.appendChild(cur);
+  raf=setInterval(function(){var lim=W()-w;x+=dir*pk.spd;if(x<=0){x=0;dir=1}if(x>=lim){x=lim;dir=-1}cur.style.left=x+'px'},30)}
+ drop.onclick=function(){if(done||!cur)return;
+  clearInterval(raf);raf=null;
+  var pl=parseFloat(prev.style.left),pw=parseFloat(prev.style.width);
+  var cl=x,cw=parseFloat(cur.style.width);
+  var L=Math.max(pl,cl),R=Math.min(pl+pw,cl+cw),ov=R-L;
+  cur.classList.remove('moving');
+  if(ov<12){cur.classList.add('fell');misses++;cur=null;
+   cnt.textContent='😅 وقعت! باقي '+J.num(GOAL-layers)+' طوبة · غلطات: '+J.num(misses)+'/'+J.num(MISS);
+   if(misses>=MISS){finish(false);return}
+   setTimeout(newBlock,500);return}
+  cur.style.left=L+'px';cur.style.width=ov+'px';prev=cur;cur=null;layers++;
+  cnt.textContent='👍 برجك فيه '+J.num(layers)+' طوبة من '+J.num(GOAL)+' · غلطات: '+J.num(misses)+'/'+J.num(MISS);
+  if(layers>=GOAL){finish(false);return}
+  setTimeout(newBlock,350)};
+ function finish(timedOut){if(done)return;done=true;cleanup();
+  var st=layers>=GOAL?3:layers>=GOAL-2?2:layers>=3?1:0;
+  var msg=(timedOut?'انتهى الوقت! ':'')+(layers>=GOAL?'ما شاء الله! بنيت البرج كله! 🏰':'وصلت لـ '+J.num(layers)+' طوبة من '+J.num(GOAL)+'. جرّب مرة ثانية!');
+  J.end(V,{game:'g7_'+pk.id,stars:st,pts:layers*2+st*4,msg:msg,replay:function(){play(pk)}})}
+ cnt.textContent='ابدأ! نزّل أول طوبة فوق القاعدة';
+ newBlock();
+ var h=J.el('button','cp-nx','← كل الألعاب');h.style.cssText='background:#fff;color:#1b7a4b;border:2px solid #1b7a4b;margin-top:10px';h.onclick=function(){home()};V.appendChild(h)}
+if(J.gate(V))home();
+})();
+</script></body></html>

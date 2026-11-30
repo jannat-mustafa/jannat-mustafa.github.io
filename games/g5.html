@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1b7a4b"><title>متاهة المفتاح - جنة مصطفى</title><link rel="stylesheet" href="../app.css">
+<style>body{margin:0;padding:10px;max-width:520px;margin-inline:auto}.cp-c{background:#fff;border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 1px 3px #0002}.cp-nx{width:100%;border:0;border-radius:14px;padding:14px;background:#1b7a4b;color:#fff;font:inherit;font-size:18px;margin-top:8px}.cp-star{font-size:44px;text-align:center;letter-spacing:6px}.cp-o{display:block;width:100%;margin:8px 0;padding:14px;border:2px solid #cfe3d8;border-radius:14px;background:#fff;font:inherit;font-size:18px;min-height:52px}.cp-o.ok{background:#c9f2d6;border-color:#2a9d52}.cp-o.no{background:#ffd5d5;border-color:#d44}.g-maze{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:10px auto;max-width:340px}.g-cell{aspect-ratio:1;background:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 1px 3px #0001}.g-cell.wall{background:#8fb8a6;box-shadow:none}.g-cell.mv{border:3px solid #2a9d52;cursor:pointer}.g-cell.me{background:#c9f2d6}.g-keys{text-align:center;font-size:24px;margin:6px 0;letter-spacing:6px}</style></head>
+<body data-sec="games"><div class="jm-sec" style="padding:0"><a class="back" href="../">🏠 الرئيسية</a></div><h2 id="ttl">🗝️ متاهة المفتاح</h2><div id="v"></div>
+<script src="../pm.js"></script><script src="jm-game.js"></script><script>
+(function(){var V=document.getElementById('v'),J=window.JMG;
+var WALLS=[[0,2],[1,2],[2,0],[2,4],[3,2],[4,0]];
+var KEYS=[[1,1],[2,3],[4,1]],TREASURE=[4,4];
+var PACKS=[
+ {id:'english',icon:'🔤',title:'إنجليزي',qs:[
+  {q:'يعني إيه sun؟',o:['شمس','قمر','نجمة'],a:0},
+  {q:'يعني إيه milk؟',o:['عصير','لبن','مية'],a:1},
+  {q:'يعني إيه book؟',o:['قلم','باب','كتاب'],a:2}]},
+ {id:'quran',icon:'📖',title:'قرآن',qs:[
+  {q:'إيه أول سورة في المصحف؟',o:['الفاتحة','يس','الناس'],a:0},
+  {q:'إيه آخر سورة في المصحف؟',o:['الإخلاص','الناس','الكوثر'],a:1},
+  {q:'سورة يس فيها قصة...',o:['أصحاب القرية','أصحاب الفيل','أصحاب الكهف'],a:0}]},
+ {id:'culture',icon:'🌍',title:'معلومات',qs:[
+  {q:'كام يوم في الأسبوع؟',o:['٥','٦','٧'],a:2},
+  {q:'النحلة بتعمل إيه؟',o:['عسل','لبن','جبنة'],a:0},
+  {q:'إيه اللي بيطلع في السما بالليل؟',o:['الشمس','القمر','الطيارة'],a:1}]}];
+var tm=null;
+function home(){if(tm){tm.stop();if(tm.el&&tm.el.remove)tm.el.remove()}V.textContent='';
+ var p=J.el('p',null,'تحرك في المتاهة، اجمع التلات مفاتيح بإجابات صح، وبعدين افتح صندوق الكنز!');p.style.textAlign='center';V.appendChild(p);
+ var g=J.el('div','g-packs');PACKS.forEach(function(pk){var b=J.el('button','g-pack');b.appendChild(J.el('b',null,pk.icon));b.appendChild(document.createTextNode(pk.title));var s=J.best('g5_'+pk.id);b.appendChild(J.el('small',null,s?'★'.repeat(s)+'☆'.repeat(3-s):'☆☆☆'));b.onclick=function(){play(pk)};g.appendChild(b)});V.appendChild(g)}
+function wall(r,c){return WALLS.some(function(w){return w[0]===r&&w[1]===c})}
+function play(pk){V.textContent='';var me=[0,0],got=0,errs=0,qi=0,done=false,asking=false;
+ tm=J.timer(240,function(){if(done)return;done=true;tm.el.remove();J.end(V,{game:'g5_'+pk.id,stars:got>=2?1:0,pts:got*2,msg:'انتهى الوقت! جمعت '+J.num(got)+' مفاتيح. جرّب مرة ثانية!',replay:function(){play(pk)}})});
+ document.body.appendChild(tm.el);
+ var keys=J.el('div','g-keys');V.appendChild(keys);
+ var mz=J.el('div','g-maze');V.appendChild(mz);
+ function draw(){keys.textContent='🗝️'.repeat(got)+'▫️'.repeat(3-got);mz.textContent='';
+  for(var r=0;r<5;r++)for(var c=0;c<5;c++){(function(r,c){
+   var cell=J.el('div','g-cell');
+   if(wall(r,c)){cell.classList.add('wall')}
+   else if(r===me[0]&&c===me[1]){cell.classList.add('me');cell.textContent='🧒'}
+   else{var ki=KEYS.findIndex(function(k){return k[0]===r&&k[1]===c});
+    if(ki>-1&&ki>=got){cell.textContent='🗝️'}
+    if(r===TREASURE[0]&&c===TREASURE[1]){cell.textContent=got>=3?'🎁':'🔒'}
+    if(!asking&&Math.abs(r-me[0])+Math.abs(c-me[1])===1){cell.classList.add('mv');
+     cell.onclick=function(){me=[r,c];draw();
+      if(r===TREASURE[0]&&c===TREASURE[1]&&got>=3){finish()}
+      else if(KEYS.slice(got).some(function(k){return k[0]===r&&k[1]===c})){ask()}}}}
+   mz.appendChild(cell)})(r,c)}}
+ function ask(){asking=true;draw();var x=pk.qs[qi%pk.qs.length];qi++;
+  var card=J.el('div','cp-c');card.appendChild(J.el('p',null,'🔒 الباب مقفول! جاوب عشان تاخد المفتاح:'));
+  card.appendChild(J.el('div','g-sentence',x.q));
+  x.o.forEach(function(op,k){var b=J.el('button','cp-o',op);
+   b.onclick=function(){if(k===x.a){b.classList.add('ok');got++;setTimeout(function(){card.remove();asking=false;draw()},600)}
+    else{errs++;b.classList.add('no');b.style.pointerEvents='none'}};
+   card.appendChild(b)});
+  V.appendChild(card)}
+ function finish(){if(done)return;done=true;tm.stop();tm.el.remove();
+  var st=errs===0?3:errs<=2?2:1;
+  J.end(V,{game:'g5_'+pk.id,stars:st,pts:st*5+6,msg:errs===0?'ما شاء الله! فتحت الكنز من غير ولا غلطة! 🎁':'أحسنت! فتحت صندوق الكنز! 🎁',replay:function(){play(pk)}})}
+ draw();
+ var h=J.el('button','cp-nx','← كل الألعاب');h.style.cssText='background:#fff;color:#1b7a4b;border:2px solid #1b7a4b;margin-top:10px';h.onclick=function(){if(tm){tm.stop();tm.el.remove()}home()};V.appendChild(h)}
+if(J.gate(V))home();
+})();
+</script></body></html>
