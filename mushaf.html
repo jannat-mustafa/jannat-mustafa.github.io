@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b7a4b"><title>المصحف - جنة مصطفى</title><link rel="stylesheet" href="app.css">
+<style>
+body{margin:0;padding:8px;max-width:520px;margin-inline:auto}
+.rb{display:flex;gap:6px;align-items:center;justify-content:space-between;margin:4px 0}
+.rb a,.rb button,.rb select,.rb input{font:inherit;font-size:14px;border:0;border-radius:10px;padding:7px 10px;background:#f1e6c8;color:#1f2d24;text-decoration:none}
+.rb select{max-width:46%}.rb input{width:4.2em;text-align:center}
+.rb .home{background:#1b7a4b;color:#fff}
+.rtj em{font-size:12px;background:#ffd166;border-radius:8px;padding:2px 6px;font-style:normal}
+.rtj{display:flex;gap:8px;align-items:center;justify-content:center;margin:4px 0}
+#legend{display:none;font-size:12px;text-align:center}#legend div{display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:center;margin:4px 0}
+#legend b{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:4px}
+.note{font-size:11px;color:#8a5a00;text-align:center;margin:2px 0 6px}
+</style></head>
+<body>
+<div class="rb"><a class="home" href="./">↩ الورد اليومي</a><select id="surah"></select><select id="juz"></select></div>
+<div class="rtj"><button id="tj" style="font:inherit;font-size:14px;border:0;border-radius:12px;padding:6px 12px;background:#f1e6c8">🎨 ألوان التجويد</button><em>تجريبي</em></div>
+<div id="legend"><div></div><div class="note">تجريبي: الألوان من بيانات مفتوحة (CC BY 4.0) ولم تُراجَع بعد من المراجع</div></div>
+<div class="rb"><button id="prev">› السابقة</button><span>صفحة <input id="pn" type="number" min="1" max="604" inputmode="numeric"> / ٦٠٤</span><button id="next">التالية ‹</button></div>
+<div id="page"></div>
+<div class="rb"><button id="prev2" onclick="document.getElementById('prev').click()">› السابقة</button><button id="next2" onclick="document.getElementById('next').click()">التالية ‹</button></div>
+<script src="pages.js"></script><script src="tajweed.js"></script><script src="mushaf.js"></script>
+</body></html>
