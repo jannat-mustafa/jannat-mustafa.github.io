@@ -31,6 +31,17 @@ function form(box){box.textContent='';var p=get(),U=window.jmUnits||[],B=(window
   else if(pg.value){var q=+pg.value;for(var i=0;i<U.length;i++)if(U[i][3]===q){u=i;break}if(u==null){er.textContent='هذه الصفحة ليست في مسار الحفظ (من صفحة ١ إلى ٤٤٥ تقريبًا). جرّب رقمًا آخر.';return}}
   if(u!=null){n.u=u;n.pg=U[u][3]}if(nt.value.trim())n.nt=nt.value.trim();if(rv.value.trim())n.rv=rv.value.trim();if(js.value)n.rj=+js.value;
   localStorage.setItem(K,JSON.stringify(n));location.reload()};
+ lab('تغيير الرقم السري:');
+ var cur=el('div','jm-small','الرقم الحالي: '+num(pin()));cur.style.margin='2px 0 6px';box.appendChild(cur);
+ var p1=inp('رقم جديد (٤ أرقام)','','password');p1.inputMode='numeric';p1.maxLength=4;p1.style.marginTop='4px';
+ var p2=inp('تأكيد الرقم الجديد','','password');p2.inputMode='numeric';p2.maxLength=4;p2.style.marginTop='6px';
+ var pb=el('button','jm-btn','تغيير الرقم');pb.style.marginTop='8px';var per=el('div','jm-err');var pok=el('div','jm-small');box.appendChild(pb);box.appendChild(per);box.appendChild(pok);
+ pb.onclick=function(){per.textContent='';pok.textContent='';
+  if(!/^\d{4}$/.test(p1.value)){per.textContent='الرقم لازم يكون ٤ أرقام';return}
+  if(p1.value!==p2.value){per.textContent='الرقمان غير متطابقين';return}
+  var v={};try{v=JSON.parse(localStorage.getItem('jm.v1'))||{}}catch(e){}
+  v.pin=p1.value;try{localStorage.setItem('jm.v1',JSON.stringify(v))}catch(e){}
+  p1.value='';p2.value='';pok.textContent='✅ تم تغيير الرقم بنجاح'};
  cl.onclick=function(){localStorage.removeItem(K);location.reload()}}
 function add(){var hd=document.querySelector('.jm-top');if(hd&&!hd.querySelector('.jm-parent')){var a=el('button','jm-homelink jm-parent','👨‍👩‍👦 للوالدين');a.style.cssText='background:none;border:0;font:inherit;font-size:15px;color:#fff';a.onclick=open;hd.appendChild(a)}}
 new MutationObserver(add).observe(document.documentElement,{childList:true,subtree:true});add();

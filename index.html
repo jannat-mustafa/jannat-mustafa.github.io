@@ -26,4 +26,5 @@ function panel(sh,bg){sh.textContent='';var hd=document.createElement('div');hd.
 document.getElementById('pbtn').onclick=function(){if(window.jmPM()){var bg=document.createElement('div');bg.className='jm-sheet-bg';var sh=document.createElement('div');sh.className='jm-sheet';bg.appendChild(sh);document.body.appendChild(bg);bg.onclick=function(e){if(e.target===bg){bg.remove();draw()}};panel(sh,bg)}else window.jmAskPin(function(sh,bg){panel(sh,bg);draw()})};
 draw();
 })();
-</script></body></html>
+</script><script>if("serviceWorker"in navigator){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
+</body></html>

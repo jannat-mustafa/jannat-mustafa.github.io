@@ -1,0 +1,53 @@
+/* جنة مصطفى — service worker: offline-first for same-origin assets */
+(function(){
+var SH='jm-sh-v1',RT='jm-rt-v1';
+var SHELL=['./','index.html','app.html','mushaf.html','stories.html','quiz.html','course.html','tafsir.html','soon.html',
+'app.css','app.js','pm.js','parent.js','adhkar.js','pages.js','icons.js','mushaf.js','photo.js',
+'scene.html','scene25.html','scene25.js','scene25_fallback.html','scene3d.html','scene3d.js','scene_video.html','scenevideo.js',
+'AmiriQuran.woff2','AmiriQuran.woff','UthmanicHafs.woff2'];
+
+self.addEventListener('install',function(e){
+ e.waitUntil(caches.open(SH).then(function(c){return c.addAll(SHELL).catch(function(){})}).then(function(){return self.skipWaiting()}));
+});
+self.addEventListener('activate',function(e){
+ e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){if(k!==SH&&k!==RT)return caches.delete(k)}))}).then(function(){return self.clients.claim()}));
+});
+
+function rangeResponse(req,res){
+ return res.arrayBuffer().then(function(buf){
+  var rh=req.headers.get('range')||'',m=/bytes=(\d*)-(\d*)/.exec(rh),len=buf.byteLength;
+  if(!m)return new Response(buf,{status:200,headers:{'Content-Type':res.headers.get('Content-Type')||'application/octet-stream','Accept-Ranges':'bytes'}});
+  var s0=m[1]?+m[1]:0,e0=m[2]?Math.min(+m[2],len-1):len-1;
+  if(m[1]===''&&m[2]){s0=Math.max(0,len-(+m[2]));e0=len-1}
+  if(s0>e0||s0>=len)return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+len}});
+  return new Response(buf.slice(s0,e0+1),{status:206,headers:{'Content-Type':res.headers.get('Content-Type')||'application/octet-stream','Content-Range':'bytes '+s0+'-'+e0+'/'+len,'Accept-Ranges':'bytes','Content-Length':String(e0-s0+1)}});
+ });
+}
+
+self.addEventListener('fetch',function(e){
+ var req=e.request;
+ if(req.method!=='GET')return;
+ var u;try{u=new URL(req.url)}catch(_){return}
+ if(u.origin!==location.origin)return; // cross-origin (tafsir audio): pass through to network
+ e.respondWith((async function(){
+  var c=await caches.open(RT);
+  if(req.headers.has('range')){
+   var hit=await c.match(req.url);
+   if(!hit){
+    try{var full=await fetch(new Request(req.url,{headers:{}}));if(full.ok){await c.put(req.url,full.clone());hit=full}}catch(_){return new Response(null,{status:504})}
+   }
+   return rangeResponse(req,hit);
+  }
+  var m0=await c.match(req,{ignoreSearch:false})||await caches.match(req);
+  if(m0)return m0;
+  try{
+   var net=await fetch(req);
+   if(net&&net.ok&&(u.protocol==='http:'||u.protocol==='https:')){c.put(req,net.clone())}
+   return net;
+  }catch(_){
+   if(req.mode==='navigate'){var f=await caches.match('app.html');if(f)return f}
+   return new Response('offline',{status:504,statusText:'Offline'});
+  }
+ })());
+});
+})();

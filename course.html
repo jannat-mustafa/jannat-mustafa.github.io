@@ -30,4 +30,5 @@ function quiz(l){var i=0,ok=0,Q=l.q;function show(){V.textContent='';var x=Q[i],
   var a=el('button','cp-nx','أعد الأسئلة');a.onclick=function(){quiz(l)};V.appendChild(a);var nx=D.lessons.filter(function(x){return x.n===l.n+1&&!x.hidden})[0];if(nx){var b=el('button','cp-nx','الدرس التالي ←');b.style.marginTop='8px';b.onclick=function(){lesson(nx)};V.appendChild(b)}var h=el('button','cp-nx','كل الدروس');h.style.cssText='margin-top:8px;background:#fff;color:#1b7a4b;border:2px solid #1b7a4b';h.onclick=home;V.appendChild(h)}
  show()}
 fetch('courses/'+C+'.json').then(function(r){return r.json()}).then(function(d){D=d;document.getElementById('note').textContent=d.note||'';home();var ql=+q.get('l');var dl=D.lessons.filter(function(l){return l.n===ql&&!l.hidden})[0];if(ql&&dl){if(q.get('quiz'))quiz(dl);else lesson(dl)}}).catch(function(){V.textContent='تعذّر تحميل الدروس.'})})();
-</script></body></html>
+</script><script>if("serviceWorker"in navigator){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
+</body></html>

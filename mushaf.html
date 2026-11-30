@@ -19,4 +19,5 @@ body{margin:0;padding:8px;max-width:520px;margin-inline:auto}
 <div id="page"></div>
 <div class="rb"><button id="prev2" onclick="document.getElementById('prev').click()">› السابقة</button><button id="next2" onclick="document.getElementById('next').click()">التالية ‹</button></div>
 <script src="pm.js"></script><script src="pages.js"></script><script src="mushaf.js"></script>
+<script>if("serviceWorker"in navigator){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
 </body></html>

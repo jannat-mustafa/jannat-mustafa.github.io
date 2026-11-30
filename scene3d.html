@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1b7a4b"><title>مشهد ثلاثي الأبعاد - جنة مصطفى</title><link rel="stylesheet" href="app.css">
+<style>
+body{margin:0;background:#cfeedd;font-family:system-ui,-apple-system,Tahoma,sans-serif;overflow:hidden}
+#jm-who{display:none!important}.qz{display:none;padding:10px;background:#fff}.qz a{display:block;text-align:center;text-decoration:none;font-size:19px;background:#e76f51;color:#fff;border-radius:14px;padding:14px}
+#st{position:relative;width:100%;max-width:520px;margin:0 auto;height:100vh;height:100dvh;display:flex;flex-direction:column}
+.bar{display:flex;gap:8px;align-items:center;padding:8px;background:#1b7a4b;color:#fff;font-size:14px}.bar a{color:#fff;text-decoration:none}.bar b{flex:1;text-align:center}
+.sky{flex:1;position:relative;overflow:hidden;min-height:0}#c{width:100%;height:100%;display:block}
+.nmw{position:absolute;bottom:7%;left:0;right:0;display:flex;justify-content:space-around;pointer-events:none;direction:ltr}.nmw span{background:#fffd;border-radius:12px;padding:2px 12px;font-weight:700;font-size:15px;color:#1f2d24}
+.bub{position:absolute;top:2%;left:4%;right:4%;background:#fff;border-radius:22px;padding:10px 14px;box-shadow:0 3px 8px #0003;text-align:center}
+.bub .en{font-size:23px;font-weight:700;direction:ltr;color:#14532d}.bub .ar{font-size:16px;color:#4b5b52;margin-top:4px}
+.ctl{display:flex;gap:8px;padding:10px;background:#fff}.ctl button{flex:1;font:inherit;font-size:17px;border:0;border-radius:14px;padding:12px 4px;background:#2a9d8f;color:#fff}.ctl button.g{background:#e9e1c8;color:#1f2d24}
+.dots{display:flex;justify-content:center;gap:5px;padding:6px;background:#fff}.dots i{width:9px;height:9px;border-radius:50%;background:#cfd8d2}.dots i.on{background:#1b7a4b}
+</style></head>
+<body data-sec="english"><div id="st">
+<div class="bar"><a href="course.html?c=english" id="bk">← الدرس</a><b id="ttl"></b><span id="cnt"></span></div>
+<div class="sky"><canvas id="c"></canvas><div class="bub"><div class="en" id="en">…</div><div class="ar" id="ar"></div></div><div class="nmw"><span id="nmA"></span><span id="nmB"></span></div></div>
+<div class="dots" id="dots"></div>
+<div class="qz" id="qz"><a id="qa" href="#">✏️ يلا نختبر نفسنا في المشهد</a></div>
+<div class="ctl"><button class="g" id="pv">⏮</button><button id="pl">▶ شغّل المشهد</button><button class="g" id="nx">⏭</button></div></div>
+<script src="pm.js"></script>
+<script src="scene3d.js"></script><script>if("serviceWorker"in navigator){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
+</body></html>

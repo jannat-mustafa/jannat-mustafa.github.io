@@ -19,4 +19,5 @@ function show(s){stop();list.textContent='جاري التحميل...';
    if(A){var b=document.createElement('button');b.className='tf-p';b.textContent='🔊 اسمع التفسير';b.onclick=function(){stop();var k=String(n+A.off).padStart(A.w,'0');au=new Audio('https://d1.islamhouse.com/data/'+A.base+'/ar-'+k+'-tafceer-'+A.slug+'.mp3');au.onerror=function(){b.textContent='تعذّر تشغيل الصوت'};au.play().catch(function(){b.textContent='تعذّر تشغيل الصوت'})};d.appendChild(b)}
    list.appendChild(d)})}).catch(function(){list.textContent='تعذّر تحميل التفسير.'})}
 sel.onchange=function(){show(+sel.value)};show(1)})();
-</script></body></html>
+</script><script>if("serviceWorker"in navigator){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
+</body></html>
