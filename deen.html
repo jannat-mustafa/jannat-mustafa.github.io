@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1b7a4b"><title>روحي وأخلاقي — جنة مصطفى</title><link rel="stylesheet" href="app.css">
+<style>body{margin:0;padding:10px;max-width:520px;margin-inline:auto}
+.dn-c{background:#fff;border-radius:16px;padding:16px;margin:10px 0;box-shadow:0 1px 3px #0002}
+.dn-tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:8px 0}
+.dn-tabs button{border:0;border-radius:12px;padding:9px 12px;font:inherit;font-size:15px;font-weight:700;background:#e7f3ec;color:#134;box-shadow:0 1px 2px #0002}
+.dn-tabs button.on{background:#1b7a4b;color:#fff}
+.dn-big{font-size:22px;font-weight:700;color:#134;text-align:center;line-height:1.9}
+.dn-dua{font-size:24px;font-weight:700;color:#173;text-align:center;line-height:2.1;font-family:'Amiri Quran',serif}
+.dn-btn{display:block;width:100%;margin:8px 0;padding:14px;border:0;border-radius:14px;background:#1b7a4b;color:#fff;font:inherit;font-size:18px;font-weight:700}
+.dn-btn.sec{background:#fff;color:#1b7a4b;border:2px solid #1b7a4b}
+.dn-btn:disabled{opacity:.5}
+.dn-info{font-size:15px;color:#456;text-align:center;margin:6px 0}
+.dn-src{font-size:12.5px;color:#8a9;text-align:center;margin-top:10px}
+.dn-pr{display:flex;align-items:center;gap:10px;background:#f6fbf8;border-radius:12px;padding:10px;margin:6px 0}
+.dn-pr b{flex:1;font-size:18px;color:#173}
+.dn-pr button{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-size:16px;background:#d9f3ee;color:#134}
+.dn-pr.done{opacity:.65}.dn-pr.done b{text-decoration:line-through}
+.dn-step{display:flex;gap:10px;align-items:flex-start;background:#f6fbf8;border-radius:12px;padding:12px;margin:8px 0;text-align:right}
+.dn-step .n{flex:none;width:34px;height:34px;border-radius:50%;background:#1b7a4b;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.dn-story p{font-size:18px;line-height:2;color:#234;text-align:right}
+.dn-q{background:#eef7ff;border-radius:12px;padding:12px;margin:8px 0;font-size:17px;color:#125}
+.dn-in{width:100%;box-sizing:border-box;min-height:44px;font:inherit;font-size:17px;border:1px solid #cfd8d2;border-radius:10px;padding:8px 10px;margin:5px 0}
+.dn-star{font-size:40px;text-align:center}
+</style></head>
+<body data-sec="deen"><div class="jm-sec" style="padding:0"><a class="back" href="./">🏠 الرئيسية</a></div>
+<h2 style="text-align:center">💚 روحي وأخلاقي</h2>
+<div class="dn-tabs" id="tabs"></div><div id="v"></div>
+<script src="pm.js"></script><script src="games/jm-game.js"></script><script>
+
+(function(){
+var J=window.JMG,V=document.getElementById('v'),TABS=document.getElementById('tabs');
+function st(){try{return JSON.parse(localStorage.getItem('jm.v1')||'{}')}catch(e){return{}}}
+function save(p){var s=st();for(var k in p)s[k]=p[k];try{localStorage.setItem('jm.v1',JSON.stringify(s))}catch(e){}}
+function today(){return new Date().toLocaleDateString('sv')}
+function el(t,c,x){return J.el(t,c,x)}
+var num=J.num;
+
+/* ---------- المحتوى ---------- */
+var CHAL=['ابتسم في وش اللي تقابله اليوم 😊','قل «شكرًا» لكل حد يساعدك','ساعد ماما أو بابا في حاجة في البيت','سلّم على جدو أو تيتة واسأل عليهم','أطع والديك من أول مرة من غير تردد','شارك أخوك أو صاحبك لعبتك','قول كلمة حلوة لحد زعلان','رتّب سريرك من غير ما حد يقولك','ادعِ لأبويك ربنا يحفظهم','اتصدق ولو بحاجة صغيرة'];
+var SALAH=[['الفجر','🌅'],['الظهر','☀️'],['العصر','🌤️'],['المغرب','🌇'],['العشاء','🌙']];
+var DUA=[
+ ['قبل الأكل','بِسْمِ اللَّهِ','من حصن المسلم'],
+ ['بعد الأكل','الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِينَ','رواه أبو داود والترمذي — حصن المسلم'],
+ ['قبل النوم','بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا','رواه البخاري — حصن المسلم'],
+ ['عند الاستيقاظ','الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ','رواه البخاري — حصن المسلم'],
+ ['الخروج من البيت','بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ','رواه أبو داود والترمذي — حصن المسلم'],
+ ['ركوب السيارة','سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ','سورة الزخرف — حصن المسلم']];
+var WUDU=[['قول بِسْمِ اللَّهِ وانوِ الوضوء في قلبك','النية في القلب، مش لازم تتكلم'],
+ ['اغسل كفّيك ثلاث مرات','من أول الأصابع للرسغ'],
+ ['تمضمض واستنشق ثلاث مرات','حط المية في بقك واطردها، واشفط شوية مية بمناخيرك برفق'],
+ ['اغسل وشك ثلاث مرات','من شعر الرأس لتحت الدقن، ومن ودن لودن'],
+ ['اغسل إيدك اليمين ثم الشمال للمرفق ثلاث مرات','من الأصابع لفوق المرفق'],
+ ['امسح راسك وودانك مرة واحدة','بلّ إيدك مية وامسح من قدام لورا وارجع'],
+ ['اغسل رجلك اليمين ثم الشمال ثلاث مرات','مع الكعبين، وخلّي المية توصل بين الأصابع']];
+var SALAT=[['قف باتجاه القبلة وقول: الله أكبر','دى تكبيرة الإحرام، وبعدها الصلاة بدأت'],
+ ['اقرا سورة الفاتحة وسورة صغيرة','وإنت واقف وإيدك على صدرك'],
+ ['اركع وقول: سبحان ربي العظيم ثلاث مرات','ظهرك مستقيم وإيدك على ركبك'],
+ ['قف وقول: سمع الله لمن حمده، ربنا ولك الحمد','ارجع واقف مستقيم'],
+ ['اسجد وقول: سبحان ربي الأعلى ثلاث مرات','جبهتك ومناخيرك وإيدك وركبك وصوابع رجلك على الأرض'],
+ ['اقعد بين السجدتين وقول: رب اغفر لي','وبعدين اسجد سجدة تانية'],
+ ['في الآخر اقعد واقرا التشهد وسلّم يمين وشمال','السلام عليكم ورحمة الله']];
+var STORIES=[
+ {t:'سفينة سيدنا نوح عليه السلام',paras:['أمر الله سيدنا نوحًا أن يبني سفينة كبيرة، والناس اتخذوه سخرية، بس هو كمّل شغل وصبر سنين طويلة وهو مطيع لربنا.','لما جه أمر الله، نزل المطر بغزارة وغرق كل حاجة، بس السفينة فضلت عايمة وفيها نوح والمؤمنين ومن كل حيوان زوجين.','نجى الله نوحًا ومن معه لأنهم صدّقوه وأطاعوه. الطاعة والصبر دايمًا في الآخر خير.'],q:'إيه اللي اتعلمناه من سيدنا نوح؟',opts:['الصبر وطاعة الله حتى لو الناس اتخذونا سخرية','لازم نزعل ونسيب الشغل','السفينة أهم من الطاعة'],c:0,src:'قصص الأنبياء لابن كثير — سورة هود'},
+ {t:'سيدنا محمد ﷺ الصادق الأمين',paras:['من وهو صغير، كان سيدنا محمد ﷺ معروف بين الناس بالصدق والأمانة، لدرجة إنهم لقّبوه «الصادق الأمين».','الناس كانت بتسيب عنده أماناتها وهي مطمئنة، لأنه عمره ما خان ولا كذب.','ربنا اختاره للنبوة وهو أحسن الناس خلقًا. الصدق بيرفع صاحبه دايمًا.'],q:'إيه اللي اتعلمناه من النبي ﷺ وهو صغير؟',opts:['الصدق والأمانة مع الكل','الكلام الكتير','اللعب طول اليوم'],c:0,src:'السيرة النبوية لابن هشام'},
+ {t:'أبو بكر الصديق صاحب الغار',paras:['لما هاجر النبي ﷺ من مكة للمدينة، خرج معاه صاحبه أبو بكر الصديق، واختبأوا في غار ثور.','المشركين كانوا بيدوروا عليهم لحد ما وقفوا قدام الغار، بس أبو بكر كان واثق في الله، والنبي ﷺ طمّنه: «لا تحزن إن الله معنا».','ربنا حماهم، وأبو بكر بقى أقرب صاحب للنبي ﷺ وأول خليفة بعده.'],q:'إيه اللي اتعلمناه من أبي بكر؟',opts:['الثقة بالله ومصاحبة أهل الخير','الاختباء من غير سبب','الخوف يكسب دايمًا'],c:0,src:'السيرة النبوية — سورة التوبة آية ٤٠'}];
+
+/* ---------- التبويبات ---------- */
+var cur='chal';
+var DEFS=[['chal','🌟 تحدي اليوم'],['salah','🕌 صلاتي'],['dua','🤲 أدعيتي'],['shukr','💚 شكري'],['wudu','💧 الوضوء والصلاة'],['story','📖 قصص']];
+function drawTabs(){TABS.textContent='';DEFS.forEach(function(d){var b=el('button',d[0]===cur?'on':'',d[1]);b.onclick=function(){cur=d[0];draw()};TABS.appendChild(b)})}
+function card(){return el('div','dn-c')}
+
+/* ---------- تحدي اليوم ---------- */
+function vChal(){var s=st(),d=today(),c=card();
+ var idx=(function(){var t=0;for(var i=0;i<d.length;i++)t+=d.charCodeAt(i);return t%CHAL.length})();
+ c.appendChild(el('p','dn-info','تحدي النهاردة — اعمله وخلّي ماما أو بابا يأكدولك'));
+ c.appendChild(el('div','dn-big',CHAL[idx]));
+ var ch=s.chal||{};var mine=ch[d];
+ if(mine===2){c.appendChild(el('div','dn-star','⭐'));c.appendChild(el('p','dn-info','الوالد أكّد! خدت نجمة التحدي — ما شاء الله'))}
+ else if(mine===1){c.appendChild(el('p','dn-info','⏳ مستني تأكيد ماما أو بابا'))}
+ else{var b=el('button','dn-btn','✅ عملتها!');b.onclick=function(){ch[d]=1;save({chal:ch});draw()};c.appendChild(b)}
+ if(window.jmPM&&window.jmPM()&&mine===1){var b2=el('button','dn-btn sec','👨‍👩‍👦 تأكيد الوالد — فعلًا عملها');b2.onclick=function(){ch[d]=2;save({chal:ch});draw()};c.appendChild(b2)}
+ var done=Object.keys(ch).filter(function(k){return ch[k]===2}).length;
+ c.appendChild(el('p','dn-info','مجموع نجوم التحدي: '+num(done)+' ⭐'));
+ V.appendChild(c)}
+
+/* ---------- صلاتي ---------- */
+function vSalah(){var s=st(),d=today(),c=card();
+ c.appendChild(el('p','dn-info','علّم على كل صلاة صليتها. الوالد يأكد بالليل.'));
+ var pr=s.salah||{},mine=pr[d]||{};
+ SALAH.forEach(function(p,i){var row=el('div','dn-pr'+(mine[i]===2?' done':''));
+  row.appendChild(el('b',null,p[1]+' '+p[0]));
+  var b=el('button',null,mine[i]?'✅':'⬜');
+  b.textContent=mine[i]===2?'⭐':mine[i]===1?'✅ صليت':'⬜ لسه';
+  b.onclick=function(){mine[i]=mine[i]?0:1;pr[d]=mine;save({salah:pr});draw()};
+  row.appendChild(b);c.appendChild(row)});
+ if(window.jmPM&&window.jmPM()){var any=Object.keys(mine).some(function(k){return mine[k]===1});
+  if(any){var b2=el('button','dn-btn sec','👨‍👩‍👦 تأكيد الوالد للي صلّاه');b2.onclick=function(){for(var k in mine)if(mine[k]===1)mine[k]=2;pr[d]=mine;save({salah:pr});draw()};c.appendChild(b2)}}
+ var conf=Object.keys(mine).filter(function(k){return mine[k]===2}).length;
+ c.appendChild(el('p','dn-info','صلوات متأكدة النهاردة: '+num(conf)+' من ٥'));
+ // سلسلة الأيام
+ var days=Object.keys(pr).filter(function(k){var m=pr[k];return Object.keys(m).filter(function(i){return m[i]===2}).length===5}).length;
+ c.appendChild(el('p','dn-info','أيام صلّى فيها الخمس صلوات كاملة: '+num(days)+' 🌙'));
+ V.appendChild(c)}
+
+/* ---------- أدعيتي ---------- */
+function vDua(){var c=card();
+ c.appendChild(el('p','dn-info','احفظ دعاء كل يوم. اقراه مع ماما أو بابا.'));
+ DUA.forEach(function(d){var w=card();w.appendChild(el('div','dn-info',d[0]));w.appendChild(el('div','dn-dua',d[1]));w.appendChild(el('div','dn-src',d[2]));c.appendChild(w)});
+ c.appendChild(el('div','dn-src','الصوت هيتضاف بعد مراجعة الوالد'));
+ V.appendChild(c)}
+
+/* ---------- شكري ---------- */
+function vShukr(){var s=st(),d=today(),c=card();
+ c.appendChild(el('p','dn-info','قبل ما تنام: اكتب أو قول ٣ حاجات حلوة حصلتلك النهاردة واشكر الله عليها.'));
+ var sk=s.shukr||{},mine=sk[d]||['','',''];
+ for(var i=0;i<3;i++){(function(i){var inp=el('input','dn-in');inp.placeholder='حاجة حلوة رقم '+num(i+1);inp.value=mine[i]||'';inp.onchange=function(){mine[i]=inp.value;sk[d]=mine;save({shukr:sk});if(mine.filter(function(x){return x&&x.trim()}).length>=3)draw()};c.appendChild(inp)})(i)}
+ var filled=mine.filter(function(x){return x&&x.trim()}).length;
+ if(filled>=3)c.appendChild(el('div','dn-big','الحمد لله 🌙 تصبح على خير يا مصطفى'));
+ var days=Object.keys(sk).filter(function(k){return (sk[k]||[]).filter(function(x){return x&&x.trim()}).length>=3}).length;
+ c.appendChild(el('p','dn-info','ليالي الشكر: '+num(days)+' 💚'));
+ V.appendChild(c)}
+
+/* ---------- الوضوء والصلاة ---------- */
+function vWudu(){var c=card();
+ c.appendChild(el('p','dn-info','اتعلم الوضوء خطوة بخطوة'));
+ WUDU.forEach(function(w,i){var s2=el('div','dn-step');s2.appendChild(el('div','n',num(i+1)));var tx=el('div');tx.appendChild(el('div',null,w[0]));var sm=el('div','dn-info');sm.style.textAlign='right';sm.textContent=w[1];tx.appendChild(sm);s2.appendChild(tx);c.appendChild(s2)});
+ c.appendChild(el('div','dn-src','باختصار من فقه الطهارة للصغار — بانتظار مراجعة الوالد'));
+ var c2=card();
+ c2.appendChild(el('p','dn-info','خطوات الصلاة (الركعة)'));
+ SALAT.forEach(function(w,i){var s2=el('div','dn-step');s2.appendChild(el('div','n',num(i+1)));var tx=el('div');tx.appendChild(el('div',null,w[0]));var sm=el('div','dn-info');sm.style.textAlign='right';sm.textContent=w[1];tx.appendChild(sm);s2.appendChild(tx);c2.appendChild(s2)});
+ c2.appendChild(el('div','dn-src','بانتظار مراجعة الوالد'));
+ V.appendChild(c);V.appendChild(c2)}
+
+/* ---------- قصص ---------- */
+function vStory(){var c=card();
+ c.appendChild(el('p','dn-info','اقرا قصة واداوب على السؤال في الآخر.'));
+ STORIES.forEach(function(st2,si){var w=card();w.classList.add('dn-story');
+  w.appendChild(el('h3',null,'📖 '+st2.t));
+  st2.paras.forEach(function(p){w.appendChild(el('p',null,p))});
+  var q=el('div','dn-q');q.appendChild(el('b',null,'إيه اللي اتعلمته؟ '+st2.q));
+  var done=st().story||{};var key='s'+si;
+  st2.opts.forEach(function(o,oi){var b=el('button','dn-btn sec');b.textContent=o;b.style.textAlign='right';
+   if(done[key]!=null)b.disabled=true;
+   b.onclick=function(){var s=st(),sm=s.story||{};sm[key]=(oi===st2.c)?1:0;save({story:sm});draw()};
+  q.appendChild(b)});
+  if(done[key]!=null)q.appendChild(el('p','dn-info',done[key]===1?'✅ أحسنت! إجابة صحيحة':'الإجابة الصح: '+st2.opts[st2.c]));
+  w.appendChild(q);w.appendChild(el('div','dn-src','المصدر: '+st2.src+' — بانتظار مراجعة الوالد'));c.appendChild(w)});
+ c.appendChild(el('div','dn-src','الصوت بأسلوب القصص هيتضاف قريبًا'));
+ V.appendChild(c)}
+
+function draw(){V.textContent='';drawTabs();
+ if(cur==='chal')vChal();else if(cur==='salah')vSalah();else if(cur==='dua')vDua();
+ else if(cur==='shukr')vShukr();else if(cur==='wudu')vWudu();else vStory()}
+draw();
+})();
+</script>
+</body></html>
