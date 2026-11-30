@@ -1,4 +1,96 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1b7a4b"><title>القصص والفيديوهات - جنة مصطفى</title><link rel="stylesheet" href="app.css"></head>
-<body data-sec="stories"><div class="jm-sec"><a class="back" href="./">🏠 الرئيسية</a><div class="jm-card jm-lock"><div class="jm-bigemoji">🎬</div><h2>القصص والفيديوهات</h2><p class="jm-lockmsg">هذا القسم قيد التجهيز. لم نضع فيه شيئًا بعد.</p></div></div><script src="pm.js"></script><script>if("serviceWorker"in navigator){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1b7a4b"><title>القصص والفيديوهات - جنة مصطفى</title><link rel="stylesheet" href="app.css">
+<style>
+.qs-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.qs-tabs button{border:0;border-radius:20px;padding:8px 12px;background:#fff;color:#1b7a4b;font-weight:700;box-shadow:0 1px 4px #0002;cursor:pointer;font-family:inherit}
+.qs-tabs button.on{background:#1b7a4b;color:#fff}
+.qs-ep{background:#fff;border-radius:14px;padding:12px;box-shadow:0 1px 4px #0002;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.qs-ep .n{width:34px;height:34px;border-radius:50%;background:#e8f5ee;color:#1b7a4b;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+.qs-ep.lk{opacity:.55}
+.qs-ep .t{flex:1;font-weight:700;color:#234}
+.qs-ep small{color:#7a8;display:block;font-weight:400;margin-top:2px}
+.qs-back{background:none;border:0;color:#1b7a4b;font-weight:700;cursor:pointer;font-family:inherit;font-size:15px}
+.qs-p{background:#fff;border-radius:14px;padding:12px;box-shadow:0 1px 4px #0002;margin-bottom:10px;line-height:2}
+.qs-q{background:#fffdf5;border:1px solid #f0e2b6;border-radius:14px;padding:12px;margin-top:10px}
+.qs-q button{display:block;width:100%;text-align:right;margin:6px 0;border:1px solid #d8e6dd;background:#f6faf7;border-radius:10px;padding:10px;cursor:pointer;font-family:inherit;font-size:15px}
+.qs-q button:disabled{opacity:.7;cursor:default}
+.qs-src{color:#8a9;font-size:12px;margin-top:8px}
+.qs-play{background:#e8f5ee;border:0;border-radius:50%;width:34px;height:34px;cursor:pointer;flex:none;font-size:14px}
+</style></head>
+<body data-sec="stories"><div class="jm-sec"><a class="back" href="./">🏠 الرئيسية</a>
+<div id="V"></div>
+</div>
+<audio id="AU" preload="auto" playsinline></audio>
+<script src="stories-data.js"></script>
+<script src="pm.js"></script>
+<script src="pages.js"></script>
+<script>
+(function(){
+var V=document.getElementById('V'),AU=document.getElementById('AU');
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function num(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]})}
+function st(){try{return JSON.parse(localStorage.getItem('jm.storylib')||'{}')}catch(e){return {}}}
+function sv(o){try{localStorage.setItem('jm.storylib',JSON.stringify(o))}catch(e){}}
+/* ترتيب عالمي: حلقة من كل سلسلة بالتبادل */
+var SER=[['seerah','📜 السيرة النبوية',window.JM_QS_SEERAH],['anbiya','🌙 قصص الأنبياء',window.JM_QS_ANBIYA],['sahaba','⭐ قصص الصحابة',window.JM_QS_SAHABA],['akhlaq','💚 الأخلاق',window.JM_QS_AKHLAQ],['quran','📖 قصص القرآن',window.JM_QS_QURAN]];
+var ALL=[];(function(){var more=true,i=0;while(more){more=false;SER.forEach(function(s){if(s[2]&&s[2][i]){ALL.push({ser:s[0],serName:s[1],i:i,ep:s[2][i]});more=true}});i++}})();
+var POS={};ALL.forEach(function(a,k){POS[a.ser+'-'+a.i]=k});
+/* عدد السور المكتملة من وحدات الورد */
+function surahsDone(){
+ try{
+  var s=JSON.parse(localStorage.getItem('jm.v1')||'{}');var done=s.done||0;
+  var o=JSON.parse(localStorage.getItem('jm_pw')||'{}');if(o.u!=null)done=o.u+1;
+  if(!window.JM_UNIT_SURAH)return 0;
+  var last={},n=window.JM_UNIT_SURAH.length;
+  for(var i=0;i<n;i++)last[window.JM_UNIT_SURAH[i]]=i;
+  var c=0;for(var sn in last)if(last[sn]<done)c++;
+  return c;
+ }catch(e){return 0}
+}
+function unlockCount(){return SER.length+surahsDone()} /* أول حلقة من كل سلسلة + حلقة لكل سورة مكتملة */
+function open(a){if(window.jmPM&&window.jmPM())return true;return POS[a.ser+'-'+a.i]<unlockCount()}
+var cur=SER[0][0];
+function head(){var h=el('div','jm-card');h.appendChild(el('h2',null,'🎬 القصص والفيديوهات'));
+ h.appendChild(el('p','jm-lockmsg','كل ما تخلص سورة من وردك، بتتفتحلك قصة جديدة! فتحت '+num(Math.min(unlockCount(),ALL.length))+' من '+num(ALL.length)+' قصة.'));
+ var note=el('p','qs-src','القصص مكتوبة من مصادرها وبانتظار مراجعة الوالد. الحلقات المصورة الحوارية جاية قريب — أول حلقة تجريبية قيد الإنتاج.');h.appendChild(note);return h}
+function tabs(){var t=el('div','qs-tabs');SER.forEach(function(s){var b=el('button',s[0]===cur?'on':'',s[1]);b.onclick=function(){cur=s[0];draw()};t.appendChild(b)});return t}
+function drawList(){V.appendChild(head());V.appendChild(tabs());
+ var ser=SER.filter(function(s){return s[0]===cur})[0];
+ ser[2].forEach(function(ep,i){
+  var a={ser:ser[0],serName:ser[1],i:i,ep:ep};var ok=open(a);
+  var d=el('div','qs-ep'+(ok?'':' lk'));
+  d.appendChild(el('div','n',num(i+1)));
+  var tt=el('div','t',ep.t);tt.appendChild(el('small',null,ok?(ep.paras.length+' فقرات + سؤال'):'🔒 احفظ سورة جديدة عشان تفتحها'));d.appendChild(tt);
+  if(ok){d.style.cursor='pointer';d.onclick=function(){drawEp(a)}}
+  else d.appendChild(el('div',null,'🔒'));
+  V.appendChild(d)});
+ var done=st();var dn=Object.keys(done).filter(function(k){return done[k]===1}).length;
+ V.appendChild(el('p','qs-src','أجبت صح على '+num(dn)+' سؤال من أسئلة القصص ⭐'))}
+var playing=null;
+function play(btn,src){if(playing===src){AU.pause();playing=null;if(btn)btn.textContent='▶';return}
+ AU.src=src;playing=src;var p=AU.play();if(p)p.catch(function(){btn.textContent='▶'});
+ document.querySelectorAll('.qs-play').forEach(function(b){b.textContent='▶'});
+ if(btn)btn.textContent='⏸';AU.onended=function(){if(btn)btn.textContent='▶';playing=null}}
+function drawEp(a){V.textContent='';
+ var b=el('button','qs-back','‹ رجوع لقائمة '+a.serName);b.onclick=draw;V.appendChild(b);
+ var h=el('div','jm-card');h.appendChild(el('h2',null,a.ep.t));
+ h.appendChild(el('div','qs-src',a.serName+' — حلقة '+num(a.i+1)));V.appendChild(h);
+ a.ep.paras.forEach(function(p,pi){
+  var d=el('div','qs-p');d.appendChild(el('p',null,p));
+  if(a.ep.a&&a.ep.a[pi]){var pb=el('button','qs-play','▶');pb.title='اسمع';pb.onclick=function(){play(pb,a.ep.a[pi])};d.appendChild(pb)}
+  V.appendChild(d)});
+ var q=el('div','qs-q');q.appendChild(el('b',null,'إيه اللي اتعلمته؟ '+a.ep.q));
+ var done=st();var key=a.ser+'-'+a.i;
+ a.ep.opts.forEach(function(o,oi){var bb=el('button',null,o);
+  if(done[key]!=null)bb.disabled=true;
+  bb.onclick=function(){var s=st();s[key]=(oi===a.ep.c)?1:0;sv(s);V.textContent='';drawEp(a)};
+  q.appendChild(bb)});
+ if(done[key]!=null)q.appendChild(el('p',null,done[key]===1?'✅ أحسنت! إجابة صحيحة':'الإجابة الصح: '+a.ep.opts[a.ep.c]));
+ V.appendChild(q);
+ V.appendChild(el('div','qs-src','المصدر: '+a.ep.src+' — بانتظار مراجعة الوالد'))}
+function draw(){V.textContent='';drawList()}
+draw();
+})();
+</script>
+<script>if("serviceWorker"in navigator){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
 </body></html>
