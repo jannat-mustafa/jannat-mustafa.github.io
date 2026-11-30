@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1b7a4b"><title>رتّب الوضوء - جنة مصطفى</title><link rel="stylesheet" href="../app.css">
+<style>body{margin:0;padding:10px;max-width:520px;margin-inline:auto}.cp-c{background:#fff;border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 1px 3px #0002;text-align:center}.cp-nx{width:100%;border:0;border-radius:14px;padding:14px;background:#1b7a4b;color:#fff;font:inherit;font-size:18px;margin-top:8px}.cp-star{font-size:44px;text-align:center;letter-spacing:6px}
+.gb-lv{display:block;width:100%;margin:8px 0;padding:16px;border:0;border-radius:16px;background:#d9f3ee;font:inherit;font-size:20px;font-weight:700;color:#134;box-shadow:0 2px 4px #0002}.gb-lv small{display:block;font-size:13px;font-weight:400;color:#456}
+.gb-seq{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;font-size:40px;margin:12px 0;direction:ltr}.gb-seq span{background:#fff;border-radius:12px;padding:6px 10px;box-shadow:0 1px 3px #0002;min-width:44px}.gb-seq .q{background:#fff6dd;border:2px dashed #c9a227}
+.gb-opts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}.gb-o{border:0;border-radius:16px;background:#fff;box-shadow:0 2px 5px #0003;font:inherit;font-size:34px;padding:12px 18px;min-width:70px}.gb-o.ok{background:#c9f2d6}.gb-o.try{background:#fff1c9}
+.gb-fb{min-height:26px;font-size:18px;font-weight:700;color:#173;margin:6px 0}.gb-info{font-size:15px;color:#456;margin:4px 0}
+.gb-st{display:block;width:100%;margin:6px 0;border:0;border-radius:14px;background:#fff;box-shadow:0 2px 4px #0002;font:inherit;font-size:19px;padding:12px;text-align:right;color:#173}.gb-st.used{opacity:.35}.gb-slot{display:flex;gap:8px;align-items:center;background:#e8f5ec;border-radius:12px;padding:10px;margin:5px 0;font-size:18px;font-weight:700;color:#173;min-height:28px}.gb-slot i{font-style:normal;background:#1b7a4b;color:#fff;border-radius:50%;width:26px;height:26px;text-align:center;line-height:26px;font-size:15px}</style></head>
+<body data-sec="games"><div class="jm-sec" style="padding:0"><a class="back" href="../">🏠 الرئيسية</a></div><h2 id="ttl">💧 رتّب الوضوء</h2><div id="v"></div>
+<script src="../pm.js"></script><script src="jm-game.js"></script><script>
+(function(){var V=document.getElementById('v'),J=window.JMG,el=J.el,num=J.num;
+var tm=null,tt=null;function cleanup(){if(tm){tm.stop();if(tm.el&&tm.el.remove)tm.el.remove()}if(tt){clearTimeout(tt);tt=null}}
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+var LV=[['سهل','🌱'],['متوسط','🌿'],['صعب','🌳']];
+function home(){cleanup();V.textContent='';var p=el('p',null,'رتّب خطوات الوضوء زي ما بنتوضّأ. دوس على الخطوة الأولى، وبعدين اللي بعدها، وهكذا.');p.style.textAlign='center';V.appendChild(p);
+ LV.forEach(function(L,i){var b=el('button','gb-lv',L[1]+' '+L[0]);var s=J.best('g14_'+(i+1));b.appendChild(el('small',null,s?'★'.repeat(s)+'☆'.repeat(3-s):'☆☆☆'));b.onclick=function(){play(i+1)};V.appendChild(b)});
+ var a=el('button','cp-nx','🏠 الرئيسية');a.style.cssText='background:#fff;color:#1b7a4b;border:2px solid #1b7a4b';a.onclick=function(){location.href='../'};V.appendChild(a)}
+function stars(first,total){var r=first/total;return r>=0.8?3:r>=0.55?2:1}
+function wrap(lv,first,total,timed,extra){cleanup();var st=stars(first,total);
+ J.end(V,{game:'g14_'+lv,stars:st,pts:st*5+first,msg:(timed?'انتهى الوقت! ':'')+'جاوبت '+num(first)+' من '+num(total)+' من أول مرة'+(st==3?' — ما شاء الله!':' — كل مرة بتتحسن 💪'),replay:function(){play(lv)}})}
+
+/* مسودة: ترتيب الفرائض من آية المائدة ٦، والسنن المشهورة. تحتاج مراجعة سعيد قبل النشر. */
+var STEPS=[['🤲','أنوي الوضوء وأقول: بسم الله'],['👐','أغسل كفّيّ ثلاث مرات'],['💧','أتمضمض وأستنشق وأستنثر'],['🙂','أغسل وجهي'],['💪','أغسل يديّ إلى المرفقين'],['🧢','أمسح رأسي وأذنيّ'],['🦶','أغسل رجليّ إلى الكعبين'],['🤲','أقول: أشهد أن لا إله إلا الله وأن محمدًا رسول الله']];
+var SETS={1:[3,4,5,6],2:[0,1,3,4,5,6],3:[0,1,2,3,4,5,6,7]};
+function play(lv){cleanup();V.textContent='';var idx=SETS[lv],Q=idx.length,pos=0,mistakes=0,done=false;
+ tm=J.timer(240,function(){if(!done){done=true;fin(true)}});document.body.appendChild(tm.el);
+ function fin(t){cleanup();var r=1-mistakes/(Q+mistakes);var st=mistakes==0?3:mistakes<=2?2:1;
+  J.end(V,{game:'g14_'+lv,stars:st,pts:st*5+Q,msg:(t?'انتهى الوقت! ':'')+'رتّبت '+num(pos)+' خطوات من '+num(Q)+(mistakes?' بعد '+num(mistakes)+' محاولات تانية':' من أول مرة — ما شاء الله!'),replay:function(){play(lv)}})}
+ V.appendChild(el('div','gb-info','الخطوة رقم '+num(1)+' من '+num(Q)));
+ var slots=el('div'),pool=el('div'),fb=el('div','gb-fb');V.appendChild(slots);V.appendChild(fb);V.appendChild(pool);
+ J.sh(idx).forEach(function(k){var b=el('button','gb-st',STEPS[k][0]+' '+STEPS[k][1]);b.onclick=function(){if(done||b.classList.contains('used'))return;
+  if(k===idx[pos]){b.classList.add('used');var s=el('div','gb-slot');s.appendChild(el('i',null,num(pos+1)));s.appendChild(document.createTextNode(STEPS[k][0]+' '+STEPS[k][1]));slots.appendChild(s);pos++;fb.textContent='✅ أحسنت!';
+   if(pos>=Q){done=true;tt=setTimeout(function(){fin(false)},700)}}
+  else{mistakes++;fb.textContent='فكّر تاني، إيه أول خطوة بعد اللي عملتها؟ 🙂'}};pool.appendChild(b)})}
+
+if(J.gate(V))home();
+})();
+</script></body></html>

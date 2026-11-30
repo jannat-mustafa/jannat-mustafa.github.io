@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1b7a4b"><title>اسمع واختار - جنة مصطفى</title><link rel="stylesheet" href="../app.css">
+<style>body{margin:0;padding:10px;max-width:520px;margin-inline:auto}.cp-c{background:#fff;border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 1px 3px #0002;text-align:center}.cp-nx{width:100%;border:0;border-radius:14px;padding:14px;background:#1b7a4b;color:#fff;font:inherit;font-size:18px;margin-top:8px}.cp-star{font-size:44px;text-align:center;letter-spacing:6px}
+.gb-lv{display:block;width:100%;margin:8px 0;padding:16px;border:0;border-radius:16px;background:#d9f3ee;font:inherit;font-size:20px;font-weight:700;color:#134;box-shadow:0 2px 4px #0002}.gb-lv small{display:block;font-size:13px;font-weight:400;color:#456}
+.gb-seq{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;font-size:40px;margin:12px 0;direction:ltr}.gb-seq span{background:#fff;border-radius:12px;padding:6px 10px;box-shadow:0 1px 3px #0002;min-width:44px}.gb-seq .q{background:#fff6dd;border:2px dashed #c9a227}
+.gb-opts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}.gb-o{border:0;border-radius:16px;background:#fff;box-shadow:0 2px 5px #0003;font:inherit;font-size:34px;padding:12px 18px;min-width:70px}.gb-o.ok{background:#c9f2d6}.gb-o.try{background:#fff1c9}
+.gb-fb{min-height:26px;font-size:18px;font-weight:700;color:#173;margin:6px 0}.gb-info{font-size:15px;color:#456;margin:4px 0}
+.gb-play{display:block;margin:12px auto;border:0;border-radius:50%;width:96px;height:96px;background:#1b7a4b;color:#fff;font-size:44px;box-shadow:0 3px 8px #0004}.gb-sn{font:inherit;font-size:22px;font-weight:700;color:#173}</style></head>
+<body data-sec="games"><div class="jm-sec" style="padding:0"><a class="back" href="../">🏠 الرئيسية</a></div><h2 id="ttl">🎧 اسمع واختار</h2><div id="v"></div>
+<script src="../pm.js"></script><script src="jm-game.js"></script><script>
+(function(){var V=document.getElementById('v'),J=window.JMG,el=J.el,num=J.num;
+var tm=null,tt=null;function cleanup(){if(tm){tm.stop();if(tm.el&&tm.el.remove)tm.el.remove()}if(tt){clearTimeout(tt);tt=null}}
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+var LV=[['سهل','🌱'],['متوسط','🌿'],['صعب','🌳']];
+function home(){cleanup();V.textContent='';var p=el('p',null,'هتسمع آية من القرآن بصوت الشيخ مشاري العفاسي. اسمعها كويس واختار اسم السورة. محتاج إنترنت أول مرة.');p.style.textAlign='center';V.appendChild(p);
+ LV.forEach(function(L,i){var b=el('button','gb-lv',L[1]+' '+L[0]);var s=J.best('g13_'+(i+1));b.appendChild(el('small',null,s?'★'.repeat(s)+'☆'.repeat(3-s):'☆☆☆'));b.onclick=function(){play(i+1)};V.appendChild(b)});
+ var a=el('button','cp-nx','🏠 الرئيسية');a.style.cssText='background:#fff;color:#1b7a4b;border:2px solid #1b7a4b';a.onclick=function(){location.href='../'};V.appendChild(a)}
+function stars(first,total){var r=first/total;return r>=0.8?3:r>=0.55?2:1}
+function wrap(lv,first,total,timed,extra){cleanup();var st=stars(first,total);
+ J.end(V,{game:'g13_'+lv,stars:st,pts:st*5+first,msg:(timed?'انتهى الوقت! ':'')+'جاوبت '+num(first)+' من '+num(total)+' من أول مرة'+(st==3?' — ما شاء الله!':' — كل مرة بتتحسن 💪'),replay:function(){play(lv)}})}
+
+var S=[[1,'الفاتحة'],[103,'العصر'],[105,'الفيل'],[106,'قريش'],[107,'الماعون'],[108,'الكوثر'],[109,'الكافرون'],[110,'النصر'],[111,'المسد'],[112,'الإخلاص'],[113,'الفلق'],[114,'الناس']];
+var EASY=[1,108,112,113,114],MID=[1,103,105,106,108,109,110,112,113,114],ALL=[1,103,105,106,107,108,109,110,111,112,113,114];
+function pad(n,w){n=String(n);while(n.length<w)n='0'+n;return n}
+function nm(id){return S.filter(function(x){return x[0]==id})[0][1]}
+function play(lv){cleanup();V.textContent='';var pool=lv==1?EASY:lv==2?MID:ALL,qs=J.sh(pool).slice(0,Math.min(8,pool.length)),Q=qs.length,i=0,first=0,done=false,au=null;
+ tm=J.timer(240,function(){if(au)au.pause();if(!done){done=true;wrap(lv,first,Q,true)}});document.body.appendChild(tm.el);
+ var cnt=el('div','g-count'),box=el('div');V.appendChild(cnt);V.appendChild(box);
+ function next(){if(au){au.pause();au=null}if(i>=Q){done=true;wrap(lv,first,Q,false);return}
+  var sid=qs[i],tried=false;cnt.textContent=num(i+1)+' / '+num(Q);box.textContent='';
+  var ay=lv==3&&sid!=1?2:1;au=new Audio('https://everyayah.com/data/Alafasy_128kbps/'+pad(sid,3)+pad(ay,3)+'.mp3');au.preload='auto';
+  var pb=el('button','gb-play','🔊');var A=au;pb.onclick=function(){if(!A||done)return;A.currentTime=0;A.play().catch(function(){fb.textContent='محتاج إنترنت عشان تسمع الصوت 🌐'})};box.appendChild(pb);
+  box.appendChild(el('div','gb-info','دوس واسمع، وبعدين اختار اسم السورة'));
+  var d=J.sh(pool.filter(function(x){return x!=sid})).slice(0,lv==1?2:3).concat([sid]);d=J.sh(d);
+  var fb=el('div','gb-fb'),o=el('div','gb-opts');
+  d.forEach(function(id){var b=el('button','gb-o gb-sn',nm(id));b.onclick=function(){if(done)return;
+   if(id===sid){b.classList.add('ok','g-pop');if(!tried)first++;fb.textContent='✅ برافو! سورة '+nm(sid);o.querySelectorAll('button').forEach(function(x){x.disabled=true});i++;tt=setTimeout(next,1300)}
+   else{tried=true;b.classList.add('try');b.disabled=true;fb.textContent='قرّب! اسمعها تاني وجرّب 🙂'}};o.appendChild(b)});
+  box.appendChild(o);box.appendChild(fb);setTimeout(function(){pb.click()},350)}
+ next()}
+
+if(J.gate(V))home();
+})();
+</script></body></html>
