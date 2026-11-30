@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1b7a4b"><title>ابنِ بالمكعبات - جنة مصطفى</title><link rel="stylesheet" href="../app.css">
+<style>body{margin:0;padding:10px;max-width:520px;margin-inline:auto}.cp-c{background:#fff;border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 1px 3px #0002;text-align:center}.cp-nx{width:100%;border:0;border-radius:14px;padding:14px;background:#1b7a4b;color:#fff;font:inherit;font-size:18px;margin-top:8px}.cp-star{font-size:44px;text-align:center;letter-spacing:6px}
+.gb-lv{display:block;width:100%;margin:8px 0;padding:16px;border:0;border-radius:16px;background:#d9f3ee;font:inherit;font-size:20px;font-weight:700;color:#134;box-shadow:0 2px 4px #0002}.gb-lv small{display:block;font-size:13px;font-weight:400;color:#456}
+.gb-opts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}.gb-o{border:0;border-radius:16px;background:#fff;box-shadow:0 2px 5px #0003;font:inherit;font-size:24px;padding:12px 16px;min-width:64px}.gb-o.ok{background:#c9f2d6}.gb-o.try{background:#fff1c9}
+.gb-fb{min-height:26px;font-size:18px;font-weight:700;color:#173;margin:6px 0}.gb-info{font-size:15px;color:#456;margin:4px 0}.gb-lab{font-size:20px;font-weight:700;color:#173;margin:10px 0;text-align:center}
+.gb-tow{display:flex;flex-direction:column-reverse;align-items:center;gap:3px;min-height:170px;justify-content:flex-start;margin:6px 0}.gb-blk{width:64px;height:30px;border-radius:8px;box-shadow:0 1px 3px #0003}.gb-model{background:#fff;border-radius:14px;padding:8px;box-shadow:0 2px 4px #0002}.gb-cols2{display:flex;gap:16px;justify-content:center;align-items:flex-end}</style></head>
+<body data-sec="games"><div class="jm-sec" style="padding:0"><a class="back" href="../">🏠 الرئيسية</a></div><h2 id="ttl">🧱 ابنِ بالمكعبات</h2><div id="v"></div>
+<script src="../pm.js"></script><script src="jm-game.js"></script><script>
+(function(){var V=document.getElementById('v'),J=window.JMG,el=J.el,num=J.num;
+var tm=null,tt=null;function cleanup(){if(tm){tm.stop();if(tm.el&&tm.el.remove)tm.el.remove()}if(tt){clearTimeout(tt);tt=null}}
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+var LV=[['سهل','🌱'],['متوسط','🌿'],['صعب','🌳']];
+function suggested(){for(var l=1;l<3;l++){if(J.best('g26_'+l)<2)return l}return 3}
+function home(){cleanup();V.textContent='';var p=el('p',null,'شوف برج المكعبات قدامك، وبعدين ابنِ واحد زيه بالظبط: دوس على الألوان بالترتيب من تحت لفوق!');p.style.textAlign='center';V.appendChild(p);var sg=suggested();
+ LV.forEach(function(L,i){var b=el('button','gb-lv',L[1]+' '+L[0]+(i+1===sg?' 👈':''));var s=J.best('g26_'+(i+1));b.appendChild(el('small',null,s?'★'.repeat(s)+'☆'.repeat(3-s):'☆☆☆'));b.onclick=function(){play(i+1)};V.appendChild(b)});
+ var a=el('button','cp-nx','🏠 الرئيسية');a.style.cssText='background:#fff;color:#1b7a4b;border:2px solid #1b7a4b';a.onclick=function(){location.href='../'};V.appendChild(a)}
+function stars(first,total){var r=total?first/total:0;return r>=0.8?3:r>=0.55?2:1}
+function wrap(lv,first,total,timed){cleanup();var st=stars(first,total);
+ J.end(V,{game:'g26_'+lv,stars:st,pts:st*5+first,msg:(timed?'انتهى الوقت! ':'')+'جاوبت '+num(first)+' من '+num(total)+' من أول مرة'+(st==3?' — ما شاء الله!':' — كل مرة بتتحسن 💪'),replay:function(){play(lv)}});
+ if(st>=2&&lv<3){var b=el('button','cp-nx','⏫ جرّب المستوى الأصعب');b.onclick=function(){play(lv+1)};V.appendChild(b)}}
+
+var BC=['#e74c3c','#3498db','#f1c40f','#27ae60','#e67e22','#9b59b6'];
+function play(lv){cleanup();V.textContent='';var h=lv==1?3:lv==2?4:5,seq=[],i;
+ for(i=0;i<h;i++)seq.push(rnd(0,BC.length-1));
+ var pos=0,mistakes=0,done=false;
+ tm=J.timer(240,function(){if(!done){done=true;fin(true)}});document.body.appendChild(tm.el);
+ var wrap2=el('div','gb-cols2');
+ var mw=el('div'),model=el('div','gb-tow gb-model');mw.appendChild(el('div','gb-info','المثال'));mw.appendChild(model);
+ var bw=el('div'),mine=el('div','gb-tow');bw.appendChild(el('div','gb-info','برجك'));bw.appendChild(mine);
+ wrap2.appendChild(mw);wrap2.appendChild(bw);V.appendChild(wrap2);
+ function block(c){var d=el('div','gb-blk');d.style.background=BC[c];return d}
+ seq.forEach(function(c){model.appendChild(block(c))});
+ var pal=el('div','gb-cpal');
+ BC.forEach(function(c,k){var b=el('button',null,'■');b.style.background=c;b.style.minWidth='52px';b.onclick=function(){if(done)return;
+  if(k===seq[pos]){mine.appendChild(block(k));pos++;fb.textContent='✅';
+   if(pos>=seq.length){done=true;tt=setTimeout(function(){fin(false)},700)}}
+  else{mistakes++;fb.textContent='شوف لون المكعب اللي تحت في المثال، وابني زيه من تحت لفوق 🙂'}};
+  pal.appendChild(b)});
+ V.appendChild(pal);
+ var fb=el('div','gb-fb','ابدأ من تحت خالص 👇');V.appendChild(fb);
+ function fin(t){cleanup();var st=mistakes==0?3:mistakes<=2?2:1;
+  J.end(V,{game:'g26_'+lv,stars:st,pts:st*5+seq.length,msg:(t?'انتهى الوقت! ':'')+'بنيت برج من '+num(seq.length)+' مكعبات'+(mistakes==0?' صح من أول مرة!':' بعد '+num(mistakes)+' محاولات'),replay:function(){play(lv)}});
+  if(st>=2&&lv<3){var b=el('button','cp-nx','⏫ جرّب برج أعلى');b.onclick=function(){play(lv+1)};V.appendChild(b)}}}
+
+if(J.gate(V))home();
+})();
+</script></body></html>
