@@ -11,13 +11,9 @@ window.jmParentCard=function(h){var p=get();var has=p.nt||p.u!=null||p.rv||p.rj;
  }else kids.push(h('div',{key:'e',className:'jm-hint'},'لم يحدّد الوالد ورد اليوم بعد، فنعرض الترتيب التلقائي.'));
  return h('div',{className:'jm-card jm-ok'},kids)};
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-function open(){var bg=el('div','jm-sheet-bg'),sh=el('div','jm-sheet');bg.appendChild(sh);document.body.appendChild(bg);
- bg.onclick=function(e){if(e.target===bg)bg.remove()};
- var hd=el('div','jm-sheet-h');hd.appendChild(el('b',null,'👨‍👩‍👦 للوالدين'));var x=el('button','jm-x','✕');x.onclick=function(){bg.remove()};hd.appendChild(x);sh.appendChild(hd);
- var box=el('div');sh.appendChild(box);
- var pi=el('input');pi.type='password';pi.inputMode='numeric';pi.maxLength=4;pi.placeholder='رمز الوالد (٤ أرقام)';pi.style.cssText='width:100%;box-sizing:border-box;min-height:44px;font-size:18px;border:1px solid #cfd8d2;border-radius:10px;padding:0 10px;margin:6px 0';
- var go=el('button','jm-btn','دخول'),er=el('div','jm-err');box.appendChild(pi);box.appendChild(go);box.appendChild(er);
- go.onclick=function(){if(pi.value!==pin()){er.textContent='الرمز غير صحيح';return}form(box)}}
+function open(){var bg=el('div','jm-sheet-bg'),sh=el('div','jm-sheet');bg.appendChild(sh);document.body.appendChild(bg);bg.onclick=function(e){if(e.target===bg)bg.remove()};
+ var hd=el('div','jm-sheet-h');hd.appendChild(el('b',null,'👨‍👩‍👦 للوالدين'));var x=el('button','jm-x','✕');x.onclick=function(){bg.remove()};hd.appendChild(x);sh.appendChild(hd);var box=el('div');sh.appendChild(box);
+ if(window.jmPM())form(box);else{bg.remove();window.jmAskPin(function(s2,b2){s2.textContent='';var hd2=el('div','jm-sheet-h');hd2.appendChild(el('b',null,'👨‍👩‍👦 للوالدين'));var x2=el('button','jm-x','✕');x2.onclick=function(){b2.remove()};hd2.appendChild(x2);s2.appendChild(hd2);var bx=el('div');s2.appendChild(bx);form(bx)})}}
 function form(box){box.textContent='';var p=get(),U=window.jmUnits||[],B=(window.JM_PAGES||{}).banner||{};
  function lab(t){var l=el('div','jm-small',t);l.style.margin='10px 0 2px';box.appendChild(l)}
  function inp(ph,v,type){var i=el('input');i.placeholder=ph;i.value=v||'';if(type)i.type=type;i.style.cssText='width:100%;box-sizing:border-box;min-height:44px;font-size:17px;border:1px solid #cfd8d2;border-radius:10px;padding:0 10px';box.appendChild(i);return i}

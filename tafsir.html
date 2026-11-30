@@ -4,10 +4,10 @@
 <style>body{margin:0;padding:10px;max-width:520px;margin-inline:auto}.tf-s{display:flex;gap:8px;margin:6px 0}.tf-s select{flex:1;min-height:44px;font:inherit;font-size:16px;border-radius:10px;border:1px solid #cfd8d2;padding:0 8px}
 .tf-a{background:#fff;border-radius:14px;padding:12px;margin:10px 0;box-shadow:0 1px 3px #0002}.tf-t{font-family:KFHafs,serif;font-size:24px;line-height:2.1;text-align:center;color:#111}.tf-x{font-size:17px;line-height:1.9;margin-top:6px}.tf-n{font-size:13px;color:#7a5c14;margin-bottom:4px}
 .tf-p{border:0;border-radius:10px;padding:6px 12px;background:#2a9d8f;color:#fff;font:inherit;margin-top:6px}.tf-src{font-size:12px;color:#7a867e;text-align:center;margin:14px 0}</style></head>
-<body><div class="jm-sec" style="padding:0"><a class="back" href="./">🏠 الرئيسية</a></div>
+<body data-sec="tafsir"><div class="jm-sec" style="padding:0"><a class="back" href="./">🏠 الرئيسية</a></div>
 <div class="tf-s"><select id="s"></select></div>
 <div id="list"></div><div class="tf-src">التفسير الميسر. الصوت من موقع إسلام هاوس لسور ١ إلى ٢٩ فقط.</div>
-<script src="pages.js"></script><script>
+<script src="pm.js"></script><script src="pages.js"></script><script>
 (function(){var P=window.JM_PAGES,AR='٠١٢٣٤٥٦٧٨٩';function num(n){return String(n).replace(/\d/g,function(d){return AR[+d]})}
 var AY={};Object.keys(P.pages).forEach(function(p){Object.keys(P.pages[p]).forEach(function(l){P.pages[p][l].forEach(function(w){if(w[3])return;var k=w[1]+':'+w[2];(AY[k]=AY[k]||[]).push(w[0])})})});
 var sel=document.getElementById('s'),list=document.getElementById('list'),AU=null,au=null,cache={};

@@ -1,12 +1,28 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1b7a4b"><title>جنة مصطفى</title><link rel="stylesheet" href="app.css"></head>
-<body><div class="jm-home"><h1>جنة مصطفى</h1>
-<div class="jm-hg">
-<a class="jm-hi g" href="mushaf.html"><span>📖</span>المصحف<small>٦٠٤ صفحة</small></a>
-<a class="jm-hi y" href="tafsir.html"><span>📚</span>التفسير<small>التفسير الميسر</small></a>
-<a class="jm-hi b" href="app.html#wird"><span>⭐</span>الورد<small>وردك اليوم</small></a>
-<a class="jm-hi o" href="app.html#adhkar"><span>🌅</span>الأذكار<small>الصباح والمساء</small></a>
-<a class="jm-hi p" href="stories.html"><span>🎬</span>القصص والفيديوهات<small>قريبًا</small></a>
-<a class="jm-hi g" href="app.html#games"><span>🎮</span>الألعاب<small>بعد الورد</small></a>
-</div></div></body></html>
+<body><div class="jm-home"><div class="jm-hhead"><div class="jm-mascot" id="mascot"></div><div class="jm-htxt"><h1>جنة مصطفى</h1><div class="jm-hs" id="hs"></div></div></div>
+<div class="jm-hg" id="grid"></div>
+<div class="jm-pmbar" id="pmbar"></div>
+<button class="jm-pbtn" id="pbtn">👨‍👩‍👦 للوالدين</button></div>
+<script src="icons.js"></script><script src="pm.js"></script><script>
+(function(){
+var L={mushaf:['mushaf.html','المصحف','g'],tafsir:['tafsir.html','التفسير','b'],wird:['app.html#wird','الورد','y'],adhkar:['app.html#adhkar','الأذكار','o'],stories:['stories.html','القصص والفيديوهات','p'],games:['app.html#games','الألعاب','r'],quiz:['soon.html?s=quiz','المسابقات والألغاز','t'],english:['soon.html?s=english','الإنجليزي','b'],azhar:['soon.html?s=azhar','دروس ٢ ابتدائي','y']};
+document.getElementById('mascot').innerHTML=window.JM_ICONS.mascot;
+var st={};try{st=JSON.parse(localStorage.getItem('jm.v1'))||{}}catch(e){}
+document.getElementById('hs').textContent='⭐ '+(st.done||0)+' يوم أتممته';
+function draw(){var g=document.getElementById('grid');g.textContent='';
+ window.JM_SECS.forEach(function(x){var k=x[0],d=L[k],lock=window.jmLocked(k),a=document.createElement(lock?'div':'a');a.className='jm-hi '+d[2]+(lock?' lk':'');if(!lock)a.href=d[0];
+  a.innerHTML='<i class="jm-ic">'+window.JM_ICONS[k]+'</i><b>'+d[1]+'</b>'+(lock?'<em>🔒</em>':'');g.appendChild(a)});
+ var pb=document.getElementById('pmbar');pb.textContent='';if(window.jmPM()){var t=document.createElement('span');t.textContent='وضع الوالد مفعّل: كل شيء مفتوح. ';var e=document.createElement('button');e.textContent='إنهاء';e.onclick=function(){window.jmSetPM(false);draw()};pb.appendChild(t);pb.appendChild(e)}}
+function panel(sh,bg){sh.textContent='';var hd=document.createElement('div');hd.className='jm-sheet-h';var b=document.createElement('b');b.textContent='👨‍👩‍👦 للوالدين';hd.appendChild(b);var x=document.createElement('button');x.className='jm-x';x.textContent='✕';x.onclick=function(){bg.remove();draw()};hd.appendChild(x);sh.appendChild(hd);
+ var p=document.createElement('div');p.className='jm-small';p.textContent='وضع الوالد مفعّل الآن: كل الأقسام والألعاب مفتوحة لك. اختر ما يُقفل على مصطفى عندما لا يكون الوضع مفعّلًا:';sh.appendChild(p);
+ var lk=window.jmLocks(),cb={};window.JM_SECS.forEach(function(s){var l=document.createElement('label');l.style.cssText='display:flex;gap:10px;align-items:center;min-height:44px;font-size:17px';var c=document.createElement('input');c.type='checkbox';c.checked=!!lk[s[0]];c.style.cssText='width:22px;height:22px';cb[s[0]]=c;l.appendChild(c);l.appendChild(document.createTextNode('🔒 قفل: '+s[1]));sh.appendChild(l)});
+ var n=document.createElement('div');n.className='jm-hint';n.textContent='الألعاب تبقى مقفولة حتى يتم الورد اليومي، إلا في وضع الوالد.';sh.appendChild(n);
+ var sv=document.createElement('button');sv.className='jm-btn';sv.textContent='حفظ';sv.style.marginTop='10px';sv.onclick=function(){var o={};Object.keys(cb).forEach(function(k){if(cb[k].checked)o[k]=1});window.jmSaveLocks(o);bg.remove();draw()};sh.appendChild(sv);
+ var w=document.createElement('a');w.href='app.html#wird';w.className='jm-link';w.textContent='ضبط ورد اليوم (الورد الجديد وورد الماضي)';w.style.display='block';sh.appendChild(w);
+ var of=document.createElement('button');of.className='jm-link';of.textContent='إنهاء وضع الوالد';of.onclick=function(){window.jmSetPM(false);bg.remove();draw()};sh.appendChild(of)}
+document.getElementById('pbtn').onclick=function(){if(window.jmPM()){var bg=document.createElement('div');bg.className='jm-sheet-bg';var sh=document.createElement('div');sh.className='jm-sheet';bg.appendChild(sh);document.body.appendChild(bg);bg.onclick=function(e){if(e.target===bg){bg.remove();draw()}};panel(sh,bg)}else window.jmAskPin(function(sh,bg){panel(sh,bg);draw()})};
+draw();
+})();
+</script></body></html>
