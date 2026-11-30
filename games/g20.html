@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1b7a4b"><title>سودوكو الصور - جنة مصطفى</title><link rel="stylesheet" href="../app.css">
+<style>body{margin:0;padding:10px;max-width:520px;margin-inline:auto}.cp-c{background:#fff;border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 1px 3px #0002;text-align:center}.cp-nx{width:100%;border:0;border-radius:14px;padding:14px;background:#1b7a4b;color:#fff;font:inherit;font-size:18px;margin-top:8px}.cp-star{font-size:44px;text-align:center;letter-spacing:6px}
+.gb-lv{display:block;width:100%;margin:8px 0;padding:16px;border:0;border-radius:16px;background:#d9f3ee;font:inherit;font-size:20px;font-weight:700;color:#134;box-shadow:0 2px 4px #0002}.gb-lv small{display:block;font-size:13px;font-weight:400;color:#456}
+.gb-opts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}.gb-o{border:0;border-radius:16px;background:#fff;box-shadow:0 2px 5px #0003;font:inherit;font-size:24px;padding:12px 16px;min-width:64px}.gb-o.ok{background:#c9f2d6}.gb-o.try{background:#fff1c9}
+.gb-fb{min-height:26px;font-size:18px;font-weight:700;color:#173;margin:6px 0}.gb-info{font-size:15px;color:#456;margin:4px 0}.gb-lab{font-size:20px;font-weight:700;color:#173;margin:10px 0;text-align:center}
+.gb-sud{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:340px;margin:10px auto}.gb-c2{border:2px solid #8fb8a6;background:#fff;border-radius:12px;font-size:30px;aspect-ratio:1;display:flex;align-items:center;justify-content:center}.gb-c2.fx{background:#e8f5ec}.gb-c2.sel{outline:3px solid #1b7a4b}.gb-pal{display:flex;gap:10px;justify-content:center;margin:10px 0}.gb-pal button{border:0;border-radius:14px;background:#fff;box-shadow:0 2px 4px #0002;font-size:34px;padding:8px 14px}.gb-pal button.on{outline:3px solid #1b7a4b}</style></head>
+<body data-sec="games"><div class="jm-sec" style="padding:0"><a class="back" href="../">🏠 الرئيسية</a></div><h2 id="ttl">🧩 سودوكو الصور</h2><div id="v"></div>
+<script src="../pm.js"></script><script src="jm-game.js"></script><script>
+(function(){var V=document.getElementById('v'),J=window.JMG,el=J.el,num=J.num;
+var tm=null,tt=null;function cleanup(){if(tm){tm.stop();if(tm.el&&tm.el.remove)tm.el.remove()}if(tt){clearTimeout(tt);tt=null}}
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+var LV=[['سهل','🌱'],['متوسط','🌿'],['صعب','🌳']];
+function suggested(){for(var l=1;l<3;l++){if(J.best('g20_'+l)<2)return l}return 3}
+function home(){cleanup();V.textContent='';var p=el('p',null,'املأ المربع: كل صف وكل عمود وكل مربع صغير لازم يكون فيهم الأشكال الأربعة من غير تكرار. دوس على خانة فاضية وبعدين اختار الشكل.');p.style.textAlign='center';V.appendChild(p);var sg=suggested();
+ LV.forEach(function(L,i){var b=el('button','gb-lv',L[1]+' '+L[0]+(i+1===sg?' 👈':''));var s=J.best('g20_'+(i+1));b.appendChild(el('small',null,s?'★'.repeat(s)+'☆'.repeat(3-s):'☆☆☆'));b.onclick=function(){play(i+1)};V.appendChild(b)});
+ var a=el('button','cp-nx','🏠 الرئيسية');a.style.cssText='background:#fff;color:#1b7a4b;border:2px solid #1b7a4b';a.onclick=function(){location.href='../'};V.appendChild(a)}
+function stars(first,total){var r=total?first/total:0;return r>=0.8?3:r>=0.55?2:1}
+function wrap(lv,first,total,timed){cleanup();var st=stars(first,total);
+ J.end(V,{game:'g20_'+lv,stars:st,pts:st*5+first,msg:(timed?'انتهى الوقت! ':'')+'جاوبت '+num(first)+' من '+num(total)+' من أول مرة'+(st==3?' — ما شاء الله!':' — كل مرة بتتحسن 💪'),replay:function(){play(lv)}});
+ if(st>=2&&lv<3){var b=el('button','cp-nx','⏫ جرّب المستوى الأصعب');b.onclick=function(){play(lv+1)};V.appendChild(b)}}
+
+var SETS=[['🍎','🍌','🍇','🍊'],['🐢','🐟','🐦','🐱'],['⭐','🌙','☀️','☁️'],['🚗','🚌','🚲','🚀']];
+var SOL=["1234","3412","2143","4321"];
+function mkpuz(lv){var sym=SETS[rnd(0,SETS.length-1)];
+ var map=J.sh([0,1,2,3]);
+ // permute rows within bands and columns within stacks for variety
+ var ro=[0,1,2,3];if(Math.random()<.5){ro=[1,0,2,3]}if(Math.random()<.5){ro=[ro[0],ro[1],3,2]}
+ var co=[0,1,2,3];if(Math.random()<.5){co=[1,0,2,3]}if(Math.random()<.5){co=[co[0],co[1],3,2]}
+ var grid=[];for(var r=0;r<4;r++){var row=[];for(var c=0;c<4;c++)row.push(map[+SOL[ro[r]].charAt(co[c])-1]);grid.push(row)}
+ var show=lv==1?8:lv==2?6:5;var cells=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15];cells=J.sh(cells);
+ var giv={};for(var k=0;k<show;k++)giv[cells[k]]=1;
+ return{sym:sym,grid:grid,giv:giv}}
+function play(lv){cleanup();V.textContent='';var puz=mkpuz(lv),mistakes=0,done=false,sel=null,placed=0,need=16-Object.keys(puz.giv).length;
+ tm=J.timer(240,function(){if(!done){done=true;fin(true)}});document.body.appendChild(tm.el);
+ var lab=el('div','gb-lab','املأ كل الخانات الفاضية');V.appendChild(lab);
+ var g=el('div','gb-sud'),fb=el('div','gb-fb'),pal=el('div','gb-pal');V.appendChild(g);V.appendChild(pal);V.appendChild(fb);
+ function fin(t){done=true;cleanup();var st=mistakes==0?3:mistakes<=3?2:1;
+  J.end(V,{game:'g20_'+lv,stars:st,pts:st*5+16,msg:(t?'انتهى الوقت! ':'')+(mistakes==0?'حللت السودوكو من غير ولا محاولة — ما شاء الله!':'حللت السودوكو بعد '+num(mistakes)+' محاولات تانية — برافو على المحاولة'),replay:function(){play(lv)}});
+  if(st>=2&&lv<3){var b=el('button','cp-nx','⏫ جرّب المستوى الأصعب');b.onclick=function(){play(lv+1)};V.appendChild(b)}}
+ var cellEls=[];
+ for(var r=0;r<4;r++)for(var c=0;c<4;c++){(function(r,c){var d=el('div','gb-c2');var gi=r*4+c;
+  if(puz.giv[gi]){d.textContent=puz.sym[puz.grid[r][c]];d.classList.add('fx')}
+  else d.onclick=function(){if(done)return;if(sel==null){fb.textContent='اختار شكل من تحت الأول 🙂';return}
+   if(puz.grid[r][c]===sel){d.textContent=puz.sym[sel];d.classList.add('fx','g-pop');placed++;fb.textContent='✅ في مكانها!';
+    if(placed>=need)tt=setTimeout(function(){fin(false)},600)}
+   else{mistakes++;fb.textContent='فكّر تاني: الشكل ده موجود في نفس الصف أو العمود أو المربع 🙂'}};
+  g.appendChild(d);cellEls.push(d)})(r,c)}
+ puz.sym.forEach(function(e,k){var b=el('button',null,e);b.onclick=function(){if(done)return;sel=k;pal.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on')};pal.appendChild(b)});
+ sel=0;pal.firstChild.classList.add('on')}
+
+if(J.gate(V))home();
+})();
+</script></body></html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1b7a4b"><title>ألغاز الأوزان - جنة مصطفى</title><link rel="stylesheet" href="../app.css">
+<style>body{margin:0;padding:10px;max-width:520px;margin-inline:auto}.cp-c{background:#fff;border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 1px 3px #0002;text-align:center}.cp-nx{width:100%;border:0;border-radius:14px;padding:14px;background:#1b7a4b;color:#fff;font:inherit;font-size:18px;margin-top:8px}.cp-star{font-size:44px;text-align:center;letter-spacing:6px}
+.gb-lv{display:block;width:100%;margin:8px 0;padding:16px;border:0;border-radius:16px;background:#d9f3ee;font:inherit;font-size:20px;font-weight:700;color:#134;box-shadow:0 2px 4px #0002}.gb-lv small{display:block;font-size:13px;font-weight:400;color:#456}
+.gb-opts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}.gb-o{border:0;border-radius:16px;background:#fff;box-shadow:0 2px 5px #0003;font:inherit;font-size:24px;padding:12px 16px;min-width:64px}.gb-o.ok{background:#c9f2d6}.gb-o.try{background:#fff1c9}
+.gb-fb{min-height:26px;font-size:18px;font-weight:700;color:#173;margin:6px 0}.gb-info{font-size:15px;color:#456;margin:4px 0}.gb-lab{font-size:20px;font-weight:700;color:#173;margin:10px 0;text-align:center}
+.gb-scale{display:flex;align-items:flex-end;justify-content:center;gap:30px;margin:14px 0}.gb-side{background:#fff;border-radius:14px;box-shadow:0 2px 5px #0002;padding:14px 20px;font-size:36px;min-width:110px;text-align:center}.gb-eq{font-size:34px;color:#173}.gb-q{background:#fff6dd;border-radius:12px;padding:12px;font-size:20px;font-weight:700;color:#173;text-align:center;margin:8px 0}</style></head>
+<body data-sec="games"><div class="jm-sec" style="padding:0"><a class="back" href="../">🏠 الرئيسية</a></div><h2 id="ttl">⚖️ ألغاز الأوزان</h2><div id="v"></div>
+<script src="../pm.js"></script><script src="jm-game.js"></script><script>
+(function(){var V=document.getElementById('v'),J=window.JMG,el=J.el,num=J.num;
+var tm=null,tt=null;function cleanup(){if(tm){tm.stop();if(tm.el&&tm.el.remove)tm.el.remove()}if(tt){clearTimeout(tt);tt=null}}
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+var LV=[['سهل','🌱'],['متوسط','🌿'],['صعب','🌳']];
+function suggested(){for(var l=1;l<3;l++){if(J.best('g21_'+l)<2)return l}return 3}
+function home(){cleanup();V.textContent='';var p=el('p',null,'فكّر معايا: لو شكل بيساوي رقم، يبقى المجموع كام؟ جرّب وحنا نتعلم الحساب باللعب!');p.style.textAlign='center';V.appendChild(p);var sg=suggested();
+ LV.forEach(function(L,i){var b=el('button','gb-lv',L[1]+' '+L[0]+(i+1===sg?' 👈':''));var s=J.best('g21_'+(i+1));b.appendChild(el('small',null,s?'★'.repeat(s)+'☆'.repeat(3-s):'☆☆☆'));b.onclick=function(){play(i+1)};V.appendChild(b)});
+ var a=el('button','cp-nx','🏠 الرئيسية');a.style.cssText='background:#fff;color:#1b7a4b;border:2px solid #1b7a4b';a.onclick=function(){location.href='../'};V.appendChild(a)}
+function stars(first,total){var r=total?first/total:0;return r>=0.8?3:r>=0.55?2:1}
+function wrap(lv,first,total,timed){cleanup();var st=stars(first,total);
+ J.end(V,{game:'g21_'+lv,stars:st,pts:st*5+first,msg:(timed?'انتهى الوقت! ':'')+'جاوبت '+num(first)+' من '+num(total)+' من أول مرة'+(st==3?' — ما شاء الله!':' — كل مرة بتتحسن 💪'),replay:function(){play(lv)}});
+ if(st>=2&&lv<3){var b=el('button','cp-nx','⏫ جرّب المستوى الأصعب');b.onclick=function(){play(lv+1)};V.appendChild(b)}}
+
+function q1(){var a=rnd(2,9),b=rnd(2,9);return{q:'🍎 = '+a+' و 🍌 = '+b+'<br>يبقى 🍎 + 🍌 = كام؟',ans:a+b}}
+function q2(){var a=rnd(3,9),b=rnd(2,a-1);return{q:'🚗 = '+a+' و 🚲 = '+b+'<br>يبقى 🚗 − 🚲 = كام؟',ans:a-b}}
+function q3(){var a=rnd(2,5);return{q:'⭐ + ⭐ = '+(2*a)+'<br>يبقى ⭐ = كام؟',ans:a}}
+function q4(){var a=rnd(2,6),b=rnd(2,6);return{q:'🍎 + 🍎 = '+(2*a)+' و 🍌 + 🍌 = '+(2*b)+'<br>يبقى 🍎 + 🍌 = كام؟',ans:a+b}}
+function q5(){var a=rnd(2,5),b=rnd(2,5);return{q:'🐢 = '+a+' و 🐟 = '+b+'<br>يبقى 🐢 + 🐟 + 🐟 = كام؟',ans:a+2*b}}
+var GEN={1:[q1,q2],2:[q3,q1,q2],3:[q4,q5,q3]};
+function play(lv){cleanup();V.textContent='';var Q=8,i=0,first=0,done=false;
+ tm=J.timer(240,function(){if(!done){done=true;wrap(lv,first,Q,true)}});document.body.appendChild(tm.el);
+ var cnt=el('div','g-count'),box=el('div');V.appendChild(cnt);V.appendChild(box);
+ function next(){if(i>=Q){done=true;wrap(lv,first,Q,false);return}
+  var g=J.sh(GEN[lv])[0](),tried=false;cnt.textContent=num(i+1)+' / '+num(Q);box.textContent='';
+  var qd=el('div','gb-q');qd.innerHTML=g.q;box.appendChild(qd);
+  var fb=el('div','gb-fb'),o=el('div','gb-opts');
+  var opts=[g.ans];while(opts.length<4){var x=g.ans+rnd(-4,4);if(x>=0&&opts.indexOf(x)<0)opts.push(x)}
+  J.sh(opts).forEach(function(x){var b=el('button','gb-o',num(x));b.onclick=function(){if(done)return;
+   if(x===g.ans){b.classList.add('ok','g-pop');if(!tried)first++;fb.textContent='✅ برافو!';o.querySelectorAll('button').forEach(function(y){y.disabled=true});i++;tt=setTimeout(next,900)}
+   else{tried=true;b.classList.add('try');b.disabled=true;fb.textContent='قرّب! احسبها تاني بهدوء 🙂'}};o.appendChild(b)});
+  box.appendChild(o);box.appendChild(fb)}
+ next()}
+
+if(J.gate(V))home();
+})();
+</script></body></html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1b7a4b"><title>متاهة الكلمات - جنة مصطفى</title><link rel="stylesheet" href="../app.css">
+<style>body{margin:0;padding:10px;max-width:520px;margin-inline:auto}.cp-c{background:#fff;border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 1px 3px #0002;text-align:center}.cp-nx{width:100%;border:0;border-radius:14px;padding:14px;background:#1b7a4b;color:#fff;font:inherit;font-size:18px;margin-top:8px}.cp-star{font-size:44px;text-align:center;letter-spacing:6px}
+.gb-lv{display:block;width:100%;margin:8px 0;padding:16px;border:0;border-radius:16px;background:#d9f3ee;font:inherit;font-size:20px;font-weight:700;color:#134;box-shadow:0 2px 4px #0002}.gb-lv small{display:block;font-size:13px;font-weight:400;color:#456}
+.gb-opts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}.gb-o{border:0;border-radius:16px;background:#fff;box-shadow:0 2px 5px #0003;font:inherit;font-size:24px;padding:12px 16px;min-width:64px}.gb-o.ok{background:#c9f2d6}.gb-o.try{background:#fff1c9}
+.gb-fb{min-height:26px;font-size:18px;font-weight:700;color:#173;margin:6px 0}.gb-info{font-size:15px;color:#456;margin:4px 0}.gb-lab{font-size:20px;font-weight:700;color:#173;margin:10px 0;text-align:center}
+.gb-wg{display:grid;gap:5px;justify-content:center;margin:10px 0;direction:ltr}.gb-wc{border:0;background:#fff;border-radius:10px;box-shadow:0 1px 3px #0002;font-size:22px;font-weight:700;color:#173;width:44px;height:44px}.gb-wc.on{background:#ffd76e}.gb-wc.fnd{background:#c9f2d6}.gb-wl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}.gb-wl span{background:#e8f5ec;border-radius:10px;padding:6px 12px;font-size:19px;font-weight:700;color:#173}.gb-wl span.done{background:#c9f2d6;text-decoration:line-through}</style></head>
+<body data-sec="games"><div class="jm-sec" style="padding:0"><a class="back" href="../">🏠 الرئيسية</a></div><h2 id="ttl">🔡 متاهة الكلمات</h2><div id="v"></div>
+<script src="../pm.js"></script><script src="jm-game.js"></script><script>
+(function(){var V=document.getElementById('v'),J=window.JMG,el=J.el,num=J.num;
+var tm=null,tt=null;function cleanup(){if(tm){tm.stop();if(tm.el&&tm.el.remove)tm.el.remove()}if(tt){clearTimeout(tt);tt=null}}
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+var LV=[['سهل','🌱'],['متوسط','🌿'],['صعب','🌳']];
+function suggested(){for(var l=1;l<3;l++){if(J.best('g22_'+l)<2)return l}return 3}
+function home(){cleanup();V.textContent='';var p=el('p',null,'في مربع الحروف كلمات مخبية! دوس على حروف الكلمة بالترتيب (من اليمين للشمال أو من فوق لتحت) عشان تلاقيها.');p.style.textAlign='center';V.appendChild(p);var sg=suggested();
+ LV.forEach(function(L,i){var b=el('button','gb-lv',L[1]+' '+L[0]+(i+1===sg?' 👈':''));var s=J.best('g22_'+(i+1));b.appendChild(el('small',null,s?'★'.repeat(s)+'☆'.repeat(3-s):'☆☆☆'));b.onclick=function(){play(i+1)};V.appendChild(b)});
+ var a=el('button','cp-nx','🏠 الرئيسية');a.style.cssText='background:#fff;color:#1b7a4b;border:2px solid #1b7a4b';a.onclick=function(){location.href='../'};V.appendChild(a)}
+function stars(first,total){var r=total?first/total:0;return r>=0.8?3:r>=0.55?2:1}
+function wrap(lv,first,total,timed){cleanup();var st=stars(first,total);
+ J.end(V,{game:'g22_'+lv,stars:st,pts:st*5+first,msg:(timed?'انتهى الوقت! ':'')+'جاوبت '+num(first)+' من '+num(total)+' من أول مرة'+(st==3?' — ما شاء الله!':' — كل مرة بتتحسن 💪'),replay:function(){play(lv)}});
+ if(st>=2&&lv<3){var b=el('button','cp-nx','⏫ جرّب المستوى الأصعب');b.onclick=function(){play(lv+1)};V.appendChild(b)}}
+
+var GRIDS=[
+ {w:['نور','قمر','باب'],n:5},
+ {w:['كتاب','شمس','ماء','نهر'],n:6},
+ {w:['مسجد','قلم','بيت','شجر','فصل'],n:6}];
+function mkgrid(words,n){var g=[],r,c,k;for(r=0;r<n;r++){g.push([]);for(c=0;c<n;c++)g[r].push('')}
+ var AL='أبتثجحخدذرزسشصضطظعغفقكلمنهوي';
+ var placed=[];
+ words.forEach(function(w){var ok=false,tries=0;
+  while(!ok&&tries<200){tries++;var horiz=Math.random()<.5;
+   var len=w.length;var rr=rnd(0,n-1),cc=rnd(0,n-1);
+   if(horiz&&cc+len>n)continue;if(!horiz&&rr+len>n)continue;
+   var clash=false;for(k=0;k<len;k++){var cell=horiz?g[rr][cc+len-1-k]:g[rr+k][cc];if(cell&&cell!==w[k]){clash=true;break}}
+   if(clash)continue;
+   var cells=[];for(k=0;k<len;k++){if(horiz)g[rr][cc+len-1-k]=w[k];else g[rr+k][cc]=w[k];cells.push(horiz?[rr,cc+len-1-k]:[rr+k,cc])}
+   placed.push(cells);ok=true}
+  if(!ok)placed.push(null)});
+ for(r=0;r<n;r++)for(c=0;c<n;c++)if(!g[r][c])g[r][c]=AL[rnd(0,AL.length-1)];
+ return{g:g,placed:placed}}
+function play(lv){cleanup();V.textContent='';var cfg=GRIDS[lv-1],words=J.sh(cfg.w),mz=mkgrid(words,cfg.n),found=0,done=false;
+ tm=J.timer(240,function(){if(!done){done=true;wrap(lv,found,words.length,true)}});document.body.appendChild(tm.el);
+ V.appendChild(el('div','gb-info','لاقي '+num(words.length)+' كلمات مخبية في المربع'));
+ var wl=el('div','gb-wl');words.forEach(function(w){var s=el('span',null,w);s.id='wd_'+w;wl.appendChild(s)});V.appendChild(wl);
+ var wg=el('div','gb-wg');wg.style.gridTemplateColumns='repeat('+cfg.n+',44px)';
+ var sel=[],cellEls={};
+ function key(r,c){return r+'_'+c}
+ for(var r=0;r<cfg.n;r++)for(var c=0;c<cfg.n;c++){(function(r,c){var b=el('button','gb-wc',mz.g[r][c]);b.onclick=function(){if(done||b.classList.contains('fnd'))return;
+  if(b.classList.contains('on')){b.classList.remove('on');sel=sel.filter(function(x){return x!==b});return}
+  b.classList.add('on');sel.push(b);check()};wg.appendChild(b);cellEls[key(r,c)]=b})(r,c)}
+ function check(){var str=sel.map(function(b){return b.textContent}).join('');
+  words.forEach(function(w,wi){if(!mz.placed[wi])return;if(str===w){
+   // verify cells match the placed path (any order of same set is fine for kids)
+   var want=mz.placed[wi].map(function(x){return cellEls[x[0]+'_'+x[1]]});
+   var same=want.every(function(b){return sel.indexOf(b)>=0})&&sel.length===want.length;
+   if(same){sel.forEach(function(b){b.classList.remove('on');b.classList.add('fnd');b.disabled=true});sel=[];
+    document.getElementById('wd_'+w).classList.add('done');found++;
+    if(found>=words.length){done=true;tt=setTimeout(function(){wrap(lv,found,words.length,false)},600)}}}});
+  if(sel.length>=6){sel.forEach(function(b){b.classList.remove('on')});sel=[]}}
+ V.appendChild(wg);
+ V.appendChild(el('div','gb-info','الكلمة بتتقري من اليمين للشمال 👉 أو من فوق لتحت 👇'))}
+
+if(J.gate(V))home();
+})();
+</script></body></html>

@@ -3,7 +3,7 @@
 var SH='jm-sh-v1',RT='jm-rt-v1';
 var SHELL=['./','index.html','app.html','mushaf.html','stories.html','quiz.html','course.html','tafsir.html','soon.html',
 'app.css','app.js','pm.js','parent.js','p1.js','adhkar.js','pages.js','icons.js','mushaf.js','photo.js',
-'azhar.html','haraka.html','azhar-data.js','games/g11.html','games/g12.html','games/g13.html','games/g14.html','games/g15.html','games/g16.html','games/g17.html','games/g18.html','games/g19.html','scene.html','scene25.html','scene25.js','scene25_fallback.html','scene3d.html','scene3d.js','scene_video.html','scenevideo.js',
+'azhar.html','haraka.html','azhar-data.js','games/g11.html','games/g12.html','games/g13.html','games/g14.html','games/g15.html','games/g16.html','games/g17.html','games/g18.html','games/g19.html','games/g20.html','games/g21.html','games/g22.html','games/g23.html','scene.html','scene25.html','scene25.js','scene25_fallback.html','scene3d.html','scene3d.js','scene_video.html','scenevideo.js',
 'AmiriQuran.woff2','AmiriQuran.woff','UthmanicHafs.woff2'];
 
 self.addEventListener('install',function(e){
