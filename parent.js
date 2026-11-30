@@ -31,6 +31,23 @@ function form(box){box.textContent='';var p=get(),U=window.jmUnits||[],B=(window
   else if(pg.value){var q=+pg.value;for(var i=0;i<U.length;i++)if(U[i][3]===q){u=i;break}if(u==null){er.textContent='هذه الصفحة ليست في مسار الحفظ (من صفحة ١ إلى ٤٤٥ تقريبًا). جرّب رقمًا آخر.';return}}
   if(u!=null){n.u=u;n.pg=U[u][3]}if(nt.value.trim())n.nt=nt.value.trim();if(rv.value.trim())n.rv=rv.value.trim();if(js.value)n.rj=+js.value;
   localStorage.setItem(K,JSON.stringify(n));location.reload()};
+ lab('التشغيل بدون إنترنت (أوفلاين):');
+ var dl=el('button','jm-btn','⬇ حمّل كل شيء للأوفلاين');var ds=el('div','jm-small');ds.style.margin='4px 0';box.appendChild(dl);box.appendChild(ds);
+ dl.onclick=function(){dl.disabled=true;dl.style.opacity=.6;
+  ds.textContent='بنجهّز القائمة…';
+  (async function(){
+   var names=[],i;
+   for(i=1;i<=604;i++)names.push('mushaf-img/'+String(i).padStart(3,'0')+'.webp');
+   try{var t=await (await fetch('adhkar.js')).text(),re=/"file":"(audio\/adhkar\/[^"]+)"/g,m;while((m=re.exec(t)))names.push(m[1])}catch(e){}
+   ['welcome','day_done','listen_done','locked','read_done','recite_ok','recite_retry','recite_start'].forEach(function(n){names.push('audio/'+n+'.mp3')});
+   names=[...new Set(names)];
+   var c=await caches.open('jm-rt-v1'),done=0,fail=0,idx=0;
+   async function one(){while(idx<names.length){var u=names[idx++];try{var r=await fetch(u);if(r.ok)await c.put(u,r);else fail++}catch(e){fail++}
+    done++;if(done%20===0||done===names.length)ds.textContent='جارٍ التحميل: '+done+' من '+names.length+' — خلّي التطبيق مفتوح'}}
+   await Promise.all([one(),one(),one(),one()]);
+   ds.textContent=fail?('تم تحميل '+(done-fail)+' ملف، و'+fail+' ما اتحمّلوش — جرّب تاني والنت أحسن'):('✅ كل حاجة اتحمّلت! الورد والمصحف والأذكار شغالين أوفلاين دلوقتي ('+done+' ملف)');
+   dl.disabled=false;dl.style.opacity=1;
+  })().catch(function(){ds.textContent='حصلت مشكلة في التحميل — جرّب تاني';dl.disabled=false;dl.style.opacity=1})};
  lab('تغيير الرقم السري:');
  var cur=el('div','jm-small','الرقم الحالي: '+num(pin()));cur.style.margin='2px 0 6px';box.appendChild(cur);
  var p1=inp('رقم جديد (٤ أرقام)','','password');p1.inputMode='numeric';p1.maxLength=4;p1.style.marginTop='4px';

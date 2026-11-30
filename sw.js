@@ -28,7 +28,8 @@ self.addEventListener('fetch',function(e){
  var req=e.request;
  if(req.method!=='GET')return;
  var u;try{u=new URL(req.url)}catch(_){return}
- if(u.origin!==location.origin)return; // cross-origin (tafsir audio): pass through to network
+ // same-origin, plus recitation (everyayah) and tafsir (islamhouse) audio: cache for offline
+ if(u.origin!==location.origin&&u.hostname!=='everyayah.com'&&u.hostname!=='d1.islamhouse.com')return;
  e.respondWith((async function(){
   var c=await caches.open(RT);
   if(req.headers.has('range')){
