@@ -17,6 +17,7 @@ function buildLines(page){var pg=P.pages[page],first={};
  return lines}
 var BAS='بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ';
 var cur=1;try{cur=Math.min(TOTAL,Math.max(1,+localStorage.getItem('jm_rp')||1))}catch(e){}
+var hm=/#j=(\d+)/.exec(location.hash),hp=/#p=(\d+)/.exec(location.hash);if(hm){for(var q0=1;q0<=TOTAL;q0++){if(P.juz[q0]===+hm[1]){cur=q0;break}}}else if(hp)cur=Math.min(TOTAL,Math.max(1,+hp[1]));
 var box=document.getElementById('page');
 function surahsOn(page){var s=[];Object.keys(P.pages[page]).forEach(function(k){P.pages[page][k].forEach(function(w){if(s.indexOf(w[1])<0)s.push(w[1])})});return s}
 function render(){
