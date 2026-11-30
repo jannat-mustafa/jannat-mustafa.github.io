@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1b7a4b"><title>الكروت المخفية - جنة مصطفى</title><link rel="stylesheet" href="../app.css">
+<style>body{margin:0;padding:10px;max-width:520px;margin-inline:auto}.cp-c{background:#fff;border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 1px 3px #0002}.cp-nx{width:100%;border:0;border-radius:14px;padding:14px;background:#1b7a4b;color:#fff;font:inherit;font-size:18px;margin-top:8px}.cp-star{font-size:44px;text-align:center;letter-spacing:6px}.en{direction:ltr;unicode-bidi:embed}</style></head>
+<body data-sec="games"><div class="jm-sec" style="padding:0"><a class="back" href="../">🏠 الرئيسية</a></div><h2 id="ttl">🃏 الكروت المخفية</h2><div id="v"></div>
+<script src="../pm.js"></script><script src="jm-game.js"></script><script>
+(function(){var V=document.getElementById('v'),J=window.JMG;
+var PACKS=[
+ {id:'english',icon:'🔤',title:'كلمات الإنجليزي',pairs:[['family','عائلة'],['mother','أم'],['father','أب'],['brother','أخ'],['sister','أخت'],['friend','صديق']],sentence:'This is my family',ltr:1},
+ {id:'quran',icon:'📖',title:'سور وترتيبها',pairs:[['الفاتحة','١'],['العصر','١٠٣'],['الكوثر','١٠٨'],['الإخلاص','١١٢'],['الفلق','١١٣'],['الناس','١١٤']],sentence:'أحفظ سورًا قصيرة من جزء عمّ كل يوم'},
+ {id:'culture',icon:'🌍',title:'أصوات الحيوانات',pairs:[['🐱 القطة','مواء'],['🐶 الكلب','نباح'],['🐄 البقرة','خوار'],['🐎 الحصان','صهيل'],['🦁 الأسد','زئير'],['🐦 العصفور','تغريد']],sentence:'الحيوانات لها أصوات مختلفة'}];
+var tm=null;
+function home(){if(tm){tm.stop();if(tm.el&&tm.el.remove)tm.el.remove()}V.textContent='';
+ var p=J.el('p',null,'اقلب الكروت ولاقِ كل زوج شبه بعضه قبل ما الوقت يخلص!');p.style.textAlign='center';V.appendChild(p);
+ var g=J.el('div','g-packs');PACKS.forEach(function(pk){var b=J.el('button','g-pack');b.appendChild(J.el('b',null,pk.icon));b.appendChild(document.createTextNode(pk.title));var s=J.best('g1_'+pk.id);b.appendChild(J.el('small',null,s?'★'.repeat(s)+'☆'.repeat(3-s):'☆☆☆'));b.onclick=function(){play(pk)};g.appendChild(b)});V.appendChild(g)}
+function play(pk){V.textContent='';
+ var cards=[];pk.pairs.forEach(function(pr,i){cards.push({p:i,t:pr[0],en:/[A-Za-z]/.test(pr[0])});cards.push({p:i,t:pr[1],en:/[A-Za-z]/.test(pr[1])})});
+ cards=J.sh(cards);
+ var grid=J.el('div','g-cards'),open=[],lock=false,miss=0,found=0,done=false;
+ var cnt=J.el('div','g-count','لقيت ٠ من '+J.num(pk.pairs.length));V.appendChild(cnt);
+ tm=J.timer(240,function(){if(done)return;done=true;tm.el.remove();J.end(V,{game:'g1_'+pk.id,stars:found>=pk.pairs.length-1?1:0,pts:found*2,msg:'انتهى الوقت! لقيت '+J.num(found)+' من '+J.num(pk.pairs.length)+' أزواج. جرّب مرة ثانية، أنت تقدر!',replay:function(){play(pk)}})});
+ document.body.appendChild(tm.el);
+ cards.forEach(function(cd){var b=J.el('button','g-card','؟');b.dataset.p=cd.p;
+  b.onclick=function(){if(lock||done||b.classList.contains('open')||b.classList.contains('done'))return;
+   b.classList.add('open');b.textContent=cd.t;if(cd.en)b.classList.add('en');open.push(b);
+   if(open.length===2){var a=open[0],c=open[1];open=[];
+    if(a.dataset.p===c.dataset.p){a.classList.add('done');c.classList.add('done');a.classList.add('g-pop');c.classList.add('g-pop');found++;cnt.textContent='لقيت '+J.num(found)+' من '+J.num(pk.pairs.length);
+     if(found===pk.pairs.length){done=true;tm.stop();var st=miss<=2?3:miss<=6?2:1;
+      setTimeout(function(){tm.el.remove();J.end(V,{game:'g1_'+pk.id,stars:st,pts:st*5+found*2,msg:'ما شاء الله! لقيت كل الأزواج'+(miss?'، وبس '+J.num(miss)+' غلطات':' من غير ولا غلطة!')+'.',sentence:pk.sentence,ltr:pk.ltr,replay:function(){play(pk)}})},600)}}
+    else{miss++;lock=true;setTimeout(function(){a.classList.remove('open');c.classList.remove('open');a.textContent='؟';c.textContent='؟';lock=false},1000)}}};
+  grid.appendChild(b)});
+ V.appendChild(grid);
+ var h=J.el('button','cp-nx','← كل الألعاب');h.style.cssText='background:#fff;color:#1b7a4b;border:2px solid #1b7a4b';h.onclick=function(){if(tm)tm.stop();if(tm&&tm.el)tm.el.remove();home()};V.appendChild(h)}
+if(J.gate(V))home();
+})();
+</script></body></html>
