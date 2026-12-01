@@ -39,8 +39,8 @@ function form(box){box.textContent='';var p=get(),U=window.jmUnits||[],B=(window
  var db=el('button','jm-btn','📊 تقرير الأسبوع');db.style.marginTop='10px';box.appendChild(db);
  db.onclick=function(){dash(box)};
  lab('التشغيل بدون إنترنت (أوفلاين):');
- var dl=el('button','jm-btn','⬇ حمّل كل شيء للأوفلاين');var ds=el('div','jm-small');ds.style.margin='4px 0';box.appendChild(dl);box.appendChild(ds);
- dl.onclick=function(){dl.disabled=true;dl.style.opacity=.6;
+ var dl=el('button','jm-btn','⬇ حمّل التطبيق للأوفلاين');var ds=el('div','jm-small');ds.style.margin='4px 0';box.appendChild(dl);box.appendChild(ds);var tq=el('div','jm-small');tq.style.margin='4px 0';tq.innerHTML='التلاوة الصوتية (٣٬٨٣٩ ملف، حوالي ١٫٢ جيجا) ليها تحميل منفصل: <a class="jm-link" href="offline.html">⬇ صفحة تحميل التلاوة</a> — التفسير الصوتي والفيديوهات محتاجة نت';box.appendChild(tq);
+ dl.onclick=function(){if(!window.caches||typeof window.caches.open!=='function'){ds.textContent='التخزين الأوفلاين مش مدعوم على الجهاز ده — الأقسام الأساسية شغالة';return}dl.disabled=true;dl.style.opacity=.6;
   ds.textContent='بنجهّز القائمة…';
   (async function(){
    var names=[],i;
@@ -52,7 +52,7 @@ function form(box){box.textContent='';var p=get(),U=window.jmUnits||[],B=(window
    async function one(){while(idx<names.length){var u=names[idx++];try{var r=await fetch(u);if(r.ok)await c.put(u,r);else fail++}catch(e){fail++}
     done++;if(done%20===0||done===names.length)ds.textContent='جارٍ التحميل: '+done+' من '+names.length+' — خلّي التطبيق مفتوح'}}
    await Promise.all([one(),one(),one(),one()]);
-   ds.textContent=fail?('تم تحميل '+(done-fail)+' ملف، و'+fail+' ما اتحمّلوش — جرّب تاني والنت أحسن'):('✅ كل حاجة اتحمّلت! الورد والمصحف والأذكار شغالين أوفلاين دلوقتي ('+done+' ملف)');
+   ds.textContent=fail?('تم تحميل '+(done-fail)+' ملف، و'+fail+' ما اتحمّلوش — جرّب تاني والنت أحسن'):('✅ اتحمّلت ('+done+' ملف): الورد والمصحف والأذكار شغالين أوفلاين. التلاوة تحتاج تحميل منفصل من صفحة تحميل التلاوة، والتفسير الصوتي والفيديوهات محتاجة نت');
    dl.disabled=false;dl.style.opacity=1;
   })().catch(function(){ds.textContent='حصلت مشكلة في التحميل — جرّب تاني';dl.disabled=false;dl.style.opacity=1})};
  lab('تغيير الرقم السري:');

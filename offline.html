@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b7a4b"><title>تحميل التلاوة — جنة مصطفى</title><link rel="stylesheet" href="app.css">
+<style>
+.jm-of{max-width:560px;margin:0 auto;padding:16px}
+.jm-ofbar{height:22px;background:#e8f0ea;border-radius:12px;overflow:hidden;margin:10px 0}
+.jm-ofbar i{display:block;height:100%;background:#1b7a4b;width:0;transition:width .3s}
+.jm-ofrow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.jm-ofstat{background:#f4f8f5;border-radius:12px;padding:10px 14px;flex:1;text-align:center;min-width:100px}
+.jm-ofstat b{display:block;font-size:19px}
+.jm-ofmiss{background:#fdf0f0;border:1px solid #e5b8b8;border-radius:12px;padding:10px;margin:10px 0;display:none}
+.jm-ofok{background:#eef8f0;border:1px solid #9ed3ae;border-radius:12px;padding:12px;margin:10px 0;display:none;text-align:center;font-size:18px}
+</style></head>
+<body><div class="jm-of">
+<h2>⬇️ تحميل التلاوة للعمل بلا نت</h2>
+<p class="jm-small">ينزّل تلاوة الشيخ مشاري العفاسي لكل السور المستخدمة في التطبيق: سورة ١ إلى ٣٦ والسور القصار (١٠٣ إلى ١١٤) — <span id="nf">٣٬٨٣٩</span> ملف، حوالي <span id="nb">١٫٢</span> جيجا. بعد اكتمال التحميل تعمل التلاوة في الورد والمصحف ولعبة «اسمع واختار» من غير إنترنت. الأفضل على واي فاي.<br><span style="color:#777">مصدر ملفات التلاوة: everyayah.com (VerseByVerseQuran) — تلاوة الشيخ مشاري العفاسي، حفص عن عاصم.</span><br>التحميل ده للتلاوة بس — التفسير الصوتي والفيديوهات لسه ليهم تجهيز منفصل.</p>
+<div class="jm-ofbar"><i id="bar"></i></div>
+<div class="jm-ofrow">
+ <div class="jm-ofstat"><b id="d">٠</b>ملف نزّل</div>
+ <div class="jm-ofstat"><b id="t">٠</b>الإجمالي</div>
+ <div class="jm-ofstat"><b id="mb">٠</b>ميجا من <span id="tmb">~</span></div>
+</div>
+<div class="jm-hint" id="quota"></div>
+<div class="jm-hint" id="cur"></div>
+<div class="jm-ofrow">
+ <button class="jm-btn" id="go">ابدأ التحميل</button>
+ <button class="jm-btn" id="pa" style="background:#888">إيقاف مؤقت</button>
+ <button class="jm-btn" id="re" style="background:#b3541e;display:none">إعادة الملفات الناقصة</button>
+</div>
+<div class="jm-ofmiss" id="miss"></div>
+<div class="jm-ofok" id="ok">✅ اكتمل تحميل التلاوة — السور دي كلها تعمل بلا نت</div>
+<div class="jm-ofrow">
+ <button class="jm-link" id="vf">فحص الملفات المنزّلة</button>
+ <button class="jm-link" id="rs" style="color:#a33">مسح التنزيلات والبدء من جديد</button>
+</div>
+<div class="jm-hint" id="vfr"></div>
+<p><a class="jm-link" href="index.html">→ رجوع للرئيسية</a></p>
+</div>
+<script src="offline.js"></script>
+<script>
+(function(){
+function ar(n){return Number(n).toLocaleString('ar-EG')}
+var bar=document.getElementById('bar');
+function draw(s){
+ bar.style.width=(s.total?Math.round(s.done/s.total*100):0)+'%';
+ document.getElementById('d').textContent=ar(s.done);
+ document.getElementById('t').textContent=ar(s.total);
+ document.getElementById('mb').textContent=ar(Math.round(s.doneBytes/1048576));
+ document.getElementById('tmb').textContent=ar(Math.round(s.totalBytes/1048576));
+ document.getElementById('nf').textContent=ar(s.total||3839);
+ document.getElementById('nb').textContent=(s.totalBytes/1073741824).toLocaleString('ar-EG',{maximumFractionDigits:2});
+ document.getElementById('cur').textContent=s.running?(s.cur?('جارٍ تنزيل: '+s.cur+'.mp3'):'يبدأ…'):(s.paused?'متوقف مؤقتًا — التقدم محفوظ، كمّل في أي وقت':'');
+ document.getElementById('ok').style.display=s.complete?'block':'none';
+ var m=document.getElementById('miss');
+ if(s.missing>0){m.style.display='block';m.textContent='⚠️ ملفات ناقصة: '+ar(s.missing)+' — راجع الاتصال ثم اضغط «إعادة الملفات الناقصة». الملفات الناقصة لن تعمل بلا نت.';
+  document.getElementById('re').style.display='inline-block'}
+ else{m.style.display='none';document.getElementById('re').style.display='none'}
+ document.getElementById('go').textContent=s.running?'جارٍ التحميل…':(s.done>0&&!s.complete?'استئناف التحميل':'ابدأ التحميل');
+}
+JM_DL.onProgress(draw);
+JM_DL.estimate().then(function(e){if(e&&e.quota)document.getElementById('quota').textContent='المساحة التقريبية المتاحة: '+ar(Math.round((e.quota-(e.usage||0))/1048576))+' ميجا'});
+document.getElementById('go').onclick=function(){JM_DL.start()};
+document.getElementById('pa').onclick=function(){JM_DL.pause()};
+document.getElementById('re').onclick=function(){JM_DL.retryMissing()};
+document.getElementById('rs').onclick=function(){if(confirm('يمسح كل ملفات التلاوة المنزّلة ويبدأ من جديد؟'))JM_DL.resetAll()};
+document.getElementById('vf').onclick=function(){
+ var r=document.getElementById('vfr');r.textContent='يفحص…';
+ JM_DL.verify().then(function(v){r.textContent=v.bad.length?('⚠️ ملفات تالفة أو ناقصة: '+v.bad.length+' — اضغط «مسح التنزيلات» ثم نزّل من جديد'):('✅ الفحص سليم: '+ar(v.checked)+' ملف مطابق')});
+};
+draw(JM_DL.status());
+})();
+</script>
+</body></html>
