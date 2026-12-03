@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1b7a4b"><title>ركن الحركة — جنة مصطفى</title><link rel="stylesheet" href="app.css">
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1b7a4b"><link rel="manifest" href="manifest.webmanifest"><title>ركن الحركة — جنة مصطفى</title><link rel="stylesheet" href="app.css">
 <style>body{margin:0;padding:10px;max-width:520px;margin-inline:auto;text-align:center}
 .hk-c{background:#fff;border-radius:16px;padding:16px;margin:10px 0;box-shadow:0 1px 3px #0002}
 .hk-lv{display:block;width:100%;margin:8px 0;padding:18px;border:0;border-radius:18px;background:#d9f3ee;font:inherit;font-size:20px;font-weight:700;color:#134;box-shadow:0 2px 4px #0002}
@@ -7,7 +7,7 @@
 .hk-stage{position:relative;height:300px;background:linear-gradient(#dff3e6,#c9ecd6);border-radius:18px;overflow:hidden;margin:10px 0}
 .hk-name{font-size:22px;font-weight:700;color:#173;margin:8px 0}
 .hk-count{font-size:44px;font-weight:700;color:#1b7a4b}
-.hk-stop{position:fixed;bottom:14px;left:14px;z-index:9000;border:0;border-radius:14px;background:#d44;color:#fff;font:inherit;font-size:18px;padding:12px 22px;box-shadow:0 2px 6px #0004}
+.hk-stop{position:fixed;bottom:14px;right:14px;left:auto;z-index:9000;border:0;border-radius:14px;background:#d44;color:#fff;font:inherit;font-size:18px;padding:12px 22px;box-shadow:0 2px 6px #0004}
 .hk-warn{background:#fff6dd;border-radius:12px;padding:12px;font-size:16px;color:#7a5c14;margin:8px 0}
 /* شخصية الولد — SVG متحركة */
 #boy{width:170px;height:270px;position:absolute;bottom:8px;left:50%;transform:translateX(-50%)}
@@ -21,7 +21,9 @@
 @keyframes hkJump{0%,100%{transform:translateY(0)}50%{transform:translateY(-26px)}}
 @keyframes hkTwist{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
 @keyframes hkBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
-.ex-march .leg-l{animation:hkMarchL .7s infinite}.ex-march .leg-r{animation:hkMarchR .7s infinite}
+.limb{transform-box:fill-box;transform-origin:center top}
+@keyframes hkRoll{0%{transform:rotate(0)}100%{transform:rotate(-360deg)}}
+.ex-march .leg-l{animation:hkMarchL .7s infinite}.ex-march .leg-r{animation:hkMarchR .7s infinite}.ex-march .arm-l{animation:hkRoll 1.4s linear infinite}.ex-march .arm-r{animation:hkRoll 1.4s linear infinite reverse}
 .ex-arms .arm-l{animation:hkArms 1s infinite}.ex-arms .arm-r{animation:hkArmsR 1s infinite}
 .ex-toe .torso{animation:hkBend 1.4s infinite;transform-box:fill-box;transform-origin:center bottom}
 .ex-squat .boyin{animation:hkSquat 1.2s infinite}
@@ -46,15 +48,27 @@ var EX=[
  {id:'twist',n:'لف الجذع يمين وشمال',d:30},
  {id:'calm',n:'تهدئة: تمدد وتنفس عميق',d:30}];
 var LEVELS=[['سهل','٣ تمارين',[0,1,7]],['متوسط','٦ تمارين',[0,1,2,3,5,7]],['كامل','٨ تمارين',[0,1,2,3,4,5,6,7]]];
-function boySVG(){return '<svg id="boy" viewBox="0 0 100 160"><g class="boyin">'+
- '<circle cx="50" cy="22" r="12" fill="#f4c88f"/>'+ // رأس
- '<path d="M38 14 q12 -10 24 0 l0 4 q-12 -6 -24 0 z" fill="#4a3728"/>'+ // شعر
- '<g class="torso"><rect x="38" y="34" width="24" height="34" rx="8" fill="#2a9d8f"/>'+ // تيشيرت محتشم
- '<rect class="limb arm-l" x="30" y="36" width="8" height="30" rx="4" fill="#f4c88f"/>'+
- '<rect class="limb arm-r" x="62" y="36" width="8" height="30" rx="4" fill="#f4c88f"/></g>'+
- '<rect class="limb leg-l" x="40" y="66" width="9" height="34" rx="4" fill="#3b5ba9"/>'+ // بنطلون
- '<rect class="limb leg-r" x="51" y="66" width="9" height="34" rx="4" fill="#3b5ba9"/>'+
- '<rect x="38" y="98" width="13" height="6" rx="3" fill="#333"/><rect x="49" y="98" width="13" height="6" rx="3" fill="#333"/>'+
+function boySVG(){return '<svg id="boy" viewBox="0 0 100 125"><defs>'+
+ '<radialGradient id="skinG" cx="50%" cy="35%" r="80%"><stop offset="0%" stop-color="#ffd9ae"/><stop offset="100%" stop-color="#f0b27a"/></radialGradient>'+
+ '<linearGradient id="jnsG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5b7fc0"/><stop offset="100%" stop-color="#3b5ba9"/></linearGradient>'+
+ '</defs><g class="boyin">'+
+ '<circle cx="50" cy="27" r="17" fill="url(#skinG)"/>'+ // رأس
+ '<path d="M33 28 Q31 8 50 7 Q69 8 67 28 L64 22 Q63 27 60 24 L58 16 Q55 22 50 21 L47 14 Q44 20 40 21 L38 16 Q35 22 36 26 Z" fill="#23272e"/>'+ // شعر أسود مكركب
+ '<ellipse cx="43.5" cy="29" rx="4.6" ry="5.2" fill="#fff"/><ellipse cx="56.5" cy="29" rx="4.6" ry="5.2" fill="#fff"/>'+ // عيون
+ '<circle cx="44.3" cy="30" r="2.6" fill="#4e342e"/><circle cx="57.3" cy="30" r="2.6" fill="#4e342e"/>'+ // بؤبؤ بني
+ '<circle cx="45.2" cy="29" r=".9" fill="#fff"/><circle cx="58.2" cy="29" r=".9" fill="#fff"/>'+
+ '<path d="M39.5 23 Q43 21 46.5 22.5" stroke="#23272e" stroke-width="1.6" fill="none" stroke-linecap="round"/>'+ // حاجب
+ '<path d="M53.5 22.5 Q57 21 60.5 23" stroke="#23272e" stroke-width="1.6" fill="none" stroke-linecap="round"/>'+
+ '<circle cx="37.5" cy="35.5" r="2.6" fill="#f5a48a" opacity=".55"/><circle cx="62.5" cy="35.5" r="2.6" fill="#f5a48a" opacity=".55"/>'+
+ '<path d="M45.5 38.5 Q50 42 54.5 38.5" stroke="#b5632e" stroke-width="1.6" fill="none" stroke-linecap="round"/>'+
+ '<g class="torso"><rect x="33" y="45" width="34" height="31" rx="11" fill="#31456e"/>'+ // تيشيرت كحلي
+ '<rect x="33" y="52" width="34" height="4.5" fill="#c94f4f"/><rect x="33" y="61" width="34" height="4.5" fill="#c94f4f"/><rect x="33" y="70" width="34" height="4.5" fill="#c94f4f"/>'+ // خطوط حمرا
+ '<g class="limb arm-l"><rect x="24" y="47" width="10" height="14" rx="5" fill="#31456e"/><rect x="24" y="57" width="10" height="4.5" fill="#c94f4f"/><rect x="25" y="60" width="8" height="14" rx="4" fill="url(#skinG)"/></g>'+ // كم مخطط + إيد
+ '<g class="limb arm-r"><rect x="66" y="47" width="10" height="14" rx="5" fill="#31456e"/><rect x="66" y="57" width="10" height="4.5" fill="#c94f4f"/><rect x="67" y="60" width="8" height="14" rx="4" fill="url(#skinG)"/></g></g>'+
+ '<g class="limb leg-l"><rect x="38" y="74" width="11" height="28" rx="5" fill="url(#jnsG)"/><rect x="38" y="97" width="11" height="4" rx="2" fill="#2c4a7c"/>'+ // جينز
+ '<rect x="34.5" y="100" width="17" height="8" rx="4" fill="#3aa6a6"/><rect x="34.5" y="106" width="17" height="3.5" rx="1.75" fill="#e8f4f4"/></g>'+ // كوتشي تركواز
+ '<g class="limb leg-r"><rect x="51" y="74" width="11" height="28" rx="5" fill="url(#jnsG)"/><rect x="51" y="97" width="11" height="4" rx="2" fill="#2c4a7c"/>'+
+ '<rect x="48.5" y="100" width="17" height="8" rx="4" fill="#3aa6a6"/><rect x="48.5" y="106" width="17" height="3.5" rx="1.75" fill="#e8f4f4"/></g>'+
  '</g></svg>'}
 function mv(){try{return JSON.parse(localStorage.getItem('jm_move')||'{}')}catch(e){return{}}}
 function mvSave(o){try{localStorage.setItem('jm_move',JSON.stringify(o))}catch(e){}}
