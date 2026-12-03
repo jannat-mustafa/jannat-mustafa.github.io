@@ -11,11 +11,20 @@ var q=new URLSearchParams(location.search),C=(q.get('c')||'english').replace(/\W
 document.body.dataset.sec=SEC;if(window.jmLocked&&window.jmLocked(SEC)){document.body.innerHTML='<div class="jm-sec"><a class="back" href="./">🏠 الرئيسية</a><div class="jm-card jm-lock"><h2>🔒 هذا القسم مقفول الآن</h2></div></div>';return}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 var key='jm_course_'+C;function prog(){try{return JSON.parse(localStorage.getItem(key)||'{}')}catch(e){return{}}}
-function save(n,s){var p=prog();if(!p[n]||p[n]<s)p[n]=s;try{localStorage.setItem(key,JSON.stringify(p))}catch(e){}}
+function save(n,s){var p=prog();if(!p[n]||p[n]<s)p[n]=s;try{localStorage.setItem(key,JSON.stringify(p))}catch(e){}
+ var dk=key+'_d',dd={};try{dd=JSON.parse(localStorage.getItem(dk)||'{}')}catch(e){}dd[n]=new Date().toLocaleDateString('sv');try{localStorage.setItem(dk,JSON.stringify(dd))}catch(e){}}
 function play(src){if(au){au.pause()}au=new Audio(src);var r=au.play();if(r&&r.catch)r.catch(function(){})}
 function home(){V.textContent='';document.getElementById('bk').href='./';document.getElementById('ttl').textContent=D.title;
  if(D.review&&window.jmPM&&window.jmPM()){var ok=window.jmApproved(D.review);var ab=el('button','cp-nx',ok?'معتمد لمصطفى — اضغط للإلغاء':'بانتظار مراجعتك — اضغط للاعتماد');ab.style.cssText='margin:0 0 8px;background:'+(ok?'#2a9d52':'#e0a800');ab.onclick=function(){window.jmSetApproved(D.review,!ok);home()};V.appendChild(ab)}
  var p=prog(),g=el('div','cp-l'),lastU='';
+ var dd={};try{dd=JSON.parse(localStorage.getItem(key+'_d')||'{}')}catch(e){}
+ var tdy=new Date().toLocaleDateString('sv');function dayDiff(a){return Math.floor((new Date(tdy)-new Date(a))/86400000)}
+ var due=[];D.lessons.forEach(function(l){var st2=p[l.n]||0,d0=dd[l.n];if(!st2||!d0)return;var gap=st2===1?1:st2===2?3:7;if(dayDiff(d0)>=gap)due.push(l)});
+ if(due.length){var rc=el('div','cp-c');rc.style.cssText='border:2px solid #e0a800';rc.appendChild(el('b',null,'🔁 مراجعة اليوم'));
+  var rh=el('div',null,'راجع الدروس دي عشان تفتكرها وتثبتها — المراجعة بتخلي العلم يرضي ربنا ويثبت في القلب.');rh.style.cssText='font-size:13px;color:#7a867e;margin:4px 0 8px';rc.appendChild(rh);
+  due.slice(0,3).forEach(function(l){var rb=el('button','cp-nx','📌 '+l.title);rb.style.cssText='background:#e0a800;margin:0 0 6px';rb.onclick=function(){quiz(l)};rc.appendChild(rb)});
+  if(due.length>3)rc.appendChild(el('div',null,'+ '+num(due.length-3)+' درس تاني')).style.cssText='font-size:13px;color:#7a867e';
+  V.appendChild(rc)}
  D.lessons.forEach(function(l){if(l.hidden)return;if(l.unit&&l.unit!==lastU){lastU=l.unit;g.appendChild(el('div','cp-u',l.unit))}var b=el('button','cp-b');b.appendChild(el('b',null,num(l.n)));b.appendChild(document.createTextNode(l.title));var s=p[l.n]||0;b.appendChild(el('i',null,s?'★'.repeat(s)+'☆'.repeat(3-s):'☆☆☆'));b.onclick=function(){lesson(l)};g.appendChild(b)});V.appendChild(g)}
 function lesson(l){V.textContent='';document.getElementById('ttl').textContent=num(l.n)+'. '+l.title;
  var b=el('button','cp-nx','← كل الدروس');b.style.cssText='background:#fff;color:#1b7a4b;border:2px solid #1b7a4b;margin:0 0 8px';b.onclick=home;V.appendChild(b);
