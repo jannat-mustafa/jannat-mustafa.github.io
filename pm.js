@@ -78,7 +78,8 @@ window.JM_REVIEW=[
  ['game-g14','لعبة: رتّب الوضوء'],
  ['game-g18','لعبة: من أنا؟'],
  ['game-g19','لعبة: صح ولا غلط'],
- ['game-g24','لعبة: أسماء الله الحسنى']
+ ['game-g24','لعبة: أسماء الله الحسنى'],
+ ['aql','عقلي ونفسي: دورة عقل مصطفى (١٢ درس)']
 ];
 window.jmApprovals=function(){try{return JSON.parse(localStorage.getItem('jm.approvals')||'{}')}catch(e){return {}}};
 window.jmApproved=function(k){return jmApprovals()[k]===1};

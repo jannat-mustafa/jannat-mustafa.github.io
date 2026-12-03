@@ -79,7 +79,7 @@ var SKILLS=[
 
 /* ---------- التبويبات ---------- */
 var cur='q';
-var DEFS=[['q','❓ سؤال اليوم'],['book','📚 كتاب الشهر'],['map','🗺️ خريطتي'],['art','🎨 إبداعي'],['skills','💛 مهارتي']];
+var DEFS=[['q','❓ سؤال اليوم'],['book','📚 كتاب الشهر'],['map','🗺️ خريطتي'],['art','🎨 إبداعي'],['skills','💛 مهارتي'],['aql','🧠 دورة عقلي']];
 function drawTabs(){TABS.textContent='';DEFS.forEach(function(d){var b=el('button',d[0]===cur?'on':'',d[1]);b.onclick=function(){cur=d[0];draw()};TABS.appendChild(b)})}
 
 function vQ(){var c=card(),d=today();
@@ -197,7 +197,13 @@ function vSkills(){var c=card();
 
 function draw(){if(brTimer){clearInterval(brTimer);brTimer=null}
  V.textContent='';drawTabs();
- if(cur==='q')vQ();else if(cur==='book')vBook();else if(cur==='map')vMap();else if(cur==='art')vArt();else vSkills()}
+ if(cur==='q')vQ();else if(cur==='book')vBook();else if(cur==='map')vMap();else if(cur==='art')vArt();else if(cur==='aql')vAql();else vSkills()}
+function vAql(){var c=card();
+ c.appendChild(el('div','aq-big','🧠 دورة عقل مصطفى'));
+ c.appendChild(el('p','aq-info','١٢ درس في ٣ وحدات: فكّر صح، أفهم الناس، أقرا واتعلم. حوارات مع مصطفى وكريم وأسئلة قصيرة، وكل درس بيربط الأخلاق بربنا.'));
+ if(window.jmReviewOk&&!window.jmReviewOk('aql')){c.appendChild(el('p','aq-info','🔒 الدورة لسه تحت مراجعة الوالد، وهتتفتح بعد الاعتماد بإذن الله.'))}
+ else{var b=el('button','aq-btn','🚀 ابدأ الدورة');b.onclick=function(){location.href='course.html?c=aql'};c.appendChild(b)}
+ V.appendChild(c)}
 draw();
 })();
 </script>
