@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1b7a4b"><title>تقييم مصطفى — جنة مصطفى</title><link rel="stylesheet" href="app.css">
+<style>body{margin:0;padding:10px;max-width:520px;margin-inline:auto}
+.tq-c{background:#fff;border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 1px 3px #0002}
+.tq-c h3{margin:0 0 8px;font-size:17px;color:#1b7a4b}
+.tq-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #eee;font-size:15px;color:#234}
+.tq-row:last-child{border:0}
+.tq-big{font-size:26px;font-weight:800;color:#173}
+.tq-bar{height:8px;background:#e5efe8;border-radius:4px;margin-top:4px}
+.tq-bar div{height:8px;background:#2a9d8f;border-radius:4px}
+.tq-warn{color:#b3261e;font-weight:700}
+.tq-ok{color:#2a9d52;font-weight:700}
+.tq-hint{font-size:13px;color:#7a867e;margin-top:6px}
+.tq-days{display:flex;gap:4px;margin-top:6px}
+.tq-day{flex:1;text-align:center;font-size:11px;color:#7a867e}
+.tq-day i{display:block;height:44px;background:#e5efe8;border-radius:6px;position:relative;margin-bottom:3px}
+.tq-day i b{position:absolute;bottom:0;left:0;right:0;background:#1b7a4b;border-radius:6px;min-height:2px}
+</style></head>
+<body><div class="jm-sec" style="padding:0"><a class="back" href="./">🏠 الرئيسية</a></div>
+<h2 style="margin:8px 0">📊 تقييم مصطفى</h2><div id="v"></div>
+<script src="pm.js"></script><script>
+(function(){
+var AR='٠١٢٣٤٥٦٧٨٩';function num(n){return String(n).replace(/\d/g,function(d){return AR[+d]})}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+var V=document.getElementById('v');
+function st(){try{return JSON.parse(localStorage.getItem('jm.v1')||'{}')}catch(e){return{}}}
+function today(){return new Date().toLocaleDateString('sv')}
+function dayOff(n){var d=new Date();d.setDate(d.getDate()-n);return d.toLocaleDateString('sv')}
+function get(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+
+if(!(window.jmPM&&window.jmPM())){var lc=el('div','tq-c');lc.appendChild(el('b',null,'🔒 دي صفحة الوالد'));
+ lc.appendChild(el('p','tq-hint','صفحة التقييم مخصصة لماما أو بابا لمتابعة تقدم مصطفى.'));
+ var lb=el('button','jm-btn','دخول الوالد');lb.style.cssText='width:100%;margin-top:8px';
+ lb.onclick=function(){window.jmAskPin(function(){location.reload()})};lc.appendChild(lb);V.appendChild(lc);return}
+
+var s=st();
+var llog=s.llog||{},glog=s.glog||{},best=s.best||{};
+var quiz=get('jm_quiz',{}),az=get('jm_az',{}),story=get('jm.storylib',{}),moods=get('jm_moodlog',[]);
+
+/* الالتزام الأسبوعي */
+function streak(){var n=0;for(var i=0;i<60;i++){var d=dayOff(i);if(llog[d]||glog[d])n++;else if(i>0)break}return n}
+var wk=el('div','tq-c');wk.appendChild(el('h3',null,'📅 الالتزام والوقت'));
+var mins7=0,gmin7=0;for(var i=0;i<7;i++){mins7+=Math.round((llog[dayOff(i)]||0)/60);gmin7+=Math.round((glog[dayOff(i)]||0)/60)}
+function row(k,v,cls){var r=el('div','tq-row');r.appendChild(el('span',null,k));var b=el('span',cls,v);r.appendChild(b);return r}
+wk.appendChild(row('أيام متتالية بها نشاط',num(streak())+' يوم'));
+wk.appendChild(row('دقائق تعلم آخر ٧ أيام',num(mins7)+' دقيقة'));
+wk.appendChild(row('دقائق لعب آخر ٧ أيام',num(gmin7)+' دقيقة'));
+var dy=el('div','tq-days');var DOW=['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];
+for(var i=6;i>=0;i--){var d=dayOff(i),m=(llog[d]||0)/60;var cell=el('div','tq-day');var bar=el('i');var fill=el('b');fill.style.height=Math.min(100,Math.round(m/30*100))+'%';bar.appendChild(fill);cell.appendChild(bar);cell.appendChild(el('span',null,DOW[new Date(d).getDay()].slice(0,4)));dy.appendChild(cell)}
+wk.appendChild(dy);wk.appendChild(el('div','tq-hint','الأعمدة = دقائق التعلم يوميًا (الهدف ٣٠ دقيقة).'));V.appendChild(wk);
+
+/* الورد والحفظ */
+var wr=el('div','tq-c');wr.appendChild(el('h3',null,'📖 الورد والحفظ'));
+wr.appendChild(row('أيام الورد المكتملة',num(s.done||0)+' يوم'));
+wr.appendChild(row('آخر إتمام',s.doneDate||'—'));
+V.appendChild(wr);
+
+/* الدورات */
+var weak=[];
+function courseCard(id,label,json){var tot=json.lessons.length;var p=get('jm_course_'+id,{});
+ var doneN=0,stars=0,lows=[];json.lessons.forEach(function(l){var st=p[l.n]||0;if(st>0)doneN++;stars+=st;if(st===1)lows.push(l.title)});
+ var c=el('div','tq-c');c.appendChild(el('h3',null,'🎓 '+label));
+ c.appendChild(row('دروس مكتملة',num(doneN)+' من '+num(tot)));
+ c.appendChild(row('النجوم',num(stars)+' من '+num(tot*3)));
+ var bar=el('div','tq-bar');var f=el('div');f.style.width=Math.round(doneN/tot*100)+'%';bar.appendChild(f);c.appendChild(bar);
+ if(lows.length){c.appendChild(row('دروس تحتاج إعادة',lows.join('، '),'tq-warn'));lows.forEach(function(t){weak.push(label+': إعادة درس «'+t+'»')})}
+ V.appendChild(c)}
+Promise.all([fetch('courses/english.json').then(function(r){return r.json()}),fetch('courses/aql.json').then(function(r){return r.json()})]).then(function(cs){
+ courseCard('english','الإنجليزي',cs[0]);courseCard('aql','عقل مصطفى',cs[1]);afterCourses()});
+
+function afterCourses(){
+ /* المسابقات */
+ var QZ={math:23,animals:13,science:14,arabic:14,world:15},QN={math:'الحساب',animals:'الحيوانات',science:'العلوم',arabic:'اللغة العربية',world:'مصر والعالم'};
+ var qc=el('div','tq-c');qc.appendChild(el('h3',null,'🏆 المسابقات والألغاز'));
+ var any=false;Object.keys(QZ).forEach(function(k){var b=quiz[k];if(b==null)return;any=true;
+  var pct=Math.round(b/QZ[k]*100);qc.appendChild(row(QN[k],num(b)+' من '+num(QZ[k])+' ('+num(pct)+'٪)',pct<60?'tq-warn':'tq-ok'));
+  if(pct<60)weak.push('مسابقة '+QN[k]+': '+num(pct)+'٪ — تحتاج تدريب')});
+ if(!any)qc.appendChild(el('p','tq-hint','لسه مفيش نتائج مسابقات مسجلة.'));
+ V.appendChild(qc);
+
+ /* الأزهر + القصص */
+ var azc=el('div','tq-c');azc.appendChild(el('h3',null,'🕌 منهج الأزهر والقصص'));
+ azc.appendChild(row('دروس الأزهر المكتملة',num(Object.keys(az).length)+' من ٤٠'));
+ var stAns=Object.keys(story),stOk=stAns.filter(function(k){return story[k]===1}).length;
+ azc.appendChild(row('أسئلة القصص المجابة',num(stAns.length)+' (صح: '+num(stOk)+')'));
+ if(stAns.length&&stOk/stAns.length<0.7)weak.push('أسئلة القصص: نسبة الصح '+num(Math.round(stOk/stAns.length*100))+'٪ — يقرا القصة تاني بهدوء');
+ V.appendChild(azc);
+
+ /* الألعاب */
+ var gc=el('div','tq-c');gc.appendChild(el('h3',null,'🎮 الألعاب'));
+ var gk=Object.keys(best);if(gk.length){gc.appendChild(row('ألعاب اتلعبت',num(gk.length)+' لعبة'))}
+ else gc.appendChild(el('p','tq-hint','لسه مفيش نتائج ألعاب مسجلة.'));
+ V.appendChild(gc);
+
+ /* المشاعر */
+ if(moods.length){var mc=el('div','tq-c');mc.appendChild(el('h3',null,'💚 إحساسه آخر فترة'));
+  moods.slice(-7).reverse().forEach(function(m){mc.appendChild(row(m.d,m.m))});V.appendChild(mc)}
+
+ /* نقاط التركيز */
+ var wc=el('div','tq-c');wc.appendChild(el('h3',null,'🎯 نقاط تحتاج تركيز'));
+ if(weak.length)weak.forEach(function(w){var r=el('div','tq-row');r.appendChild(el('span','tq-warn','• '+w));wc.appendChild(r)});
+ else wc.appendChild(el('p','tq-ok','ما شاء الله، مفيش نقاط ضعف واضحة الأسبوع ده.'));
+ wc.appendChild(el('div','tq-hint','الصفحة دي بتتجدد تلقائيًا من نشاط مصطفى على الجهاز ده.'));
+ V.appendChild(wc);
+}
+})();
+</script><script>if("serviceWorker"in navigator){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
+</body></html>
