@@ -27,7 +27,8 @@ function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
 var V=document.getElementById('v'),D=window.JM_AZ;
 document.getElementById('gr').textContent=D.grade;
 function done(){try{return JSON.parse(localStorage.getItem('jm_az')||'{}')}catch(e){return{}}}
-function mark(id){var d=done();d[id]=1;try{localStorage.setItem('jm_az',JSON.stringify(d))}catch(e){}}
+function mark(id){var d=done();d[id]=1;try{localStorage.setItem('jm_az',JSON.stringify(d))}catch(e){}
+ try{var dd=JSON.parse(localStorage.getItem('jm_az_d')||'{}');dd[id]=new Date().toLocaleDateString('sv');localStorage.setItem('jm_az_d',JSON.stringify(dd))}catch(e){}}
 function isDone(id){return !!done()[id]}
 
 // مولدات أسئلة الرياضيات

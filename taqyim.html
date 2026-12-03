@@ -66,9 +66,38 @@ function courseCard(id,label,json){var tot=json.lessons.length;var p=get('jm_cou
  if(lows.length){c.appendChild(row('دروس تحتاج إعادة',lows.join('، '),'tq-warn'));lows.forEach(function(t){weak.push(label+': إعادة درس «'+t+'»')})}
  V.appendChild(c)}
 Promise.all([fetch('courses/english.json').then(function(r){return r.json()}),fetch('courses/aql.json').then(function(r){return r.json()})]).then(function(cs){
- courseCard('english','الإنجليزي',cs[0]);courseCard('aql','عقل مصطفى',cs[1]);afterCourses()});
+ courseCard('english','الإنجليزي',cs[0]);courseCard('aql','عقل مصطفى',cs[1]);afterCourses(cs)});
 
-function afterCourses(){
+function afterCourses(CS){
+ /* التقرير الأسبوعي */
+ function weeklyReport(CS){
+  var cut=dayOff(6);
+  var learned=[],quizWk=(get('jm_quiz_log',[])).filter(function(x){return x.d>=cut}),azd=get('jm_az_d',{});
+  CS.forEach(function(cj,ci){var id=ci===0?'english':'aql',label=ci===0?'الإنجليزي':'عقل مصطفى';var dd=get('jm_course_'+id+'_d',{});
+   cj.lessons.forEach(function(l){if(dd[l.n]&&dd[l.n]>=cut)learned.push(label+': «'+l.title+'» ('+num((get('jm_course_'+id,{}))[l.n]||0)+' نجوم)')})});
+  var azWk=Object.keys(azd).filter(function(k){return azd[k]>=cut});
+  azWk.forEach(function(k){var parts=k.split('|');learned.push('الأزهر: «'+(parts[2]||parts[parts.length-1])+'»')});
+  var wc=el('div','tq-c');wc.style.border='2px solid #1b7a4b';wc.appendChild(el('h3',null,'📋 التقرير الأسبوعي ('+cut+' → '+today()+')'));
+  wc.appendChild(row('دروس جديدة اتعلمها',num(learned.length)));
+  learned.slice(0,8).forEach(function(t){var r=el('div','tq-row');r.appendChild(el('span',null,'• '+t));wc.appendChild(r)});
+  if(learned.length>8){var mr=el('div','tq-row');mr.appendChild(el('span',null,'+ '+num(learned.length-8)+' درس تاني'));wc.appendChild(mr)}
+  if(!learned.length)wc.appendChild(el('p','tq-hint','مفيش دروس جديدة مكتملة الأسبوع ده لسه.'));
+  var qz=el('div','tq-row');qz.appendChild(el('span',null,'محاولات مسابقات'));
+  qz.appendChild(el('span',null,num(quizWk.length)));wc.appendChild(qz);
+  quizWk.slice(-5).reverse().forEach(function(x){var r=el('div','tq-row');r.appendChild(el('span',null,'• '+(QN2[x.t]||x.t)+' '+x.d));r.appendChild(el('span',x.ok/x.n<0.6?'tq-warn':'tq-ok',num(x.ok)+'/'+num(x.n)));wc.appendChild(r)});
+  var cp=el('button','jm-btn','📋 انسخ التقرير');cp.style.cssText='width:100%;margin-top:8px';
+  cp.onclick=function(){var txt='تقرير مصطفى الأسبوعي ('+cut+' → '+today()+')\n'
+   +'دقائق التعلم: '+mins7+' · دقائق اللعب: '+gmin7+'\n'
+   +'دروس جديدة ('+learned.length+'):\n'+(learned.map(function(t){return '- '+t}).join('\n')||'لا يوجد')+'\n'
+   +'محاولات المسابقات: '+quizWk.length+'\n'
+   +(quizWk.map(function(x){return '- '+(QN2[x.t]||x.t)+' '+x.d+': '+x.ok+'/'+x.n}).join('\n'))+'\n'
+   +'نقاط تحتاج تركيز:\n'+(weak.length?weak.map(function(w){return '- '+w}).join('\n'):'ما شاء الله لا يوجد');
+   var done=function(){cp.textContent='✅ اتنسخ'};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,done);else done()};
+  wc.appendChild(cp);
+  V.insertBefore(wc,V.firstChild);
+ }
+ var QN2={math:'الحساب',animals:'الحيوانات',science:'العلوم',arabic:'اللغة العربية',world:'مصر والعالم'};
+
  /* المسابقات */
  var QZ={math:23,animals:13,science:14,arabic:14,world:15},QN={math:'الحساب',animals:'الحيوانات',science:'العلوم',arabic:'اللغة العربية',world:'مصر والعالم'};
  var qc=el('div','tq-c');qc.appendChild(el('h3',null,'🏆 المسابقات والألغاز'));
@@ -102,6 +131,7 @@ function afterCourses(){
  else wc.appendChild(el('p','tq-ok','ما شاء الله، مفيش نقاط ضعف واضحة الأسبوع ده.'));
  wc.appendChild(el('div','tq-hint','الصفحة دي بتتجدد تلقائيًا من نشاط مصطفى على الجهاز ده.'));
  V.appendChild(wc);
+ weeklyReport(CS);
 }
 })();
 </script><script>if("serviceWorker"in navigator){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
