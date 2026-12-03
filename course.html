@@ -11,7 +11,8 @@ var q=new URLSearchParams(location.search),C=(q.get('c')||'english').replace(/\W
 document.body.dataset.sec=SEC;if(window.jmLocked&&window.jmLocked(SEC)){document.body.innerHTML='<div class="jm-sec"><a class="back" href="./">🏠 الرئيسية</a><div class="jm-card jm-lock"><h2>🔒 هذا القسم مقفول الآن</h2></div></div>';return}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 var key='jm_course_'+C;function prog(){try{return JSON.parse(localStorage.getItem(key)||'{}')}catch(e){return{}}}
-function save(n,s){var p=prog();if(!p[n]||p[n]<s)p[n]=s;try{localStorage.setItem(key,JSON.stringify(p))}catch(e){}
+function save(n,s){var p=prog();var oldS=p[n]||0;if(!p[n]||p[n]<s)p[n]=s;
+ if(s>oldS){try{var v=JSON.parse(localStorage.getItem('jm.v1')||'{}');v.points=(v.points||0)+(s-oldS)*2;localStorage.setItem('jm.v1',JSON.stringify(v))}catch(e){}}try{localStorage.setItem(key,JSON.stringify(p))}catch(e){}
  var dk=key+'_d',dd={};try{dd=JSON.parse(localStorage.getItem(dk)||'{}')}catch(e){}dd[n]=new Date().toLocaleDateString('sv');try{localStorage.setItem(dk,JSON.stringify(dd))}catch(e){}}
 function play(src){if(au){au.pause()}au=new Audio(src);var r=au.play();if(r&&r.catch)r.catch(function(){})}
 function home(){V.textContent='';document.getElementById('bk').href='./';document.getElementById('ttl').textContent=D.title;

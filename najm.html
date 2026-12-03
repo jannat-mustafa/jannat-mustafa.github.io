@@ -121,6 +121,14 @@ function vParty(){var s=st(),c=card();
 
 function vBadges(){var s=st(),c=card();
  var done=s.done||0,best=s.best||{};
+ var lg=s.llog||{},gg=s.glog||{};var strk=0;for(var i=0;i<60;i++){var dd=new Date();dd.setDate(dd.getDate()-i);var dk=dd.toLocaleDateString('sv');if(lg[dk]||gg[dk])strk++;else if(i>0)break}
+ var sc=el('div','nj-c');sc.style.cssText='border:2px solid #e0a800;text-align:center';
+ sc.appendChild(el('div','nj-big','🔥 '+num(strk)+(strk===1?' يوم':' أيام')+' ورا بعض'));
+ sc.appendChild(el('p','nj-info',(lg[new Date().toLocaleDateString('sv')]||gg[new Date().toLocaleDateString('sv')])?'النهاردة تمام ✅ خلّيك ثابت!':'لسه مفيش نشاط النهارده — ابدأ وردك أو درس عشان اليوم يتحسب'));
+ V.appendChild(sc);
+ var aqlP={};try{aqlP=JSON.parse(localStorage.getItem('jm_course_aql')||'{}')}catch(e){}
+ var aqlDone=Object.keys(aqlP).filter(function(k){return aqlP[k]>0}).length;
+ var aqlFull=Object.keys(aqlP).filter(function(k){return aqlP[k]===3}).length;
  var mastered=Object.keys(best).filter(function(k){return best[k]>=3}).length;
  var chal=s.chal||{};var chalStars=Object.keys(chal).filter(function(k){return chal[k]===2}).length;
  var sk=s.shukr||{};var nights=Object.keys(sk).filter(function(k){return (sk[k]||[]).filter(function(x){return x&&x.trim()}).length>=3}).length;
@@ -129,8 +137,10 @@ function vBadges(){var s=st(),c=card();
  var B=[
   ['📖','أول يوم ورد',done>=1],['🗓️','أسبوع كامل',done>=7],['🌙','شهر كامل',done>=30],['💯','مئة يوم',done>=100],
   ['🎮','إتقان لعبة',mastered>=1],['🏆','إتقان ٥ ألعاب',mastered>=5],['🌟','١٠ تحديات',chalStars>=10],
-  ['💚','٧ ليالي شكر',nights>=7],['📚','قارئ الكتاب',bookDone],['🕌','يوم صلاة كامل',fullDay]];
+  ['💚','٧ ليالي شكر',nights>=7],['📚','قارئ الكتاب',bookDone],['🕌','يوم صلاة كامل',fullDay],
+  ['🧠','أول درس عقل',aqlDone>=1],['🎓','٤ دروس عقل',aqlDone>=4],['🥇','١٢ درس عقل كاملين',aqlDone>=12],['💫','٣ نجوم في درس',aqlFull>=1],['🔥','٧ أيام ورا بعض',strk>=7]];
  c.appendChild(el('p','nj-info','اجمع الشارات كلها يا بطل!'));
+ c.appendChild(el('p','nj-info','النقط والشارات بتفرّح بابا وماما، والأجر الأكبر من ربنا اللي بيحب اللي بيتعلم ويحفظ كلامه 💚'));
  var g=el('div','nj-badges');
  B.forEach(function(b){var w=el('div','nj-badge'+(b[2]?'':' off'));
   w.appendChild(el('span','em',b[0]));w.appendChild(document.createTextNode(b[1]));g.appendChild(w)});
